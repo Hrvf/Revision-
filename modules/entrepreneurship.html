@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entraînement International Entrepreneurship</title>
+<meta name="claude:search" content="Révision interactive du cours International Entrepreneurship (KEDGE, KB3) : QCM corrigés sur toutes les sessions, flashcards de concepts et cas pratiques façon examen avec corrigés types et grille d'auto-correction. Style copie d'examen, encre bleue et stylo rouge de correction.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: un prof exigeant mais bienveillant, sobre, efficace
+   IDEA: une copie d'examen corrigée au stylo rouge
+   PICTURE: la carte-question elle-même, sur papier à marge rouge
+   COLOUR and TYPE: papier blanc, encre #172033, bleu stylo #2346c8, rouge correction #d4372c ; Inter + Kalam pour les annotations
+   LAYOUT: barre d'onglets, puis une seule colonne de travail */
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f7,#0f131b);--paper:light-dark(#ffffff,#171c26);--ink:light-dark(#172033,#e7eaf0);--mute:light-dark(#5d6677,#9aa3b4);--line:light-dark(#e3e6ec,#2a3140);--blue:light-dark(#2346c8,#8ea6ff);--red:light-dark(#d4372c,#ff7d72);--green:light-dark(#1f7a4d,#5fd39a);--soft:light-dark(#eef2ff,#1d2540);--redsoft:light-dark(#fdeceb,#3a1e1d);--greensoft:light-dark(#e8f6ee,#15301f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,14px)}
+.hand{font-family:Kalam,cursive}
+button,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<meta name="theme-color" content="#f2f2f7">
+<link rel="stylesheet" href="apple.css">
+</head>
+<body data-mod="ie">
+<nav class="hubbar" aria-label="Retour"><a href="../index.html#subjects"><svg viewBox="0 0 13 21" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2 2.5 10.5 11 19"/></svg>Matières</a><b>Entrepreneurship</b></nav>
+
+<style>
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;padding:22px 0 8px}
+h1{font-size:clamp(21px,4.6vw,34px);line-height:1.08;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+.sub{color:var(--mute);font-size:14px}
+nav{display:flex;gap:4px;overflow-x:auto;padding-bottom:0}
+nav a{flex:none;padding:12px 14px;text-decoration:none;color:var(--mute);font-weight:600;border-bottom:3px solid transparent;min-height:44px}
+nav a.on{color:var(--ink);border-color:var(--red)}
+</style>
+<header><div class="wrap">
+  <div class="top"><h1>International Entrepreneurship</h1><span class="sub">Entraînement examen · KEDGE KB3</span></div>
+  <nav id="nav">
+    <a href="#qcm">QCM</a><a href="#cartes">Flashcards</a><a href="#cas">Cas pratiques</a><a href="#methode">Méthode</a>
+  </nav>
+</div></header>
+
+<style>
+main{padding:22px 0 60px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px);position:relative;box-shadow:0 1px 0 var(--line)}
+.card.margin{padding-left:clamp(30px,5vw,48px)}
+.card.margin::before{content:"";position:absolute;left:clamp(16px,3vw,28px);top:0;bottom:0;width:2px;background:var(--red);opacity:.5}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.btn{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:10px 14px;min-height:44px;font-weight:600}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.ghost{background:transparent}
+select{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:10px;min-height:44px;font-size:16px}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--blue);background:var(--soft);border-radius:999px;padding:2px 10px}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mute);font-size:14px;margin-bottom:10px}
+.q{font-size:clamp(18px,2.4vw,21px);font-weight:600;line-height:1.35;margin:4px 0 16px;text-wrap:pretty}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;border:1.5px solid var(--line);background:var(--paper);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+.opt b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--blue);font-size:14px}
+.opt:hover:not([disabled]){border-color:var(--blue)}
+.opt.good{border-color:var(--green);background:var(--greensoft)}
+.opt.bad{border-color:var(--red);background:var(--redsoft)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--soft);display:none}
+.fb.on{display:block}
+.fb .hand{font-size:20px;color:var(--red);display:block;margin-bottom:4px}
+.fb .hand.ok{color:var(--green)}
+.prog{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin:4px 0 16px}
+.prog i{display:block;height:100%;background:var(--blue);width:0;transition:width .3s}
+.score{text-align:center;padding:10px 0}
+.score .big{font-family:Kalam,cursive;color:var(--red);font-size:clamp(56px,12vw,88px);line-height:1}
+.score p{color:var(--mute)}
+.hist{font-size:14px;color:var(--mute);margin-top:12px}
+</style>
+<main class="wrap">
+
+<section class="view" id="v-qcm">
+  <div class="bar">
+    <select id="qSess" aria-label="Session">
+      <option value="all">Toutes les sessions</option>
+      <option value="S1">S1 · Intro, Uppsala, liability of foreignness</option>
+      <option value="S2">S2 · Global trends</option>
+      <option value="S3">S3 · Opportunités & modes d'entrée</option>
+      <option value="S5">S5 · Market research, PESTEL, concurrence, STP</option>
+      <option value="S6">S6 · Ville, diagnostic, entrée, 4P, Hofstede, SMART</option>
+      <option value="EX">Examen 2025/26</option>
+      <option value="err">Mes erreurs à revoir</option>
+    </select>
+    <select id="qLen" aria-label="Nombre de questions">
+      <option value="10">10 questions (format examen)</option>
+      <option value="20">20 questions</option>
+      <option value="999">Toutes</option>
+    </select>
+    <button class="btn pri" id="qStart">Lancer</button>
+  </div>
+  <div class="card margin" id="qBox"></div>
+  <p class="hist" id="qHist"></p>
+</section>
+
+<style>
+.fc{perspective:1200px;cursor:pointer;min-height:260px}
+.fc .in{position:relative;min-height:260px;transition:transform .45s;transform-style:preserve-3d}
+.fc.flip .in{transform:rotateY(180deg)}
+.fc .face{position:absolute;inset:0;backface-visibility:hidden;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.fc .back{transform:rotateY(180deg);background:var(--soft)}
+.fc .term{font-size:clamp(24px,4vw,32px);font-weight:700;line-height:1.15;text-wrap:balance}
+.fc .def{font-size:17px}
+.fc .ex{font-family:Kalam,cursive;color:var(--red);font-size:18px}
+.hint{color:var(--mute);font-size:14px}
+</style>
+<section class="view" id="v-cartes">
+  <div class="bar">
+    <select id="fSess" aria-label="Filtre flashcards"><option value="all">Tous les concepts</option><option value="S1">S1</option><option value="S2">S2</option><option value="S3">S3</option><option value="S5">S5</option><option value="S6">S6</option></select>
+    <button class="btn" id="fShuf">Mélanger</button>
+    <span class="hint" id="fPos"></span>
+  </div>
+  <div class="fc" id="fc" tabindex="0" role="button" aria-label="Retourner la carte"><div class="in"><div class="face front"></div><div class="face back"></div></div></div>
+  <div class="bar" style="margin-top:14px;justify-content:space-between">
+    <button class="btn" id="fPrev">← Précédente</button>
+    <span class="hint">Touche la carte pour la retourner</span>
+    <button class="btn pri" id="fNext">Suivante →</button>
+  </div>
+</section>
+
+<style>
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin-bottom:18px}
+.cbtn{text-align:left;border:1.5px solid var(--line);background:var(--paper);border-radius:12px;padding:14px;min-height:44px}
+.cbtn.on{border-color:var(--blue);background:var(--soft)}
+.cbtn small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.case h2{font-size:clamp(22px,3.4vw,28px);line-height:1.12;margin:0 0 6px;text-wrap:balance}
+.case .txt p{margin:0 0 10px}
+.case details.ctx{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:12px 0 18px}
+.case summary{font-weight:600;cursor:pointer;min-height:32px}
+.cq{border-top:1px dashed var(--line);padding-top:18px;margin-top:18px}
+.cq h3{font-size:17px;margin:0 0 10px;line-height:1.4}
+.cq h3 .pts{color:var(--red);font-family:Kalam,cursive;font-size:18px;white-space:nowrap}
+textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:16px;background:var(--paper);color:var(--blue);line-height:1.5;resize:vertical}
+.corr{display:none;margin-top:12px}
+.corr.on{display:block}
+.model{background:var(--soft);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.model b.l{display:block;font-family:Kalam,cursive;color:var(--red);font-size:19px;font-weight:700;margin-bottom:2px}
+.model p{margin:0 0 8px}.model ul{margin:0;padding-left:20px}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;min-height:40px;cursor:pointer}
+.check input{width:20px;height:20px;flex:none;margin-top:3px;accent-color:var(--green)}
+.total{position:sticky;bottom:12px;margin-top:22px;background:var(--ink);color:var(--paper);border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.total b{font-family:Kalam,cursive;font-size:24px}
+.note{font-size:13px;color:var(--mute)}
+</style>
+<section class="view" id="v-cas">
+  <div class="cases" id="caseList"></div>
+  <div class="card case" id="caseBox"></div>
+</section>
+
+<style>
+.meth h2{font-size:clamp(22px,3.4vw,28px);margin:0 0 12px;line-height:1.12}
+.formula{font-size:clamp(17px,2.4vw,20px);font-weight:600;background:var(--soft);border-left:4px solid var(--blue);padding:14px 16px;border-radius:8px;margin:0 0 18px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin:14px 0 20px}
+.pair div{border-radius:12px;padding:14px 16px}
+.pair .no{background:var(--redsoft)}.pair .yes{background:var(--greensoft)}
+.pair .hand{font-size:19px;display:block}
+.pair .no .hand{color:var(--red)}.pair .yes .hand{color:var(--green)}
+.meth table{width:100%;border-collapse:collapse;font-size:15px}
+.meth th,.meth td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.meth th{font-size:13px;color:var(--mute);font-weight:600}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<section class="view meth" id="v-methode">
+  <div class="card margin">
+    <h2>La formule qui rapporte des points</h2>
+    <p class="formula">Concept du cours → indice précis du cas → conséquence pour la décision</p>
+    <p>La prof l'a écrit : une réponse générique vaut zéro. Chaque argument doit nommer un outil, le relier à une phrase du cas, puis dire ce que ça change pour l'entreprise.</p>
+    <div class="pair">
+      <div class="no"><span class="hand">0 point</span>“Kenya has economic problems and the market is competitive.”</div>
+      <div class="yes"><span class="hand">Points pleins</span>“Economic (PESTEL): consumers are price-sensitive and fuel prices fluctuate. This threatens BoltFood's margins, so the pricing model must keep delivery fees low and transparent.”</div>
+    </div>
+    <h2>Quel outil pour quelle question</h2>
+    <table class="stack">
+      <thead><tr><th>Si on te demande…</th><th>Utilise</th><th>Session</th></tr></thead>
+      <tbody>
+        <tr><td>Analyse externe, opportunités / menaces</td><td>PESTEL ciblé + market attractiveness (Market, Customers, Competition, Access) + verdict strong / conditional / weak fit</td><td>S5</td></tr>
+        <tr><td>L'entreprise peut-elle y aller ?</td><td>Export diagnostic (8 dimensions), SWOT, attractiveness × ability to capture value</td><td>S3, S6</td></tr>
+        <tr><td>Pourquoi s'internationaliser</td><td>4 motifs (market, resource, strategic asset/network, efficiency) + push / pull</td><td>S1</td></tr>
+        <tr><td>Comment / à quel rythme</td><td>Uppsala vs Born Global, concentration vs dispersion</td><td>S1, S6</td></tr>
+        <tr><td>Difficultés d'un entrant étranger</td><td>Liability of foreignness : unfamiliarity, relational disadvantage, lack of legitimacy</td><td>S1</td></tr>
+        <tr><td>Concurrence, avantage concurrentiel</td><td>Direct / indirect / substitute, Porter (2 forces prioritaires), mini benchmark</td><td>S5</td></tr>
+        <tr><td>Cible et positionnement</td><td>STP : segments par besoin + comportement, 4 critères de ciblage, phrase de positionnement</td><td>S5</td></tr>
+        <tr><td>Standardiser ou adapter</td><td>Glocalisation + 4P (prix : 7C ; place : distribution ; promotion : Hofstede)</td><td>S6</td></tr>
+        <tr><td>Mode d'entrée</td><td>Export, licence/franchise, JV, FDI, digital : contrôle vs risque vs ressources vs savoir local</td><td>S3, S6</td></tr>
+        <tr><td>Objectifs de lancement</td><td>SMART</td><td>S6</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+</main>
+
+<script>
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem('ie_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('ie_'+k,JSON.stringify(v))}catch(e){}}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- QCM ---------- */
+const Q=[
+["S1","According to Oviatt & McDougall (2005), international entrepreneurship is:",["The export of products by large multinationals","The discovery, enactment, evaluation and exploitation of opportunities across national borders","Any company that has foreign suppliers","Copying a domestic business model in another country"],1,"C'est LA définition du cours. Le mot-clé : opportunities across national borders."],
+["S1","“The pursuit of opportunity beyond the resources you currently control” is a definition of entrepreneurship by:",["Hofstede","Porter","Stevenson","Johanson & Vahlne"],2,"Stevenson (2013). Utile pour rappeler que l'entrepreneur international manque souvent de ressources."],
+["S1","Compared with international business, international entrepreneurship mainly focuses on:",["Established firms with abundant resources","Young ventures under resource constraints and high uncertainty","Risks that can be precisely estimated","Managerial rather than entrepreneurial decisions"],1,"Slide « Same world, different lens » : IE = jeunes entreprises, ressources limitées, forte incertitude, décision entrepreneuriale."],
+["S1","A French startup opens a small team in Lisbon to recruit specialised developers. This is mainly:",["Market-seeking","Resource-seeking","Efficiency-seeking","Strategic asset-seeking"],1,"Aller chercher du talent, de la technologie ou du savoir = resource-seeking."],
+["S1","A startup expands abroad mainly to follow its existing customers who moved there. This is:",["Market-seeking","Resource-seeking","Efficiency-seeking","Network-seeking"],0,"Suivre ses clients, atteindre des marchés plus grands ou des niches = market-seeking."],
+["S1","A venture enters a country to gain access to distribution networks, partners and local legitimacy. This is:",["Market-seeking","Efficiency-seeking","Strategic asset / network-seeking","Resource-seeking"],2,"« Being there gives us something we cannot easily build alone » : partenaires, réseaux, légitimité."],
+["S1","Which of these is a PUSH factor for internationalization?",["Growing demand abroad","A foreign investor's interest","A small, saturated domestic market","A partner opportunity abroad"],2,"Push = quelque chose chez soi pousse à partir (marché domestique petit, croissance lente, forte concurrence). BoltFood face à la saturation des capitales européennes = push."],
+["S1","In the Uppsala model, firms internationalize:",["From inception in many markets","Gradually, increasing commitment as experiential knowledge grows","Only through FDI","Randomly, depending on opportunities"],1,"Uppsala = learn, then commit. Souvent des marchés proches d'abord."],
+["S1","Born globals / international new ventures typically:",["Enter distant markets only after 12 years","Rely on experiential learning only","Are international from or near inception, using knowledge, capabilities and networks","Have abundant resources"],2,"Born global : international dès le départ, ressources souvent limitées, engagement international précoce."],
+["S1","A French food startup's product is liked in Japan, but retailers refuse to list an unknown foreign brand. Which liability of foreignness is this?",["Unfamiliarity","Relational disadvantage","Lack of legitimacy","Visible cost"],2,"« They don't know us » : marque inconnue, manque de confiance = lack of legitimacy."],
+["S1","A German SaaS startup in Brazil underestimates local data-protection rules. Which liability is this?",["Unfamiliarity","Relational disadvantage","Lack of legitimacy","Efficiency-seeking"],0,"« We don't know them » : méconnaissance des clients, règles, pratiques = unfamiliarity."],
+["S1","A Moroccan startup cannot find reliable retail partners in France. Which liability is this?",["Unfamiliarity","Relational disadvantage","Lack of legitimacy","Push factor"],1,"« We don't know anyone » : réseaux limités, accès difficile aux partenaires = relational disadvantage."],
+["S1","Which is a HIDDEN cost of foreignness?",["Translation","Transport","Building trust with local partners","Legal compliance fees"],2,"Coûts cachés : apprendre le marché, trouver des partenaires fiables, construire la confiance, adapter l'offre, faire des erreurs."],
+["S2","According to the “internationalization starter pack”, the key shift is that small ventures need:",["Ownership of foreign infrastructure","Access to infrastructure rather than ownership of it","A foreign subsidiary from day one","A distributor in every country"],1,"Shopify, Stripe, TikTok, DHL… on loue des capacités globales au lieu de les posséder."],
+["S2","The Gymshark case mainly shows that:",["Physical stores are needed before going global","Digital communities can become international before formal international structures do","Influencers are too expensive for startups","External funding is required to grow abroad"],1,"Communauté de créateurs fitness → clients dans 200+ pays avant des structures formelles."],
+["S2","Moving production closer to the home market for speed and resilience (e.g. a French brand producing in Morocco or Portugal) is:",["Offshoring","Nearshoring","Reshoring","Friendshoring"],1,"Nearshoring = plus proche pour la vitesse et la résilience. Reshoring = rapatrier. Friendshoring = pays politiquement alignés."],
+["S2","Favouring politically aligned countries for production is called:",["Friendshoring","Offshoring","Reshoring","Nearshoring"],0,"Friendshoring : la géopolitique change OÙ on opère."],
+["S2","The EU tightening customs on small e-commerce parcels (Shein/Temu) illustrates that:",["Regulation never affects digital firms","A business model can work internationally partly because the rules allow it","Low-cost production is the only success factor","Platforms do not need logistics"],1,"Un changement de règle peut modifier l'économie unitaire du jour au lendemain."],
+["S2","The Notpla case (seaweed packaging) shows that regulation can:",["Only constrain markets","Create new needs and entrepreneurial opportunities","Stop all innovation","Replace customer demand"],1,"Directive plastiques à usage unique → nouveau besoin → opportunité."],
+["S2","True or False: AI tools reduce the cost of testing a foreign market AND automatically create trust and local relationships.",["True","False"],1,"Faux : les outils réduisent le coût du test, mais ne créent ni confiance, ni product-market fit, ni relations locales."],
+["S3","“Market size tells you where to look, not whether you can capture value.” This means:",["A big market is always a good opportunity","A big market ≠ a good opportunity","Small markets should be avoided","Population is the best indicator"],1,"Exemple de la Chine (1,4 milliard). Taille = hypothèse, pas preuve."],
+["S3","In the course, opportunity priority is defined as:",["Market size + growth","Market attractiveness × ability to capture value","Number of competitors × price","GDP × population"],1,"Formule clé à citer dans presque toutes les questions d'analyse de marché."],
+["S3","A market is very attractive, but the firm's ability to capture it is low. In the prioritization matrix, it is:",["Priority","Investigate","Opportunistic","Low priority"],1,"Investigate : attractif, mais des lacunes de capacités doivent être résolues."],
+["S3","A market is easy to enter but offers limited upside. In the matrix, it is:",["Priority","Investigate","Opportunistic","Low priority"],2,"Opportunistic = forte capacité, faible attractivité."],
+["S3","Which is NOT one of the five elements of the anatomy of a market opportunity?",["Problem / need","Customers","Gap","Brand logo"],3,"Les 5 : Problem/need, Customers, Value, Gap, Access. S'il en manque un, ce n'est pas encore une vraie opportunité."],
+["S3","“Does the opportunity travel?” is tested at four levels. Which list is correct?",["Problem, solution, business model, venture","Price, product, place, promotion","Political, economic, social, legal","Strengths, weaknesses, opportunities, threats"],0,"Parfois le problème voyage mais la solution ou le business model doit changer (ex. BoltFood : carte bancaire → M-Pesa)."],
+["S3","True or False: macro attractiveness (GDP growth, population) is proof of demand.",["True","False"],1,"Faux : c'est un générateur d'hypothèses. La preuve vient des données clients."],
+["S3","Which entry mode requires the lowest resource commitment?",["FDI","Joint venture","Exporting","Wholly-owned subsidiary"],2,"Export : simple, peu coûteux, mais moins de contrôle."],
+["S3","Compared with a joint venture, a wholly-owned subsidiary offers:",["Less control and shared risk","Full control but all the risk and cost","Local partner knowledge by default","No investment"],1,"Question classique (cas Gojek) : contrôle total vs risque et coût supportés seuls."],
+["S6","The main drawback of licensing / franchising is:",["Slow expansion","Quality control issues","Very high investment","No brand use"],1,"Avantage : expansion rapide. Inconvénient : contrôle de la qualité (McDonald's)."],
+["S6","Partnerships / joint ventures offer local knowledge, but their main risk is:",["Possible conflicts between partners","Zero local knowledge","Full ownership","No sharing of profits"],0,"Exemple IKEA en Inde avec un groupe local."],
+["S6","Netflix entering many markets through its app is an example of:",["Exporting","Digital entry","Franchising","Joint venture"],1,"Digital entry : rapide et peu d'investissement, mais dépend de l'usage d'internet."],
+["S5","A good PESTEL analysis:",["Fills every box","Identifies the external factors that could change the decision","Lists all laws in the country","Focuses only on politics"],1,"« Do not fill the boxes if not needed. » Écris des facteurs décisionnels, pas génériques."],
+["S5","The four filters of market attractiveness are:",["Market, Customers, Competition, Access","Price, Product, Place, Promotion","Political, Economic, Social, Legal","Costs, Competitors, Currency, Customers"],0,"Market (potentiel), Customers (fit), Competition (espace pour gagner), Access (peut-on entrer et opérer)."],
+["S5","“70% of our sales are online” becomes a STRENGTH for a new market only if:",["It is written in the SWOT","Target customers in that market actually buy this category online","The company is French","Competitors sell offline"],1,"Un fait n'est pas encore une force : il le devient comparé à ce que le marché exige."],
+["S5","BoltFood's interviews with Kenyan consumers and restaurant owners are:",["Secondary research","Primary research","Authoritative data","Market signals"],1,"Primaire = nouvelles données collectées (entretiens, sondages, observations). Secondaire = données existantes."],
+["S5","True or False: if AI gives you a market figure, you can put it directly in your report.",["True","False"],1,"Faux : l'IA n'est pas une source. Retrouve et vérifie la source originale, et triangule avec au moins 2 sources indépendantes."],
+["S5","A “conditional fit” verdict means:",["The market is perfect","The market appears attractive, but only if specific conditions are solved","There are major barriers, do not enter","No data available"],1,"Verdict très utile à l'examen : BoltFood au Kenya = conditional fit."],
+["S5","Market research should start with:",["A Google search","A business decision / question","A list of random facts","A SWOT"],1,"Decision-first : « Can NOVA win there with its offer, budget and timeline? »"],
+["S5","Which is NOT one of Porter's Five Forces?",["Buyer power","Threat of substitutes","Government regulation","Rivalry among existing firms"],2,"Les 5 : rivalité, nouveaux entrants, pouvoir des acheteurs, pouvoir des fournisseurs, substituts. La réglementation relève du PESTEL."],
+["S5","For a food-delivery app, customers cooking at home is a:",["Direct competitor","Indirect competitor","Substitute solution","Supplier"],2,"Direct = offre similaire, même besoin. Indirect = offre différente, même besoin. Substitut = autre façon de résoudre le besoin."],
+["S5","The four targeting criteria taught in class are:",["Market potential, accessibility, competitive opportunity, company fit","Age, gender, city, income","Price, product, place, promotion","Size, growth, GDP, inflation"],0,"À citer explicitement quand tu justifies ta cible dans une question STP."],
+["S5","Good segmentation combines:",["Age and city only","Needs and buying behaviours","Only income","Only nationality"],1,"Le workshop STP insiste : pas seulement l'âge ou la ville."],
+["S5","The positioning statement template is:",["For [target], [brand] is the [category] that [value proposition] because [reason to believe]","We are the best brand in the world","[Brand] sells [product] at [price]","Our mission is to grow"],0,"Reason to believe = la preuve que l'entreprise peut tenir sa promesse."],
+["S6","In the city attractiveness scorecard, the highest suggested weight is:",["Launch feasibility (20%)","Access to channels (25%)","Target customer potential (30%)","Competitive opportunity (25%)"],2,"30 / 25 / 25 / 20. Message clé : la ville la plus grande n'est pas toujours la meilleure, suis ta cible."],
+["S6","Which is one of the four STRUCTURAL dimensions of the export diagnostic?",["Communication","Logistics","Price","Distribution"],1,"Structurelles : production & supply, finance, logistics, organization & HR. Marketing : product, distribution, price, communication."],
+["S6","In a SWOT, strengths and weaknesses come from:",["The external analysis (PESTEL, Porter)","The internal diagnostic","Competitors' websites","Customers only"],1,"S&W = interne. O&T = externe. Le SWOT est le pont entre analyse et stratégie."],
+["S6","Targeting one segment in one country is a:",["Dispersion strategy","Concentration strategy","Born global strategy","Franchise strategy"],1,"Concentration = 1 segment + 1 pays. Dispersion = plusieurs segments / plusieurs pays."],
+["S6","Product standardization is best suited for:",["Food and beverages","Regulated industries","Technology and luxury goods (iPhone, Rolex)","Culturally sensitive products"],2,"L'adaptation convient à l'alimentaire et aux secteurs régulés (McDonald's en Inde)."],
+["S6","Netflix and Spotify offering lower prices in some countries is:",["Standardized (ethnocentric) pricing","Adapted (polycentric / geocentric) pricing","Skimming","Dumping"],1,"Prix adapté au pouvoir d'achat local, bon pour le grand public."],
+["S6","Which is NOT one of the 7Cs of the international pricing compass?",["Currency rates","Control by government","Cultural differences","Celebrities"],3,"Les 7C : Costs, Competitors, Currency rates, Customers, Channels of distribution, Cultural differences, Control by government."],
+["S6","Distributing chocolate bars and soft drinks through as many outlets as possible is:",["Exclusive distribution","Selective distribution","Intensive distribution","Direct distribution"],2,"Intensive = beaucoup de points de vente, produits peu chers / achats d'impulsion."],
+["S6","Omnichannel differs from multichannel because it:",["Uses only one channel","Seamlessly integrates all channels for a consistent customer experience","Avoids digital channels","Uses separate, unconnected channels"],1,"Expérience fluide, données centralisées (exemple Amazon)."],
+["S6","In Hofstede's model, “uncertainty avoidance” refers to:",["Acceptance of hierarchy","Need for rules and planning vs flexibility","Individual vs group orientation","Short-term focus"],1,"Power distance = acceptation de la hiérarchie. Individualism = « I » vs « We »."],
+["S6","In the SMART objective “Get 5,000 active users within 12 months”, the part “within 12 months” makes it:",["Specific","Attainable","Relevant","Timely"],3,"Toujours une échéance. Measurable = chiffré, Attainable = réaliste pour tes ressources."],
+["EX","International entrepreneurship is best understood as:",["Creating new ventures only inside one country","Pursuing opportunities across national borders","Replicating domestic strategies abroad without change","Exporting only physical products"],1,"Question de l'examen 2025/26."],
+["EX","“Social capital” in an international context refers to:",["Cash reserves used for expansion","Network ties and trusting relationships in foreign markets","Marketing budget allocation","Government support for exports"],1,"Lien avec la relational disadvantage : sans réseau, on paie la liability of foreignness."],
+["EX","Which entry mode provides the highest level of control?",["Licensing","Exporting through intermediaries","Franchising","Foreign Direct Investment"],3,"FDI = propriété à l'étranger = contrôle maximal, mais coût et risque élevés."],
+["EX","True or False: licensing is a low-risk strategy because the foreign partner handles operations.",["True","False"],0,"Vrai : faible risque et faible investissement, en échange d'un contrôle faible."],
+["EX","Joint ventures are useful when:",["100% ownership is desired","Local knowledge and resource sharing are needed","Firms want to avoid sharing profits","Companies avoid long-term commitment"],1,"Savoir local + partage des ressources et du risque."],
+["EX","True or False: franchising gives partners rights to run your brand.",["True","False"],0,"Vrai."],
+["EX","True or False: FDI involves ownership abroad.",["True","False"],0,"Vrai : participation au capital d'une entreprise ou d'un projet étranger."],
+["EX","“Glocalization” refers to:",["Standardizing products everywhere","Different business models per city","Standardizing the core + adapting the periphery","Outsourcing all marketing"],2,"Think global, act local : identité de marque cohérente, 4P adaptés."],
+["EX","True or False: positioning means creating a distinct place in the customer's mind.",["True","False"],0,"Vrai."],
+["EX","Which of the 4Ps is most affected by infrastructure differences?",["Product","Price","Place","Promotion"],2,"Place = distribution, logistique. Au Kenya : adresses imprécises, routes inégales."]
+].map((r,i)=>({id:i,s:r[0],q:r[1],o:r[2],a:r[3],e:r[4]}));
+
+let run=[],qi=0,good=0,answered=false;
+const qBox=document.getElementById('qBox');
+const errs=()=>LS.get('errs',[]);
+function startQ(){
+  const s=document.getElementById('qSess').value,n=+document.getElementById('qLen').value;
+  let pool=s==='all'?Q:s==='err'?Q.filter(x=>errs().includes(x.id)):Q.filter(x=>x.s===s);
+  if(!pool.length){qBox.innerHTML='<p class="q">Aucune erreur enregistrée pour l\'instant.</p><p class="hint">Fais quelques QCM, tes mauvaises réponses arriveront ici.</p>';return}
+  run=shuffle(pool).slice(0,n).map(x=>{const idx=shuffle(x.o.map((_,k)=>k));return x.o.length===2?{...x,ord:[0,1]}:{...x,ord:idx}});
+  qi=0;good=0;showQ();
+}
+function showQ(){
+  answered=false;const x=run[qi];
+  qBox.innerHTML=`<div class="meta"><span class="tag">${esc(x.s==='EX'?'Examen 25/26':x.s)}</span><span>Question ${qi+1} / ${run.length} · ${good} bonne${good>1?'s':''}</span></div>
+  <div class="prog"><i style="width:${qi/run.length*100}%"></i></div>
+  <p class="q">${esc(x.q)}</p>
+  <div class="opts">${x.ord.map((k,j)=>`<button class="opt" data-k="${k}"><b>${'ABCD'[j]}</b><span>${esc(x.o[k])}</span></button>`).join('')}</div>
+  <div class="fb" id="fb"></div>`;
+}
+qBox.addEventListener('click',e=>{
+  const b=e.target.closest('.opt');
+  if(b&&!answered){
+    answered=true;const x=run[qi],k=+b.dataset.k,ok=k===x.a;
+    if(ok)good++;
+    let er=errs();er=ok?er.filter(i=>i!==x.id):[...new Set([...er,x.id])];LS.set('errs',er);
+    qBox.querySelectorAll('.opt').forEach(o=>{o.disabled=true;const kk=+o.dataset.k;if(kk===x.a)o.classList.add('good');else if(kk===k)o.classList.add('bad')});
+    const fb=document.getElementById('fb');fb.classList.add('on');
+    fb.innerHTML=`<span class="hand ${ok?'ok':''}">${ok?'Juste !':'Pas tout à fait.'}</span>${esc(x.e)}<div style="margin-top:12px"><button class="btn pri" id="qNext">${qi<run.length-1?'Question suivante →':'Voir ma note'}</button></div>`;
+    document.getElementById('qNext').focus({preventScroll:true});
+    return;
+  }
+  if(e.target.id==='qNext'){qi++;qi<run.length?showQ():endQ()}
+  if(e.target.id==='qAgain')startQ();
+});
+function endQ(){
+  const n=run.length,note=(good/n*20).toFixed(1).replace('.0','');
+  const h=LS.get('hist',[]);h.unshift({d:new Date().toLocaleDateString('fr-FR'),g:good,n});LS.set('hist',h.slice(0,8));
+  qBox.innerHTML=`<div class="score"><div class="big">${note}/20</div><p>${good} bonnes réponses sur ${n}${n===10?` · soit ${(good*0.5).toString().replace('.',',')}/5 au barème de l'examen`:''}</p>
+  <div class="bar" style="justify-content:center"><button class="btn pri" id="qAgain">Recommencer</button></div></div>`;
+  hist();
+}
+function hist(){const h=LS.get('hist',[]);document.getElementById('qHist').textContent=h.length?'Derniers essais : '+h.map(x=>`${x.g}/${x.n} (${x.d})`).join(' · ')+' · Erreurs à revoir : '+errs().length:''}
+document.getElementById('qStart').onclick=startQ;
+
+/* ---------- FLASHCARDS ---------- */
+const F=[
+["S1","International entrepreneurship","Discovery, enactment, evaluation and exploitation of opportunities across national borders to create future goods and services.","Oviatt & McDougall, 2005"],
+["S1","Liability of foreignness","Extra costs a firm faces just because it is foreign: unfamiliarity, relational disadvantage, lack of legitimacy.","BoltFood : marque inconnue en Afrique"],
+["S1","4 reasons to go international","Market-seeking, resource-seeking, strategic asset / network-seeking, efficiency-seeking.","BoltFood = market-seeking (saturation UE)"],
+["S1","Push vs Pull","Push: something at home pushes you out (small market, slow growth). Pull: something abroad attracts you (growing demand, partners).","BoltFood : push + pull"],
+["S1","Uppsala model","Gradual internationalization: experiential learning, closer markets first, commitment increases step by step.","Learn, then commit"],
+["S1","Born global / INV","International from or near inception; relies on knowledge, capabilities and networks; often limited resources.","Plug'Heur, SaaS européens"],
+["S1","Social capital","Network ties and trusting relationships in foreign markets; reduces relational disadvantage.","Partenariats locaux"],
+["S2","Access vs ownership","Small ventures rent global capabilities (Shopify, Stripe, TikTok, DHL, cloud) instead of owning infrastructure.","Starter pack"],
+["S2","Near / off / re / friend-shoring","Offshoring: farther for cost. Nearshoring: closer for speed. Reshoring: bring home. Friendshoring: politically aligned countries.","Maroc / Portugal = nearshoring pour la France"],
+["S2","Regulation as opportunity","A rule change can create a new need (Notpla, single-use plastics) or break unit economics (EU small-parcel customs, Shein/Temu).",""],
+["S3","Opportunity priority","Market attractiveness × ability to capture value.","Matrice : Priority / Investigate / Opportunistic / Low priority"],
+["S3","Anatomy of an opportunity","Problem/need, Customers, Value, Gap, Access. One missing = not yet an opportunity.",""],
+["S3","Does it travel?","Problem? Solution? Business model? Venture fit?","Le problème voyage, le modèle doit changer"],
+["S5","Market attractiveness filters","Market, Customers, Competition, Access → verdict: strong, conditional or weak fit.",""],
+["S5","Decision-relevant PESTEL","Only factors that could change the recommendation. “Regulated industry” is too generic.","Do not fill the boxes if not needed"],
+["S5","Primary vs secondary research","Primary: new data you collect (interviews, surveys). Secondary: existing data (reports, statistics). Triangulate with 2+ sources.","AI is not a source"],
+["S5","Competitor types","Direct: similar offer, same need. Indirect: different offer, same need. Substitute: another way to solve the need.",""],
+["S5","Targeting criteria","Market potential, accessibility, competitive opportunity, company fit.",""],
+["S5","Positioning statement","For [target], [brand] is the [category] that [value proposition] because [reason to believe].",""],
+["S6","City scorecard","Target potential 30% · Competitive opportunity 25% · Access to channels 25% · Launch feasibility 20%.","Pas forcément la plus grande ville"],
+["S6","Export diagnostic","8 dimensions. Structural: production, finance, logistics, organization & HR. Marketing: product, distribution, price, communication.",""],
+["S6","Entry modes","Exporting (cheap, low control) · Licensing/franchising (fast, quality risk) · JV (local knowledge, conflicts) · FDI (full control, costly) · Digital (fast, needs internet).",""],
+["S6","Glocalization","Think global, act local: consistent core brand, adapted 4Ps.","Standardize core + adapt periphery"],
+["S6","7Cs of pricing","Costs, Competitors, Currency rates, Customers, Channels, Cultural differences, Control by government.",""],
+["S6","Hofstede (6 dimensions)","Power distance, individualism/collectivism, masculinity/femininity, uncertainty avoidance, long-term orientation, indulgence/restraint.",""],
+["S6","SMART","Specific, Measurable, Attainable, Relevant, Timely.","“5,000 active users within 12 months”"]
+];
+let fl=F.slice(),fi=0;const fc=document.getElementById('fc');
+function showF(){const c=fl[fi];fc.classList.remove('flip');
+  fc.querySelector('.front').innerHTML=`<span class="tag">${esc(c[0])}</span><div class="term">${esc(c[1])}</div><span class="hint">Essaie de la définir à voix haute, puis retourne.</span>`;
+  fc.querySelector('.back').innerHTML=`<div class="def">${esc(c[2])}</div>${c[3]?`<div class="ex">${esc(c[3])}</div>`:''}`;
+  document.getElementById('fPos').textContent=`${fi+1} / ${fl.length}`}
+function filtF(sh){const s=document.getElementById('fSess').value;fl=F.filter(c=>s==='all'||c[0]===s);if(sh)fl=shuffle(fl);fi=0;showF()}
+fc.onclick=()=>fc.classList.toggle('flip');
+fc.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();fc.classList.toggle('flip')}};
+document.getElementById('fNext').onclick=()=>{fi=(fi+1)%fl.length;showF()};
+document.getElementById('fPrev').onclick=()=>{fi=(fi-1+fl.length)%fl.length;showF()};
+document.getElementById('fSess').onchange=()=>filtF(false);
+document.getElementById('fShuf').onclick=()=>filtF(true);
+document.addEventListener('keydown',e=>{if(location.hash!=='#cartes'||e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')document.getElementById('fNext').click();if(e.key==='ArrowLeft')document.getElementById('fPrev').click()});
+
+/* ---------- CAS ---------- */
+const C=[
+{id:"bolt",t:"BoltFood au Kenya",s:"Examen 2025/26 · 15 pts",ctx:["BoltFood (Bolt, Estonie) fait face à la saturation de plusieurs capitales européennes et étudie le Kenya, « Silicon Savannah » : smartphones très répandus, urbanisation rapide, usage massif du mobile money (M-Pesa) mais peu de cartes bancaires.","Contraintes : logistique fragmentée, trafic intense aux heures de pointe, carburant volatil, clients sensibles au prix, restaurants souvent informels sans outils digitaux, adresses imprécises, livreurs sur motos personnelles, application inégale du droit du travail.","Concurrents : Jumia Food (pionnier, marque forte, grandes chaînes) et Glovo (gros budget marketing, restaurants milieu de gamme, couverture hors du centre de Nairobi). BoltFood : réputation d'efficacité, prix compétitifs, appli simple, mais pas de notoriété en Afrique.","Clients : frais de livraison bas ou justifiés, rapidité (retards tolérés si trafic), paiement mobile indispensable, promotions importantes. Restaurants : commissions flexibles, possibilité de mettre en pause, aide à l'onboarding ; peur de contrats rigides imposés par un acteur européen.","Option étudiée : flotte hybride (indépendants + riders Bolt aux pics). Le Kenya pourrait servir de porte d'entrée vers l'Ouganda, la Tanzanie et le Rwanda."],
+q:[
+{p:4,t:"Conduct an external analysis of the Kenyan market specifically for BoltFood, then identify the most critical opportunities and threats.",m:["<b>Tool:</b> decision-relevant PESTEL + market attractiveness (Market, Customers, Competition, Access).","<b>Economic:</b> price-sensitive consumers, rising living costs, volatile fuel prices → pressure on delivery fees and margins.","<b>Social:</b> large youth population, fast urbanisation → growing demand for convenience.","<b>Technological:</b> high smartphone use, M-Pesa → digital services easy to adopt, but card-based model does not travel.","<b>Legal:</b> variable enforcement of labour rules → uncertainty on rider status and costs.","<b>Infrastructure (Access):</b> congestion, uneven roads, no precise addresses → delivery reliability at risk.","<b>Opportunities:</b> rising digital consumption, mobile money, gateway to East Africa. <b>Threats:</b> entrenched rivals, price war, operating costs, scalability.","<b>Verdict:</b> conditional fit — attractive only if BoltFood adapts payments, logistics and pricing."],c:["PESTEL ciblé (pas toutes les cases)","Chaque facteur relié à un indice du cas","Conséquence pour BoltFood à chaque facteur","Opportunités et menaces clairement séparées et hiérarchisées","Verdict final (conditional fit / attractiveness × ability)"]},
+{p:2,t:"Identify two operational challenges BoltFood will face in Kenya and suggest practical solutions based on the case.",m:["<b>1. Last-mile delivery without precise addresses and uneven roads</b> → GPS pin-drop and landmarks in the app, in-app call/WhatsApp between rider and customer, motorbike-based routing.","<b>2. Reliability at peak hours with independent riders on personal motorbikes</b> → the hybrid fleet: independent riders + a small pool of Bolt-managed riders at lunch and evening, with peak bonuses.","Alternative: informal restaurants with no digital tools → onboarding support, simple digital menu tool, “pause” button."],c:["Deux défis distincts tirés du cas","Une solution concrète et faisable pour chacun","Solution reliée à une contrainte du cas (adresses, motos, pics)"]},
+{p:2,t:"Describe one competitive advantage BoltFood could develop in Kenya despite its late entry.",m:["<b>Cost/efficiency leadership adapted locally:</b> BoltFood's known strengths (efficiency, competitive pricing, streamlined app) can become an advantage if combined with low, transparent delivery fees and native M-Pesa payment.","This answers the customers' top needs (low fees, mobile money, promotions) better than Jumia (brand, big chains) and Glovo (marketing-heavy).","Alternative: be the most flexible platform for restaurants (flexible commissions, pause option, onboarding help), which answers their fear of rigid European contracts. Late entry lets BoltFood learn from rivals' gaps."],c:["Avantage précis (pas « être meilleur »)","Basé sur une ressource réelle de Bolt","Comparé à Jumia et Glovo","Lien avec un besoin client ou restaurant du cas"]},
+{p:2,t:"Should BoltFood standardize or adapt its service offering for Kenya? Provide two short arguments based on clues in the case.",m:["<b>Adapt — glocalization:</b> keep the core (app, efficiency, brand) and adapt the periphery.","<b>Argument 1 (Price/payment):</b> the European model relies on card payments, while Kenyans mainly pay with mobile money and are price-sensitive.","<b>Argument 2 (Place):</b> the European model assumes predictable infrastructure and stable fleets; in Kenya, riders use personal motorbikes and many areas lack addresses."],c:["Position claire : adapter (glocalisation)","Argument 1 avec indice du cas","Argument 2 avec indice du cas","Lien avec les 4P"]},
+{p:3,t:"Using the STP framework, propose a segmentation, targeting and positioning strategy for BoltFood in Kenya. Explain how it differentiates the company from Glovo and Jumia Food.",m:["<b>Segmentation (needs + behaviour):</b> (A) price-sensitive young urban professionals and students paying with M-Pesa; (B) middle-income families ordering at weekends; (C) independent/informal restaurants underserved by platforms.","<b>Targeting:</b> A first — high market potential (youth, urbanisation), accessible via smartphones, competitive gap (rivals focus on brand/marketing), fits Bolt's low-cost efficiency. Then restaurants C on the supply side.","<b>Positioning:</b> “For young urban Nairobians, BoltFood is the food-delivery app that offers the most affordable, transparent and mobile-money-friendly delivery, because it builds on Bolt's efficient, low-cost platform.”","<b>Differentiation:</b> Jumia = brand and big chains; Glovo = marketing, mid-range restaurants, wide coverage; BoltFood = price, transparency and flexibility."],c:["Au moins 2-3 segments par besoin / comportement","Cible justifiée avec les 4 critères de ciblage","Phrase de positionnement (For… is the… that… because…)","Différenciation explicite vs Jumia ET Glovo"]},
+{p:2,t:"Recommend the most appropriate market entry mode for BoltFood in Kenya. Justify your answer using concepts from international entrepreneurship and entry strategy.",m:["<b>Wholly-owned subsidiary (FDI) + local partnerships.</b>","A platform business needs control over the app, data, quality and pricing; licensing/franchising would weaken quality control.","Partnerships with mobile-money operators, restaurant associations and rider networks reduce the liability of foreignness (unfamiliarity, relational disadvantage) and build social capital.","Uppsala logic: start in Nairobi, learn, then increase commitment towards Uganda, Tanzania and Rwanda.","Defensible alternative: a JV with a local player for local knowledge and shared risk, at the cost of possible conflicts and less control."],c:["Un mode clairement choisi","Justification contrôle / risque / ressources","Concept IE cité (liability of foreignness, social capital, Uppsala)","Alternative ou limite mentionnée"]}
+]},
+{id:"sm",t:"SM, réseau social chinois",s:"Mini-cas du cours",ctx:["Une app sociale chinoise (SM), créée en 2011, domine en Chine grâce à la messagerie et à SMPay (paiement mobile). Elle veut s'internationaliser pour élargir sa base d'utilisateurs, concurrencer les géants mondiaux et servir la diaspora chinoise.","Stratégie : app traduite (anglais, thaï, vietnamien, indonésien, portugais), lancement simultané dans plusieurs régions, renommage de l'app, bureau à Amsterdam (talents, transport, accès au marché européen).","Partenariat « Flagship Smart Airport » à Schiphol pour plus de 500 000 voyageurs chinois. À l'étranger, pas de partenaires locaux pour taxi, shopping, livraison : SM redevient une simple messagerie. Cartes bancaires non-UnionPay d'abord interdites, puis acceptées. Certains gouvernements restreignent SMPay ; la finance est un secteur sensible.","Réseau social basé sur les connaissances (amis acceptés uniquement). Marketing : Messi puis Neymar, célébrités par pays, publicités Facebook, équipes marketing dans quelques pays stratégiques."],
+q:[
+{p:3,t:"Do you believe the platform would succeed in its internationalization efforts? Why or why not?",m:["<b>Unlikely as designed.</b> The problem travels (communication, payment) but the business model does not: its value in China comes from an ecosystem (JD, Didi, Meituan) that does not exist abroad, so it becomes “just another chat app”.","Its social system is based on acquaintances: value depends on network effects, which are weak where friends already use WhatsApp/Messenger.","<b>Liability of foreignness:</b> lack of legitimacy in finance, a sensitive sector; governments restrict SMPay.","<b>Dispersion</b> across many regions simultaneously spreads limited local knowledge too thin."],c:["Position claire (réussite peu probable / conditionnelle)","« Does the opportunity travel? » appliqué","Liability of foreignness ou réglementation citée","Concentration vs dispersion"]},
+{p:2,t:"What are the strengths of the proposed internationalization strategy?",m:["Clear niche: Chinese diaspora and travellers (Schiphol partnership) = market-seeking with an existing customer base.","Amsterdam hub = resource- and network-seeking (talent, transport, partners).","Localization in several languages; strong home capabilities and financial resources; partnership approach to unlock payment rules."],c:["Au moins 2 forces","Reliées à un concept (4 motifs, réseaux, localisation)"]},
+{p:2,t:"What potential weaknesses or challenges do you identify?",m:["No local service ecosystem → weak value proposition.","Regulatory and trust barriers in finance; data confidentiality concerns.","Standardized celebrity promotion (Messi) creates awareness but not usage or trust; Hofstede and local culture are ignored.","Strong incumbents (WhatsApp, Messenger, Line) with network effects."],c:["Au moins 3 faiblesses","Une faiblesse liée au marketing / 4P","Une faiblesse réglementaire ou de légitimité"]},
+{p:3,t:"What would you recommend?",m:["<b>Concentrate:</b> start with the diaspora and Chinese travellers in a few hubs, then expand (Uppsala logic).","<b>Partnerships or JVs</b> with local payment, transport and retail players to rebuild the ecosystem and gain legitimacy.","<b>Glocalize:</b> keep the core app, adapt features, payment compliance and promotion to each culture (local influencers, Hofstede).","Set SMART objectives, e.g. “300,000 active European users among Chinese travellers within 18 months.”"],c:["Recommandations concrètes et priorisées","Mode d'entrée / partenariats justifiés","Glocalisation ou 4P","Objectif SMART"]}
+]},
+{id:"nova",t:"NOVA en Corée du Sud",s:"Cas fil rouge de la session 5",ctx:["NOVA, fondée à Bordeaux il y a 5 ans, vend des soins naturels premium (35 à 60 €). Clients : urbains de 20 à 35 ans. 8 M€ de CA en France, 70 % en ligne, 30 % chez des revendeurs sélectionnés. Forte communauté sur les réseaux sociaux. Aucune présence internationale.","Elle envisage la Corée du Sud avec un budget de 1 M€ sur 18 mois. Le marché du skincare y est très développé, les clients exigeants, les acteurs locaux très forts et l'achat en ligne important. Un ingrédient clé pourrait nécessiter une autorisation supplémentaire."],
+q:[
+{p:2,t:"Formulate a decision-first business question for NOVA and list three pieces of evidence you would need, with a possible source for each.",m:["<b>Question:</b> “Can NOVA compete in South Korea with €35–60 premium natural skincare, mainly online, within €1M and 18 months?”","<b>Price acceptance</b> → retailer and marketplace price points, consumer surveys.","<b>Purchase channels</b> → consumer data, local beauty marketplaces.","<b>Regulatory feasibility</b> → the national regulator / legal sources.","Triangulate each high-impact claim with at least two independent sources."],c:["Question orientée décision (offre, budget, délai)","3 preuves précises","Une source par preuve","Triangulation mentionnée"]},
+{p:3,t:"Identify NOVA's potential strengths and weaknesses for South Korea. Explain why “a fact is not yet a strength”.",m:["<b>Strength (conditional):</b> 70% online sales and a strong social community = DTC capability, a strength only if Korean target customers buy skincare online.","<b>Weaknesses:</b> no international experience (Uppsala: low experiential knowledge), limited budget vs strong local rivals, unknown brand (lack of legitimacy).","A company characteristic becomes strategic only when compared with what the target market requires."],c:["Forces et faiblesses internes","Comparées à ce qu'exige la Corée","Lien avec Uppsala ou liability of foreignness"]},
+{p:3,t:"Which external factors could change the decision? Give your fit verdict.",m:["<b>Legal:</b> extra approval for a key ingredient → cost, time-to-market, product adaptation.","<b>Competition:</b> very strong local players and demanding customers → need a clear differentiation (French natural premium).","<b>Social/technological:</b> strong skincare culture and online buying → supports demand.","<b>Verdict:</b> conditional fit — attractive, but price acceptance, differentiation, regulation and channels must be validated."],c:["Facteurs décisionnels (pas génériques)","Facteur légal précis","Verdict strong / conditional / weak fit"]},
+{p:3,t:"Recommend an entry mode and adapt the 4Ps.",m:["<b>Entry:</b> digital entry via cross-border e-commerce on a leading local beauty marketplace, or an exclusive distributor: low commitment fits limited resources and no international experience (Uppsala), and a local partner reduces relational disadvantage.","<b>Product:</b> reformulate if the ingredient is not approved; Korean labelling. <b>Price:</b> 7Cs — currency, transport, local competitors; keep premium. <b>Place:</b> online marketplaces + selective retail. <b>Promotion:</b> adapted, local beauty creators rather than French ads."],c:["Mode d'entrée cohérent avec ressources / expérience","4P traités","7C ou Hofstede cités"]},
+{p:1,t:"Write one SMART launch objective.",m:["“Reach €400k of online sales in South Korea within 18 months of launch, with a 25% repeat-purchase rate.”"],c:["Chiffré et daté","Réaliste pour 1 M€ de budget"]}
+]},
+{id:"tamra",t:"Tamra entre en France",s:"Cas d'entraînement inédit",ctx:["Cas fictif créé pour l'entraînement.","Tamra, fondée à Marrakech en 2021, vend des snacks premium à base de dattes, sans sucre ajouté (barres, bouchées). 2,5 M€ de CA, distribuée dans les supermarchés marocains et en ligne. Production au Maroc, équipe de 18 personnes, budget d'expansion de 600 000 €.","Elle vise la France : le snacking sain progresse, la clientèle sportive et les « healthy » urbains grandissent, une forte diaspora maghrébine connaît déjà le produit. Concurrents : grandes marques de barres céréalières, marques bio françaises, barres protéinées vendues en salle de sport. Substitut : fruits secs en vrac.","Contraintes : frais de référencement en grande distribution, étiquetage européen (allergènes, Nutri-Score), clients français attentifs à l'origine et aux labels, culture à forte aversion à l'incertitude. Transport court depuis le Maroc. Villes candidates : Paris, Lyon, Marseille, Bordeaux."],
+q:[
+{p:2,t:"Why does Tamra go international? Use the four reasons and push/pull factors.",m:["<b>Market-seeking:</b> growing French healthy-snacking demand and a diaspora that already knows the product (pull).","<b>Push:</b> a domestic market that may limit growth for a premium snack.","<b>Efficiency:</b> producing in Morocco and selling in France = nearshoring advantage (short lead time, lower cost)."],c:["Motif(s) parmi les 4 nommés","Push et pull distingués","Indice du cas pour chacun"]},
+{p:2,t:"Which liabilities of foreignness will Tamra face, and how can it reduce them?",m:["<b>Lack of legitimacy:</b> unknown brand, French buyers attentive to labels → organic or quality certifications, French-language packaging, reviews.","<b>Relational disadvantage:</b> no retail network → start with specialised organic stores and gyms, a French distributor.","<b>Unfamiliarity:</b> EU labelling rules (allergens, Nutri-Score) → regulatory check before launch."],c:["Les 3 types reconnus","Une solution par type"]},
+{p:3,t:"Map the competition and choose the two Porter forces Tamra should investigate first.",m:["<b>Direct:</b> French organic date / fruit bars. <b>Indirect:</b> big cereal-bar brands, protein bars. <b>Substitute:</b> bulk dried fruit.","<b>Priority force 1 — Buyer power:</b> supermarkets impose listing fees and margins → threatens a €600k budget.","<b>Priority force 2 — Rivalry:</b> strong brands with marketing budgets → Tamra needs differentiation (no added sugar, authentic origin)."],c:["Direct / indirect / substitut","2 forces choisies et justifiées","Implication stratégique"]},
+{p:3,t:"Propose an STP strategy with a positioning statement.",m:["<b>Segments:</b> (A) urban sporty consumers seeking natural energy; (B) health-conscious parents looking for sugar-free snacks for kids; (C) Maghrebi diaspora buying for familiarity.","<b>Target A first:</b> high potential, accessible through gyms and online, gap vs sugary cereal bars, fit with Tamra's product.","<b>Positioning:</b> “For active urban consumers, Tamra is the natural energy snack that gives clean energy with no added sugar because it is made only from Moroccan dates.”"],c:["Segments par besoin / comportement","4 critères de ciblage","Phrase de positionnement complète"]},
+{p:3,t:"Which launch city and entry mode do you recommend?",m:["<b>City:</b> use the scorecard (target potential 30%, competition 25%, channels 25%, feasibility 20%). Example: Lyon or Bordeaux — strong sporty urban segment, less saturated than Paris, cheaper launch; Paris wins on size but loses on competition and cost.","<b>Entry mode:</b> exporting through a French distributor + direct online sales (digital entry): low commitment, fits limited resources, distributor gives local network. FDI too costly now."],c:["Scorecard utilisée","Pas automatiquement la plus grande ville","Mode d'entrée justifié par les ressources","Concept de contrôle / risque"]},
+{p:2,t:"Set two SMART objectives for the first year.",m:["“Be listed in 60 organic stores and gyms in the launch city within 12 months.”","“Reach €250k of French sales, 30% online, by the end of year 1.”"],c:["Deux objectifs chiffrés et datés","Cohérents avec la stratégie et le budget"]}
+]}
+];
+let cur=LS.get('case','bolt');
+const caseList=document.getElementById('caseList'),caseBox=document.getElementById('caseBox');
+function renderCases(){
+  caseList.innerHTML=C.map(c=>`<button class="cbtn ${c.id===cur?'on':''}" data-c="${c.id}"><b>${esc(c.t)}</b><small>${esc(c.s)}</small></button>`).join('');
+  const c=C.find(x=>x.id===cur)||C[0],drafts=LS.get('dr_'+c.id,{}),ticks=LS.get('tk_'+c.id,{}),tot=c.q.reduce((a,b)=>a+b.p,0);
+  caseBox.innerHTML=`<span class="tag">${esc(c.s)}</span><h2 style="margin-top:8px">${esc(c.t)}</h2>
+  <details class="ctx" open><summary>Résumé du cas</summary><div class="txt">${c.ctx.map(p=>`<p>${esc(p)}</p>`).join('')}</div></details>
+  <p class="note">Rédige en anglais comme à l'examen, puis compare au corrigé et coche ce que tu as vraiment écrit. Tes réponses restent sur cet appareil.</p>
+  ${c.q.map((q,i)=>`<div class="cq"><h3>${i+1}. ${esc(q.t)} <span class="pts">(${q.p} pt${q.p>1?'s':''})</span></h3>
+    <textarea data-i="${i}" placeholder="Ta réponse…" aria-label="Réponse question ${i+1}">${esc(drafts[i]||'')}</textarea>
+    <div class="bar" style="margin-top:8px"><button class="btn" data-show="${i}">Voir le corrigé</button></div>
+    <div class="corr" id="corr${i}"><div class="model"><b class="l">Corrigé type</b>${q.m.map(x=>`<p>${x}</p>`).join('')}</div>
+    <div class="check"><b class="hand" style="color:var(--red);font-size:19px">Ce que le correcteur attend</b>${q.c.map((x,j)=>`<label><input type="checkbox" data-q="${i}" data-j="${j}" ${ticks[i+'_'+j]?'checked':''}><span>${esc(x)}</span></label>`).join('')}</div></div></div>`).join('')}
+  <div class="total"><span>Note estimée</span><b id="tot">–</b><span class="note" style="color:inherit;opacity:.75">sur ${tot} pts</span></div>`;
+  calc();
+}
+function calc(){const c=C.find(x=>x.id===cur),t=LS.get('tk_'+c.id,{});let s=0;c.q.forEach((q,i)=>{const n=q.c.filter((_,j)=>t[i+'_'+j]).length;s+=q.p*n/q.c.length});document.getElementById('tot').textContent=(Math.round(s*2)/2).toString().replace('.',',')}
+caseList.onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;cur=b.dataset.c;LS.set('case',cur);renderCases();caseBox.scrollIntoView({behavior:'smooth',block:'start'})};
+caseBox.addEventListener('click',e=>{const b=e.target.closest('[data-show]');if(!b)return;const el=document.getElementById('corr'+b.dataset.show);el.classList.toggle('on');b.textContent=el.classList.contains('on')?'Masquer le corrigé':'Voir le corrigé'});
+caseBox.addEventListener('input',e=>{if(e.target.tagName!=='TEXTAREA')return;const d=LS.get('dr_'+cur,{});d[e.target.dataset.i]=e.target.value;LS.set('dr_'+cur,d)});
+caseBox.addEventListener('change',e=>{if(e.target.type!=='checkbox')return;const t=LS.get('tk_'+cur,{});t[e.target.dataset.q+'_'+e.target.dataset.j]=e.target.checked;LS.set('tk_'+cur,t);calc()});
+
+/* ---------- ROUTING ---------- */
+const views=['qcm','cartes','cas','methode'];
+function route(){const h=location.hash.slice(1),v=views.includes(h)?h:'qcm';views.forEach(x=>document.getElementById('v-'+x).classList.toggle('on',x===v));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v))}
+window.addEventListener('hashchange',route);
+route();startQ();hist();filtF(false);renderCases();
+}
+</script>
+</body>
+</html>

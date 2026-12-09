@@ -1,0 +1,82 @@
+/* Thème commun « style Apple » posé par-dessus chaque module. Les fonctions des modules ne changent pas. */
+:root{--af:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;--afd:-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif}
+html{-webkit-text-size-adjust:100%}
+body{-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+body,body *{font-family:var(--af)!important}
+h1,h2,h3,.q,.qt,.qq,.term,.timer,.score b,.big,.kpi b,.fact b{font-family:var(--afd)!important;letter-spacing:-.02em}
+*{-webkit-tap-highlight-color:transparent}
+
+/* barre de retour */
+.hubbar{position:relative;z-index:30;display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 6px) max(12px,env(safe-area-inset-left)) 6px;background:light-dark(rgba(249,249,249,.94),rgba(22,22,22,.94));border-bottom:.5px solid light-dark(rgba(60,60,67,.2),rgba(84,84,88,.6));color:light-dark(#000,#fff);color-scheme:inherit}
+.hubbar a{display:inline-flex;align-items:center;gap:2px;color:light-dark(#007aff,#0a84ff);text-decoration:none;font-size:17px;min-height:44px;padding:0 6px}
+.hubbar a svg{width:13px;height:21px}
+.hubbar b{flex:1;text-align:center;font-size:17px;font-weight:600;margin-right:72px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* boutons et champs arrondis, retour tactile */
+button,.btn,.b1,.b2,.chip,.opt,.tab,select,input,textarea{border-radius:12px}
+button{transition:transform .12s ease,opacity .12s ease,background .2s,border-color .2s}
+button:active:not([disabled]){transform:scale(.97)}
+textarea,input.in,select{border-radius:12px!important}
+
+/* ---------- Géopolitique (vert) ---------- */
+body[data-mod=geopo]{background:#f2f2f7}
+body[data-mod=geopo] header{background:linear-gradient(145deg,#34c759,#0a8f3c)!important;border-radius:0 0 28px 28px}
+body[data-mod=geopo] header p{color:rgba(255,255,255,.92)!important}
+body[data-mod=geopo] main{background:transparent}
+body[data-mod=geopo] .kpi{background:rgba(255,255,255,.2)!important;border-radius:16px!important}
+body[data-mod=geopo] .kpi span{color:rgba(255,255,255,.9)!important}
+body[data-mod=geopo] nav.scroll{background:rgba(242,242,247,.85)!important;backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid rgba(60,60,67,.2)!important}
+body[data-mod=geopo] nav a{border:0!important;background:#fff;border-radius:99px!important;color:#000!important;font-weight:500}
+body[data-mod=geopo] .card,body[data-mod=geopo] .fact,body[data-mod=geopo] .fc,body[data-mod=geopo] .mapbox,body[data-mod=geopo] .mapwrap{background:#fff;border:0!important;border-radius:20px!important;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px -12px rgba(0,0,0,.12)}
+body[data-mod=geopo] .fc.on{background:#e3f8e8!important}
+body[data-mod=geopo] button.pri{background:#34c759!important;border-color:#34c759!important}
+body[data-mod=geopo] .opt:not(.ok):not(.ko){background:#fff}
+body[data-mod=geopo] .fact b{color:#0a8f3c!important}
+body[data-mod=geopo] .v{border-radius:16px!important}
+body[data-mod=geopo] section h2 i{background:#34c759!important;border-radius:99px!important}
+body[data-mod=geopo] .pred{border-left-color:#34c759!important;background:#fff!important;border-radius:14px!important}
+body[data-mod=geopo] .warn{border-radius:14px!important}
+body[data-mod=geopo] .model{border-left-color:#34c759!important;border-radius:12px}
+
+/* ---------- IPM (indigo) ---------- */
+body[data-mod=ipm]{--blue:#3634a3;--acc:light-dark(#5856d6,#7d7aff);--bg:light-dark(#f2f2f7,#000);--panel:light-dark(#fff,#1c1c1e);--line:light-dark(#e5e5ea,#38383a);--ink:light-dark(#000,#fff);--mute:light-dark(#6e6e73,#98989d)}
+body[data-mod=ipm] .top{background:linear-gradient(145deg,#5e5ce6,#3634a3)!important;border-radius:0}
+body[data-mod=ipm] .bar{background:rgba(255,255,255,.22)!important}
+body[data-mod=ipm] .bar i{background:#fff!important}
+body[data-mod=ipm] .tabs{background:light-dark(rgba(242,242,247,.85),rgba(0,0,0,.85))!important;backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:0!important;border-bottom:.5px solid var(--line)}
+body[data-mod=ipm] .tab{color:var(--ink)!important;background:var(--panel)!important;border-radius:99px!important;font-weight:500}
+body[data-mod=ipm] .tab[aria-selected=true]{background:var(--acc)!important;color:#fff!important}
+body[data-mod=ipm] .tab .n{background:#ff3b30!important}
+body[data-mod=ipm] .card{border:0!important;border-radius:20px!important;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px -14px rgba(0,0,0,.16)!important}
+body[data-mod=ipm] .chip{border-radius:99px!important}
+body[data-mod=ipm] .b1{border-radius:12px!important}
+body[data-mod=ipm] .opt,body[data-mod=ipm] .radio{border-radius:14px!important}
+body[data-mod=ipm] .timer{background:linear-gradient(145deg,#5e5ce6,#3634a3)!important;border-radius:16px!important;backdrop-filter:blur(10px)}
+body[data-mod=ipm] .timer{top:62px}
+
+/* ---------- Entrepreneurship (orange + bleu système) ---------- */
+body[data-mod=ie]{--blue:light-dark(#007aff,#0a84ff);--red:light-dark(#ff3b30,#ff453a);--green:light-dark(#34c759,#30d158);--bg:light-dark(#f2f2f7,#000);--paper:light-dark(#fff,#1c1c1e);--line:light-dark(#e5e5ea,#38383a);--soft:light-dark(#eef4ff,#1a2436);--ink:light-dark(#000,#fff);--mute:light-dark(#6e6e73,#98989d)}
+body[data-mod=ie] header{background:linear-gradient(145deg,#ff9f0a,#e0600b)!important;color:#fff;border:0!important;border-radius:0 0 28px 28px}
+body[data-mod=ie] header .sub{color:rgba(255,255,255,.9)!important}
+body[data-mod=ie] nav a{color:rgba(255,255,255,.85)!important;border-bottom-color:transparent!important}
+body[data-mod=ie] nav a.on{color:#fff!important;border-bottom-color:#fff!important}
+body[data-mod=ie] .card,body[data-mod=ie] .fc .face{border:0!important;border-radius:22px!important;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px -14px rgba(0,0,0,.16)}
+body[data-mod=ie] .card.margin::before{display:none}
+body[data-mod=ie] .card.margin{padding-left:clamp(18px,3vw,28px)!important}
+body[data-mod=ie] .opt b{border-radius:50%!important}
+body[data-mod=ie] .tag{border-radius:99px!important}
+body[data-mod=ie] .total{border-radius:18px!important;background:light-dark(rgba(28,28,30,.92),rgba(242,242,247,.95))!important;backdrop-filter:blur(20px)}
+body[data-mod=ie] .score .big,body[data-mod=ie] .fb .hand{font-weight:700}
+body[data-mod=ie] .cbtn{border-radius:16px!important}
+
+/* ---------- Law (rouge) ---------- */
+body[data-mod=law]{--red:light-dark(#ff3b30,#ff453a);--bg:light-dark(#f2f2f7,#000);--paper:light-dark(#fff,#1c1c1e);--line:light-dark(#e5e5ea,#38383a);--soft:light-dark(#f2f2f7,#2c2c2e);--ink:light-dark(#000,#fff);--mut:light-dark(#6e6e73,#98989d)}
+body[data-mod=law] .top{background:linear-gradient(145deg,#ff453a,#c41a2d)!important;border-radius:0 0 28px 28px}
+body[data-mod=law] .chip{border-color:rgba(255,255,255,.5)!important}
+body[data-mod=law] .chip[aria-pressed=true]{color:#c41a2d!important}
+body[data-mod=law] .go{border-radius:14px!important;color:#c41a2d!important}
+body[data-mod=law] .card{border:0!important;border-radius:22px!important;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px -14px rgba(0,0,0,.16)!important}
+body[data-mod=law] .opt{border-radius:14px!important}
+body[data-mod=law] .opt b{border-radius:50%!important}
+body[data-mod=law] details{border:0!important;background:var(--paper);border-radius:16px!important}
+body[data-mod=law] .tag{border-radius:99px!important}

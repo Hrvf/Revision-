@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entraînement GEOPO Golfe de Guinée</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: coach de révision, direct et motivant, termes du cours en anglais
+   IDEA: un cahier d'entraînement d'analyste avec quiz, cartes, carte à redessiner et rédaction chronométrée
+   PICTURE: tableau de bord de progression en haut, puis la carte modèle cachée derrière un défi de mémoire
+   COLOUR and TYPE: blanc, vert profond #00463c, signaux rouge/ambre/vert; Inter Tight + Inter
+   LAYOUT: barre de sections, six blocs d'exercices empilés, score qui se met à jour */
+:root{color-scheme:light;--ink:#10201b;--mut:#4f625b;--line:#dbe4e0;--card:#f5f8f7;--deep:#00463c;--g:#0f7a4a;--gbg:#e2f4ea;--a:#9a5b00;--abg:#fbefd9;--r:#b3261e;--rbg:#fbe3e1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;margin:0;text-wrap:balance}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}.wrap{max-width:1000px;margin:0 auto}
+header{background:var(--deep);color:#fff}
+header h1{font-size:clamp(28px,5vw,44px);line-height:1.05}
+header p{color:#e6f5c8;margin:10px 0 0;max-width:66ch}
+.dash{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+.kpi{background:rgba(255,255,255,.09);border-radius:12px;padding:12px}
+.kpi b{display:block;font:800 clamp(22px,4vw,30px) "Inter Tight",sans-serif}.kpi span{font-size:13px;color:#e6f5c8}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:#fff}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{flex:none;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:9px 14px;font-size:14px;font-weight:500}
+section{padding-top:30px;margin-top:10px;scroll-margin-top:70px}
+section>h2{font-size:clamp(22px,3vw,28px)}
+.lead{color:var(--mut);margin:6px 0 16px;max-width:70ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:12px}
+button,.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+button.pri{background:var(--deep);color:#fff;border-color:var(--deep)}
+button:focus-visible,a:focus-visible,textarea:focus-visible,label:focus-within{outline:3px solid #2fbf71;outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.opt{display:block;width:100%;text-align:left;margin-top:8px;padding:12px 14px;line-height:1.4;height:auto}
+.opt.ok{background:var(--gbg);border-color:var(--g)}.opt.ko{background:var(--rbg);border-color:var(--r)}
+.fb{margin-top:12px;padding:12px 14px;border-radius:10px;font-size:15px}.fb.ok{background:var(--gbg)}.fb.ko{background:var(--rbg)}
+.pg{font-size:13px;color:var(--mut)}
+.qn{font-size:13px;color:var(--mut);font-weight:600}
+.qt{font:700 19px/1.3 "Inter Tight",sans-serif;margin-top:4px}
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.fc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;min-height:170px;text-align:left;height:auto;display:flex;flex-direction:column;gap:8px;font-weight:400}
+.fc h3{font-size:18px}.fc .hint{font-size:13px;color:var(--mut)}
+.fc.on{background:#f0f7f3;border-color:var(--g)}
+.fc .back{display:none;font-size:15px}.fc.on .back{display:block}.fc.on .hint{display:none}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.chk input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--deep)}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.mapwrap{display:none;margin-top:14px;border:1px solid var(--line);border-radius:12px;overflow:hidden}.mapwrap.on{display:block}
+svg.map{display:block;width:100%;height:auto}
+textarea{width:100%;min-height:180px;font:16px/1.5 Inter,sans-serif;padding:12px;border-radius:10px;border:1px solid var(--line);margin-top:10px;resize:vertical}
+.timer{font:800 22px "Inter Tight",sans-serif;font-variant-numeric:tabular-nums;min-width:4.5ch}
+.timer.low{color:var(--r)}
+.model{display:none;margin-top:12px;background:#fff;border-left:4px solid var(--deep);padding:10px 14px}.model.on{display:block}
+.grade{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:6px;margin-top:12px;font-size:14px;align-items:center}
+.grade label{display:flex;gap:6px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;min-height:40px;padding:4px;cursor:pointer;background:#fff;text-align:center}
+.grade input{accent-color:var(--deep)}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.fact{border:1px solid var(--line);border-radius:12px;padding:12px 14px}.fact b{display:block;font:800 22px "Inter Tight",sans-serif;color:var(--deep)}
+.warn{background:var(--abg);border-radius:10px;padding:12px 14px;margin-top:12px}
+footer{color:var(--mut);font-size:14px}
+@media(max-width:640px){.dash{grid-template-columns:repeat(2,minmax(0,1fr))}.grade{grid-template-columns:minmax(0,1fr) repeat(3,minmax(0,1fr));font-size:12px}}
+@media(prefers-reduced-motion:no-preference){.fc{transition:background .2s,border-color .2s}}
+</style><meta name="theme-color" content="#f2f2f7">
+<link rel="stylesheet" href="apple.css">
+</head><body data-mod="geopo">
+<nav class="hubbar" aria-label="Retour"><a href="../index.html#subjects"><svg viewBox="0 0 13 21" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2 2.5 10.5 11 19"/></svg>Matières</a><b>Géopolitique · Entraînement</b></nav>
+<header class="band"><div class="wrap">
+<h1>Final exam training: the Gulf of Guinea in 2027</h1>
+<p>Six exercises to get ready for the written exam: quiz on course concepts, flashcards, the map to redraw from memory, timed writing for the 6 questions, and key figures. Exam questions are in English; explanations are in French with the page of your course file (PDF).</p>
+<div class="dash">
+<div class="kpi"><b id="kQuiz">0/0</b><span>Quiz correct</span></div>
+<div class="kpi"><b id="kCards">0/0</b><span>Flashcards seen</span></div>
+<div class="kpi"><b id="kMap">0/0</b><span>Map items drawn</span></div>
+<div class="kpi"><b id="kWrite">0/6</b><span>Answers written</span></div>
+</div>
+</div></header>
+<nav class="scroll" aria-label="Sections">
+<a href="#plan">1. Exam plan</a><a href="#quiz">2. Quiz</a><a href="#cards">3. Flashcards</a><a href="#map">4. Map from memory</a><a href="#write">5. Timed writing</a><a href="#facts">6. Key figures</a>
+</nav>
+<main class="band" style="padding-top:8px"><div class="wrap">
+
+<section id="plan"><h2>1. The plan of your answer</h2>
+<p class="lead">The 4 official criteria of the individual exam (syllabus, p.16 of the PDF). Tick them off once you can apply each one without notes.</p>
+<div class="card" id="planList"></div>
+<div class="warn"><strong>Trap:</strong> "power of conviction" and "Q&amp;A handling" are group-presentation criteria (p.17), not exam criteria. In the exam you're graded on: concepts, analysis/diagnosis, recommendations, academic conventions (cite your sources, dates, a labelled figure, no first person, no slang).</div>
+</section>
+
+<section id="quiz"><h2>2. Concept quiz</h2>
+<p class="lead">One question at a time. The feedback explains in French and gives the page of the course file.</p>
+<div class="card" id="quizBox"></div>
+</section>
+
+<section id="cards"><h2>3. Flashcards: course concept → Gulf of Guinea</h2>
+<p class="lead">Tap a card to flip it: definition and how to apply it to your area. Using these terms correctly is criterion no. 1.</p>
+<div class="fc-grid" id="cardGrid"></div>
+</section>
+
+<section id="map"><h2>4. Redraw the map from memory</h2>
+<p class="lead">Draw your sketch on paper in 10 minutes without looking, then tick what you included. Then reveal the model map to compare.</p>
+<div class="card"><div id="mapList"></div>
+<div class="row"><button class="pri" id="showMap" aria-expanded="false">Show the model map</button><button id="resetMap">Reset</button></div>
+<div class="mapwrap" id="mapWrap"><svg class="map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 662" role="img" aria-labelledby="mt">
+<title id="mt">The Gulf of Guinea in 2027: investor risk map</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9 Z" fill="context-stroke"/></marker></defs>
+<style>
+text{font-family:Inter,Arial,sans-serif}
+.sea{fill:#d9ecf5}.land{fill:#efece4}
+.cg{fill:#d3efd9;stroke:#2e7d4f;stroke-width:1.6}.ca{fill:#fbe9c6;stroke:#a86b00;stroke-width:1.6}
+.red{fill:#e53935;fill-opacity:.4;stroke:#b3261e;stroke-width:1.5}
+.amb{fill:#f5a623;fill-opacity:.45;stroke:#a86b00;stroke-width:1.4}
+.ambd{fill:#f5a623;fill-opacity:.25;stroke:#a86b00;stroke-width:1.4;stroke-dasharray:5 3}
+.grn{fill:#1fa463;fill-opacity:.5;stroke:#0f6b3d;stroke-width:1.6}
+.star{fill:#ffd400;stroke:#5c4a00;stroke-width:1.2}
+.city{fill:#1d2b27}.cap{fill:#1d2b27}
+.cityl{font-size:12px;fill:#1d2b27}.capl{font-size:13px;font-weight:700;fill:#1d2b27}
+.cty{font-size:17px;font-weight:800;fill:#1d2b27;letter-spacing:.4px}
+.al{font-size:11.5px;font-weight:600}
+.lbl{font-size:11.5px;fill:#1d2b27}.lblr{font-size:11.5px;fill:#8e1c16;font-weight:600}.lblg{font-size:11.5px;fill:#0b5a33;font-weight:600}.lbla{font-size:11.5px;fill:#7a4d00;font-weight:600}
+.seal{font-size:15px;fill:#4f86a3;font-style:italic}.nb{font-size:13px;fill:#8a8476;letter-spacing:2px}
+.cor{fill:none;stroke:#7b4fc4;stroke-width:2.4}.jih{fill:none;stroke:#b3261e;stroke-width:2.6;stroke-dasharray:7 4}
+.ttl{font-size:26px;font-weight:800;fill:#0f2a22}.sub{font-size:14px;fill:#3d5a51}.leg{font-size:13px;fill:#1d2b27}
+</style>
+<rect x="0" y="0" width="1000" height="662" fill="#ffffff"/>
+<rect x="10.0" y="74.0" width="970.0" height="460.0" class="land"/>
+<path d="M10.0,209.0 L50.0,244.0 L75.0,271.5 L77.5,294.0 L85.0,314.0 L95.0,329.0 L120.0,349.0 L145.0,366.5 L165.0,378.0 L200.0,409.0 L230.0,426.5 L265.0,454.0 L310.0,481.5 L340.0,496.5 L363.5,506.5 L390.0,504.0 L408.0,486.5 L435.0,476.5 L490.0,466.5 L539.0,461.5 L585.0,469.5 L620.0,481.5 L652.0,479.0 L677.5,469.0 L710.0,456.5 L730.0,447.5 L740.0,441.5 L770.0,435.0 L800.0,419.0 L821.5,412.5 L861.0,406.5 L876.0,405.5 L910.0,403.0 L980.0,414.0 L980.0,534.0 L10.0,534.0 Z" class="sea"/>
+<path d="M363.5,506.5 L390.0,504.0 L408.0,486.5 L435.0,476.5 L490.0,466.5 L539.0,461.5 L585.0,469.5 L580.0,374.0 L610.0,314.0 L605.5,250.0 L560.0,229.0 L505.0,234.0 L465.0,204.0 L430.0,199.0 L395.0,209.0 L360.0,204.0 L335.0,224.0 L345.0,254.0 L340.0,299.0 L330.0,344.0 L320.0,359.0 L325.0,399.0 L365.0,434.0 L363.5,506.5 Z" class="cg"/>
+<path d="M585.0,469.5 L620.0,481.5 L652.0,479.0 L677.5,469.0 L710.0,456.5 L730.0,447.5 L740.0,441.5 L770.0,435.0 L800.0,419.0 L770.0,374.0 L765.0,304.0 L755.0,249.0 L760.0,209.0 L742.5,171.5 L715.0,174.0 L598.5,174.0 L600.0,199.0 L605.5,250.0 L610.0,314.0 L580.0,374.0 Z" class="cg"/>
+<path d="M800.0,419.0 L821.5,412.5 L820.0,374.0 L820.0,274.0 L810.0,249.0 L780.0,204.0 L785.0,174.0 L742.5,171.5 L760.0,209.0 L755.0,249.0 L765.0,304.0 L770.0,374.0 Z" class="ca"/>
+<path d="M821.5,412.5 L861.0,406.5 L876.0,405.5 L877.5,334.0 L880.0,269.0 L920.0,224.0 L930.0,194.0 L920.0,139.0 L855.0,104.0 L810.0,154.0 L785.0,174.0 L780.0,204.0 L810.0,249.0 L820.0,274.0 L820.0,374.0 Z" class="ca"/>
+<path d="M225.0,299.0 L252.5,296.5 L270.0,329.0 L290.0,334.0 L315.0,344.0 L330.0,344.0 L320.0,359.0 L325.0,399.0 L365.0,434.0 L363.5,506.5 L340.0,496.5 L310.0,481.5 L265.0,454.0 L230.0,426.5 L200.0,409.0 L165.0,378.0 L190.0,354.0 L210.0,324.0 L225.0,299.0 Z" class="ca"/>
+<path d="M75.0,271.5 L77.5,294.0 L85.0,314.0 L95.0,329.0 L120.0,349.0 L145.0,366.5 L165.0,378.0 L190.0,354.0 L210.0,324.0 L225.0,299.0 L210.0,259.0 L180.0,224.0 L120.0,229.0 Z" class="ca"/>
+<path d="M785.0,174.0 L810.0,154.0 L855.0,104.0 L920.0,139.0 L930.0,194.0 L880.0,211.5 L815.0,209.0 L782.5,199.0 Z" class="red"/>
+<path d="M742.5,171.5 L785.0,174.0 L782.5,199.0 L780.0,209.0 L759.0,214.0 Z" class="red"/>
+<ellipse cx="722.5" cy="186.5" rx="27.5" ry="14.0" class="red"/>
+<path d="M430.0,199.0 L465.0,204.0 L505.0,234.0 L560.0,229.0 L605.5,250.0 L605.0,266.5 L555.0,249.0 L500.0,254.0 L435.0,221.5 Z" class="red"/>
+<ellipse cx="902.5" cy="246.5" rx="20.0" ry="27.5" class="amb"/>
+<ellipse cx="640.0" cy="416.5" rx="37.5" ry="21.0" class="amb"/>
+<ellipse cx="87.5" cy="301.5" rx="16.0" ry="13.0" class="amb"/>
+<ellipse cx="855.0" cy="459.0" rx="62.5" ry="16.0" class="ambd"/>
+<ellipse cx="537.5" cy="454.0" rx="30.0" ry="13.0" class="grn"/>
+<ellipse cx="408.0" cy="481.5" rx="14.0" ry="10.0" class="grn"/>
+<ellipse cx="735.0" cy="441.5" rx="22.5" ry="12.0" class="grn"/>
+<ellipse cx="801.0" cy="413.0" rx="10.0" ry="7.5" class="grn"/>
+<ellipse cx="862.5" cy="400.0" rx="16.5" ry="11.0" class="grn"/>
+<ellipse cx="562.5" cy="486.5" rx="17.5" ry="7.5" class="grn"/>
+<ellipse cx="315.0" cy="349.0" rx="12.5" ry="10.0" class="grn"/>
+<ellipse cx="152.5" cy="276.5" rx="14.0" ry="10.0" class="grn"/>
+<path d="M540.0,444.0 L490.0,339.0 L502.5,214.0 L520.0,109.0" class="cor" marker-end="url(#ah)"/>
+<path d="M802.5,406.5 L797.5,324.0 L790.0,244.0 L770.0,109.0" class="cor" marker-end="url(#ah)"/>
+<path d="M740.0,89.0 L757.5,156.5" class="jih" marker-end="url(#ah)"/>
+<path d="M840.0,81.5 L850.0,129.0" class="jih" marker-end="url(#ah)"/>
+<path d="M570.0,94.0 L560.0,211.5" class="jih" marker-end="url(#ah)"/>
+<polygon points="539.0,448.0 541.6,454.4 548.5,454.9 543.3,459.4 544.9,466.1 539.0,462.5 533.1,466.1 534.7,459.4 529.5,454.9 536.4,454.4" class="star"/>
+<polygon points="730.0,436.0 732.6,442.4 739.5,442.9 734.3,447.4 735.9,454.1 730.0,450.5 724.1,454.1 725.7,447.4 720.5,442.9 727.4,442.4" class="star"/>
+<polygon points="870.0,393.0 872.6,399.4 879.5,399.9 874.3,404.4 875.9,411.1 870.0,407.5 864.1,411.1 865.7,404.4 860.5,399.9 867.4,399.4" class="star"/>
+<text x="215.0" y="144.0" class="nb" text-anchor="middle">GUINEA</text>
+<text x="410.0" y="119.0" class="nb" text-anchor="middle">MALI</text>
+<text x="645.0" y="119.0" class="nb" text-anchor="middle">BURKINA FASO</text>
+<text x="937.5" y="121.5" class="nb" text-anchor="middle">NIGER</text>
+<text x="940.0" y="331.5" class="nb" text-anchor="middle">NIGERIA</text>
+<text x="540.0" y="519.0" class="seal" text-anchor="middle">Gulf of Guinea</text>
+<text x="110.0" y="464.0" class="seal" text-anchor="middle">Atlantic Ocean</text>
+<text x="395.0" y="331.5" class="cty" text-anchor="start">CÔTE D'IVOIRE</text>
+<text x="395.0" y="348.0" class="al" text-anchor="start" fill="#0b5a33">Western</text>
+<text x="642.5" y="316.5" class="cty" text-anchor="start">GHANA</text>
+<text x="642.5" y="333.0" class="al" text-anchor="start" fill="#0b5a33">Western</text>
+<text x="787.5" y="306.5" class="cty" text-anchor="middle">TOGO</text>
+<text x="787.5" y="321.5" class="al" text-anchor="middle" fill="#7a4d00">Western,</text>
+<text x="787.5" y="334.0" class="al" text-anchor="middle" fill="#7a4d00">courting AES</text>
+<text x="850.0" y="321.5" class="cty" text-anchor="middle">BENIN</text>
+<text x="850.0" y="336.5" class="al" text-anchor="middle" fill="#0b5a33">Western</text>
+<text x="240.0" y="376.5" class="cty" text-anchor="middle">LIBERIA</text>
+<text x="240.0" y="392.5" class="al" text-anchor="middle" fill="#0b5a33">Western (US)</text>
+<text x="122.5" y="251.5" class="cty" text-anchor="middle">SIERRA LEONE</text>
+<text x="122.5" y="266.5" class="al" text-anchor="middle" fill="#7a4d00">Western, China = 1st investor</text>
+<rect x="74.5" y="296.0" width="8" height="8" class="cap"/><text x="69.5" y="304.0" class="capl" text-anchor="end">Freetown</text>
+<rect x="196.0" y="405.0" width="8" height="8" class="cap"/><text x="192.0" y="423.0" class="capl" text-anchor="end">Monrovia</text>
+<rect x="472.0" y="379.0" width="8" height="8" class="cap"/><text x="484.0" y="387.0" class="capl" text-anchor="start">Yamoussoukro</text>
+<circle cx="539.0" cy="458.0" r="3" class="city"/><text x="553.0" y="450.0" class="cityl" text-anchor="start">Abidjan</text>
+<circle cx="408.0" cy="486.5" r="3" class="city"/><text x="400.0" y="500.5" class="cityl" text-anchor="end">San-Pédro</text>
+<circle cx="488.5" cy="339.5" r="3" class="city"/><text x="495.5" y="343.5" class="cityl" text-anchor="start">Bouaké</text>
+<circle cx="458.5" cy="251.0" r="3" class="city"/><text x="465.5" y="244.0" class="cityl" text-anchor="start">Korhogo</text>
+<rect x="726.0" y="442.0" width="8" height="8" class="cap"/><text x="718.0" y="464.0" class="capl" text-anchor="end">Accra</text>
+<circle cx="740.0" cy="441.5" r="3" class="city"/><text x="748.0" y="435.5" class="cityl" text-anchor="start">Tema</text>
+<circle cx="659.0" cy="389.5" r="3" class="city"/><text x="666.0" y="393.5" class="cityl" text-anchor="start">Kumasi</text>
+<circle cx="698.0" cy="254.0" r="3" class="city"/><text x="705.0" y="258.0" class="cityl" text-anchor="start">Tamale</text>
+<circle cx="728.0" cy="171.0" r="3" class="city"/><text x="736.0" y="185.0" class="cityl" text-anchor="start">Bawku</text>
+<rect x="797.0" y="413.5" width="8" height="8" class="cap"/><text x="801.0" y="405.5" class="capl" text-anchor="middle">Lomé</text>
+<circle cx="799.5" cy="246.5" r="3" class="city"/><text x="806.5" y="250.5" class="cityl" text-anchor="start">Kara</text>
+<rect x="867.5" y="395.0" width="8" height="8" class="cap"/><text x="883.5" y="389.0" class="capl" text-anchor="start">Porto-Novo</text>
+<circle cx="861.0" cy="405.5" r="3" class="city"/><text x="861.0" y="425.5" class="cityl" text-anchor="middle">Cotonou</text>
+<circle cx="871.5" cy="257.0" r="3" class="city"/><text x="878.5" y="261.0" class="cityl" text-anchor="start">Parakou</text>
+<circle cx="887.0" cy="167.5" r="3" class="city"/><text x="894.0" y="171.5" class="cityl" text-anchor="start">Kandi</text>
+<circle cx="313.5" cy="345.0" r="3" class="city"/><text x="305.5" y="337.0" class="cityl" text-anchor="end">Yekepa</text>
+<text x="815.0" y="185.0" class="lblr" text-anchor="start">Northern Benin: JNIM,</text>
+<text x="815.0" y="198.0" class="lblr" text-anchor="start">W-Pendjari parks</text>
+<text x="727.5" y="216.5" class="lblr" text-anchor="end">Savanes (Togo)</text>
+<text x="690.0" y="156.5" class="lblr" text-anchor="middle">Bawku conflict</text>
+<text x="435.0" y="176.5" class="lblr" text-anchor="middle">North CI border with Burkina and Mali</text>
+<text x="917.5" y="286.5" class="lbla" text-anchor="middle">Borgou: armed</text>
+<text x="917.5" y="300.0" class="lbla" text-anchor="middle">groups, smuggling</text>
+<text x="640.0" y="413.0" class="lbla" text-anchor="middle">Galamsey</text>
+<text x="640.0" y="425.5" class="lbla" text-anchor="middle">(illegal gold)</text>
+<text x="85.0" y="331.5" class="lbla" text-anchor="middle">Kush drug crisis</text>
+<text x="855.0" y="486.5" class="lbla" text-anchor="middle">Maritime crime: piracy, oil theft</text>
+<text x="537.5" y="431.5" class="lblg" text-anchor="middle">Abidjan: port, BRVM, AfDB</text>
+<text x="575.0" y="501.5" class="lblg" text-anchor="start">Baleine oil &amp; gas</text>
+<text x="702.5" y="474.0" class="lblg" text-anchor="start">Accra–Tema</text>
+<text x="810.0" y="438.0" class="lblg" text-anchor="middle">Lomé port hub</text>
+<text x="975.0" y="355.0" class="lblg" text-anchor="end">Cotonou, Glo-Djigbé,</text>
+<text x="975.0" y="367.5" class="lblg" text-anchor="end">Sèmè City</text>
+<text x="315.0" y="324.0" class="lblg" text-anchor="middle">Nimba iron</text>
+<text x="175.0" y="296.5" class="lblg" text-anchor="start">Tonkolili iron</text>
+<text x="525.0" y="101.5" class="lbl" text-anchor="end">Rail to Ouagadougou</text>
+<text x="777.5" y="101.5" class="lbl" text-anchor="start">Corridor to Sahel</text>
+<text x="575.0" y="106.5" class="lblr" text-anchor="start">JNIM pressure</text>
+<text x="14" y="34" class="ttl">The Gulf of Guinea in 2027: where to invest</text>
+<text x="14" y="58" class="sub">Forecast for an investor · Côte d'Ivoire, Ghana, Togo, Benin, Liberia, Sierra Leone · country fill = overall verdict</text>
+<rect x="14" y="556.0" width="22" height="16" rx="3" fill="#e53935" fill-opacity=".55" stroke="#555" stroke-width=".5"/><text x="44" y="569.0" class="leg">No investment (jihadists, armed conflict)</text>
+<rect x="352.90000000000003" y="556.0" width="22" height="16" rx="3" fill="#f5a623" fill-opacity=".6" stroke="#555" stroke-width=".5"/><text x="382.90000000000003" y="569.0" class="leg">Caution (crime, drugs, politics)</text>
+<rect x="629.7" y="556.0" width="22" height="16" rx="3" fill="#1fa463" fill-opacity=".65" stroke="#555" stroke-width=".5"/><text x="659.7" y="569.0" class="leg">Invest here</text>
+<polygon points="25.0,585.0 27.4,590.7 33.6,591.2 28.9,595.3 30.3,601.3 25.0,598.0 19.7,601.3 21.1,595.3 16.4,591.2 22.6,590.7" class="star"/><text x="44" y="599.0" class="leg">Innovation hub</text>
+<line x1="170" y1="594.0" x2="196" y2="594.0" class="cor"/><text x="204" y="599.0" class="leg">Trade corridor to the Sahel</text>
+<line x1="400" y1="594.0" x2="426" y2="594.0" class="jih"/><text x="434" y="599.0" class="leg">Jihadist pressure from the Sahel</text>
+<rect x="660" y="589.0" width="10" height="10" class="cap"/><text x="678" y="599.0" class="leg">Capital</text>
+<text x="14" y="652" class="sub" style="font-size:12px">Simplified borders, not to scale. Alignment on the course's 5-colour scale (KEDGE, p.25). Forecast as of December 2026.</text>
+</svg></div></div>
+</section>
+
+<section id="write"><h2>5. Timed writing</h2>
+<p class="lead">One answer per exam question. Start the timer, write, then compare with the model answer and give yourself a grade on the 4 criteria. Your text is saved in this browser.</p>
+<div id="writeBox"></div>
+</section>
+
+<section id="facts"><h2>6. Key figures and dates to cite</h2>
+<p class="lead">A dated, sourced figure is worth more than an adjective (criterion 4). Learn at least one per country.</p>
+<div class="facts" id="factGrid"></div>
+</section>
+
+<footer style="margin-top:40px;border-top:1px solid var(--line);padding-top:14px">Built from your course file (Introduction to International Business and Geopolitics, KEDGE 2026–2027) and news up to 9 December 2026. The practice questions are not official exam questions.</footer>
+</div></main>
+<script>
+{
+const store={get(k,d){try{const v=localStorage.getItem('gog27_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('gog27_'+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const PLAN=[
+["Understanding of basic concepts","Use the course terms correctly: hazard, exposure, vulnerability, geopolitical risk indicators, state and non-state actors, the alignment scale (Western → Eastern), resilience."],
+["Analysis and diagnosis","Link each threat to an asset, a flow or a person exposed (e.g. a Tangier Med supply chain, an Algiers contract). Date the facts. Separate a signal from a verified impact."],
+["Recommendations","Say where to invest, how (joint venture, free zone, cash held abroad) and with what safeguard (insurance, exit threshold, second supplier). Add an indicator to monitor."],
+["Academic conventions","Labelled map with title, legend and date; sourced figures (Reuters, IMF, UN, Bank Al-Maghrib…); third person; clear structure following the 6 questions."]];
+const planDone=store.get('plan',[]);
+document.getElementById('planList').innerHTML=PLAN.map((p,i)=>`<label class="chk"><input type="checkbox" data-i="${i}" ${planDone.includes(i)?'checked':''}><span><strong>${p[0]}</strong><br><span class="pg">${p[1]}</span></span></label>`).join('');
+document.getElementById('planList').addEventListener('change',e=>{const i=+e.target.dataset.i;let d=store.get('plan',[]);d=e.target.checked?[...new Set([...d,i])]:d.filter(x=>x!==i);store.set('plan',d)});
+
+const Q=[
+{q:"A European cocoa trader has a warehouse in Abidjan and buys beans through intermediaries near Korhogo, close to the Burkina Faso border. In the course's vocabulary, what is the 'exposure'?",o:["JNIM's expansion in the Sahel","The purchase flows and staff around Korhogo that could be hit","The trader's capacity to source beans elsewhere","The probability of a coup in Côte d'Ivoire"],a:1,e:"Le hazard est la menace (JNIM). L'exposition, ce sont les actifs, flux ou personnes qui peuvent être touchés : ici les achats et le personnel autour de Korhogo. La vulnérabilité, c'est la capacité à absorber le choc (autres régions d'achat, stocks à Abidjan).",p:"p.5 (corrigé Q1), p.12 et 16"},
+{q:"On the teacher's 2026 map of Africa's geopolitical alignments, how are Côte d'Ivoire, Ghana, Togo, Benin, Liberia and Sierra Leone classified?",o:["Neutral","Pseudo-Western","Western","Pseudo-Eastern"],a:2,e:"Les six pays sont en bleu : Western. Leurs voisins du Sahel (Mali, Burkina Faso, Niger) sont en rouge (Eastern). Ta zone est donc une ligne de front occidentale face au Sahel pro-russe.",p:"p.25"},
+{q:"Which country of your area could most plausibly slip from 'Western' to 'Pseudo-Western' in 2027?",o:["Côte d'Ivoire","Ghana","Togo","Liberia"],a:2,e:"Lomé se rapproche des juntes de l'AES et de la Russie tout en restant un allié historique de la France. Justifie toujours un changement de catégorie par des faits datés.",p:"p.25 + news 2025–2026"},
+{q:"Northern Benin saw jihadist attacks rise from 22 in 2021 to 176 in 2024 (ACLED). Where does JNIM mainly enter the country?",o:["Through the port of Cotonou","Through the W-Arly-Pendjari park complex shared with Niger and Burkina Faso","Through the Nigerian coast","Through Lomé"],a:1,e:"Les parcs W, Arly et Pendjari, vastes et peu peuplés, servent de refuge et de base de recrutement. C'est pour ça que tout le nord du Bénin est rouge sur ta carte.",p:"Session 5 (conflicts); ADF/ACLED 2026"},
+{q:"Benin's new president won 94% of the vote and the ruling coalition holds every seat in parliament. For an investor, how should this be analysed?",o:["Pure good news: total stability","Short-term policy continuity, but weaker checks and balances, which raises long-term political risk","A sign of imminent civil war","Irrelevant for business"],a:1,e:"Un pouvoir sans opposition garantit la continuité (bon pour les contrats), mais affaiblit les contre-pouvoirs : en cas de crise ou de succession, il y a moins de soupapes. Distingue toujours le court terme et le long terme.",p:"Successions p.305–316; grille p.16"},
+{q:"Togo's Faure Gnassingbé moved in May 2025 to the post of President of the Council, with no term limit. Which course concept best helps to analyse the risk?",o:["Land grabbing","Succession and continuity of power","Protectionism","Green movements"],a:1,e:"La question de la succession (dynastie Gnassingbé depuis 1967) touche la légitimité, les alliances et la continuité des engagements. Un régime verrouillé paraît stable, mais une succession non préparée peut tout changer.",p:"p.5 (corrigé Q6), Successions p.305–316"},
+{q:"Côte d'Ivoire, Togo and Benin use the CFA franc (XOF). What is its main feature?",o:["It floats freely against the dollar","It is pegged to the euro at a fixed rate (655.957 per euro)","It is pegged to the yuan","Each country prints its own CFA franc"],a:1,e:"L'ancrage fixe sur l'euro réduit le risque de change pour un investisseur européen : c'est un argument fort pour la zone verte. Le risque, c'est politique : la réforme vers l'eco et les critiques des juntes de l'AES.",p:"Exam question 4"},
+{q:"Ghana's cedi gained about 41% against the dollar in 2025, then weakened in 2026. What mainly drives it?",o:["The euro peg","Gold exports and how gold is turned into foreign currency (GoldBod)","Russian loans","Cocoa imports"],a:1,e:"L'or représente plus de la moitié des exportations du Ghana. Le cedi suit donc les prix de l'or et le nouveau modèle de GoldBod. Recommandation : couvrir le risque de change si on est exposé au cedi.",p:"Dette, finance et adaptation économique p.333; IMF 2026"},
+{q:"Ghana completed its IMF programme in July 2026 after defaulting in 2022. How does the course connect debt and geopolitics?",o:["It doesn't: debt is only economics","Debt held abroad can give creditors leverage over a state; restructuring and IMF reviews shape what a government can do","Debt always protects sovereignty","Only private debt matters"],a:1,e:"La dette détenue à l'étranger peut devenir un levier (refinancement, conditions). Le Ghana a restructuré sa dette et reste sous un instrument de suivi du FMI : moins de levier pour les créanciers, plus de crédibilité pour les investisseurs.",p:"p.5 (corrigé Q2), Endettement p.335 et suivantes"},
+{q:"A JNIM attack near Kara (central Togo) is reported on social media but not confirmed. What should the analyst do first?",o:["Close all operations in Togo","Date and triangulate the signal, find the transmission channel and set an indicator before treating it as a business impact","Ignore it","Move the regional HQ to Lomé"],a:1,e:"Un signal n'est pas encore un impact vérifié : on le date, on le recoupe avec plusieurs sources (ACLED, presse, ambassades), on identifie le canal (routes, personnel, assurance) et un indicateur. Ensuite seulement, on décide.",p:"p.5 (corrigé Q10)"},
+{q:"Why is Abidjan the best place for a regional headquarters in 2027?",o:["Because it's the cheapest city","Largest economy of the CFA zone, the regional stock exchange (BRVM) and the AfDB, a gateway port to the Sahel, low risk of debt distress, Western alignment","Because it has no competition","Because Côte d'Ivoire has no political risk at all"],a:1,e:"Une zone verte se justifie toujours par des faits : poids économique, institutions, infrastructures, stabilité de la monnaie, alignement. Mentionne aussi la limite : la succession d'Ouattara.",p:"Exam question 2"},
+{q:"Sierra Leone is 'Western' on the course map, but China is its main trade partner and largest investor. How should you present this?",o:["As a contradiction that makes the map wrong","As a gap between political alignment (Western) and economic dependence (China): a nuance that shows critical thinking","As proof that Sierra Leone is Eastern","As irrelevant"],a:1,e:"Le correcteur valorise l'esprit critique (« Exceeds requirements » en recommandation). Distinguer alignement diplomatique et dépendance économique est exactement ce type de nuance.",p:"p.25; grille p.16"},
+{q:"Which phenomenon best fits Toynbee's challenge-and-response framework in your area?",o:["The jihadist threat in the north (challenge) → Benin and Togo recruit soldiers, create northern forces and seek regional cooperation (response)","The CFA franc stays pegged","Cocoa prices rise","Elections are held"],a:0,e:"Le défi, c'est la pression jihadiste. La réponse, c'est la mobilisation des ressources : le Bénin a créé une force de 3 000 hommes en 2022 puis recruté 5 000 soldats de plus. Précise le mécanisme et ses limites, sans en faire une loi automatique.",p:"p.5 (corrigé Q7), Toynbee p.466–516"},
+{q:"Which one is NOT an official criterion of the individual exam?",o:["Understanding of basic concepts","Analysis and diagnosis","Recommendation","Quality of Q&A handling"],a:3,e:"« Q&A handling » est un critère de la présentation de groupe. Pour l'examen individuel : concepts, analyse/diagnostic, recommandations, conventions académiques.",p:"p.16 et 17"}];
+let qi=store.get('qi',0),qs=store.get('qs',{});
+function renderQ(){
+ const box=document.getElementById('quizBox');
+ if(qi>=Q.length){const n=Object.values(qs).filter(v=>v).length;box.innerHTML=`<div class="qt">Quiz finished: ${n}/${Q.length}</div><p>${n>=11?'Excellent, tu maîtrises les concepts.':n>=8?'Bien. Relis les explications des questions ratées.':'Relis les flashcards puis recommence.'}</p><div class="row"><button class="pri" id="qRestart">Restart</button></div>`;document.getElementById('qRestart').onclick=()=>{qi=0;qs={};store.set('qi',0);store.set('qs',{});renderQ();upd()};return}
+ const q=Q[qi];
+ box.innerHTML=`<div class="qn">Question ${qi+1} of ${Q.length}</div><div class="qt">${esc(q.q)}</div>${q.o.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join('')}<div id="qfb"></div>`;
+ box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  if(box.dataset.done==='1')return;box.dataset.done='1';
+  const i=+b.dataset.i,ok=i===q.a;qs[qi]=ok;store.set('qs',qs);
+  box.querySelectorAll('.opt').forEach(x=>{const j=+x.dataset.i;if(j===q.a)x.classList.add('ok');else if(j===i)x.classList.add('ko')});
+  document.getElementById('qfb').innerHTML=`<div class="fb ${ok?'ok':'ko'}"><strong>${ok?'Correct.':'Pas tout à fait.'}</strong> ${esc(q.e)}<div class="pg" style="margin-top:6px">Course file: ${esc(q.p)}</div></div><div class="row"><button class="pri" id="qNext">${qi+1<Q.length?'Next question':'See my score'}</button></div>`;
+  document.getElementById('qNext').onclick=()=>{qi++;store.set('qi',qi);box.dataset.done='0';renderQ()};upd()});
+}
+
+const CARDS=[
+["Geopolitical hazard","A possible threat or event (war, coup, sanctions, armed attack).","Gulf of Guinea: JNIM attacks in northern Benin and Togo, a coup attempt (Benin, December 2025), violent protests (Togo, 2025).","p.5"],
+["Exposure","The assets, flows or people that could be hit by the hazard.","A cocoa buyer in northern Côte d'Ivoire or a truck route Lomé–Ouagadougou is exposed; an office in Accra much less.","p.5"],
+["Vulnerability","How sensitive the exposed asset is and its capacity to absorb the shock.","Depending on one Sahel corridor = high vulnerability. Using both Abidjan and Accra lowers it.","p.5"],
+["Signal vs verified impact","A signal must be dated, triangulated and linked to a channel and an indicator before being called an impact.","An unconfirmed attack report near Kara = signal. Indicator: ACLED events south of the parks, insurance premiums.","p.5"],
+["Spillover (conflicts)","A conflict that spreads from one area to neighbouring states.","The Sahel war spills over into the north of Benin, Togo, Ghana and Côte d'Ivoire.","Session 5"],
+["Succession risk","A succession can change legitimacy, alliances and the continuity of commitments.","Ouattara (fourth term, 2025) and the Gnassingbé dynasty in Togo: who comes next?","p.307"],
+["Debt as leverage","Public debt held abroad can give creditors power over refinancing and conditions.","Ghana defaulted in 2022, restructured, then finished its IMF programme in July 2026.","p.335"],
+["Alignment scale (5 colours)","Western, Pseudo-Western, Neutral, Pseudo-Eastern, Eastern.","Course map 2026: all six countries are Western; the Sahel neighbours are Eastern.","p.25"],
+["State and non-state actors","States, but also jihadist groups, criminal networks, MNEs, NGOs, regional bodies.","JNIM, galamsey networks, kush traffickers, ECOWAS, ArcelorMittal, Eni, cocoa traders.","Session 3"],
+["Challenge and response (Toynbee)","A society answers a constraint or shock with its resources; not an automatic law.","Jihadist threat → Benin's northern force (3,000 troops in 2022, then 5,000 more recruits).","p.467"],
+["Unpredictability","Using surprise as power: bigger negotiating margin, but less trust and more hedging by partners.","The Sahel juntas' sudden border closures and threats to leave the CFA → coastal ports must hedge.","p.317"],
+["Geopolitical resilience","An organisation's ability to anticipate, absorb and adapt to geopolitical shocks.","Two hubs (Abidjan and Accra), no assets in the north, political-risk insurance, currency hedging on the cedi.","Session 8"]];
+const seen=new Set(store.get('seen',[]));
+const grid=document.getElementById('cardGrid');
+grid.innerHTML=CARDS.map((c,i)=>`<button class="fc" data-i="${i}" aria-pressed="false"><h3>${esc(c[0])}</h3><span class="hint">Tap to see the definition</span><span class="back"><strong>Definition:</strong> ${esc(c[1])}<br><br><strong>Gulf of Guinea:</strong> ${esc(c[2])}<br><span class="pg">Course file: ${esc(c[3])}</span></span></button>`).join('');
+grid.addEventListener('click',e=>{const b=e.target.closest('.fc');if(!b)return;const on=b.classList.toggle('on');b.setAttribute('aria-pressed',on);seen.add(+b.dataset.i);store.set('seen',[...seen]);upd()});
+
+const MAP=[
+["#555","Title, date (2027) and legend"],["#555","Borders of the 6 countries and names of their neighbours (Guinea, Mali, Burkina Faso, Niger, Nigeria)"],["#555","Capitals: Freetown, Monrovia, Yamoussoukro, Accra, Lomé, Porto-Novo"],["#555","Main cities: Abidjan, San-Pédro, Kumasi, Tamale, Cotonou, Parakou"],
+["#e53935","Red: northern Benin (W-Pendjari parks, Alibori)"],["#e53935","Red: Savanes region in northern Togo"],["#e53935","Red: northern Côte d'Ivoire border with Burkina and Mali"],["#e53935","Red: Bawku conflict (north-east Ghana)"],
+["#f5a623","Amber: Borgou (eastern Benin) and galamsey zones in Ghana"],["#f5a623","Amber: kush crisis (Freetown) and maritime crime off Togo and Benin"],
+["#1fa463","Green: Abidjan and San-Pédro"],["#1fa463","Green: Accra–Tema"],["#1fa463","Green: Lomé port and Cotonou / Glo-Djigbé"],["#1fa463","Green: Baleine field, Nimba iron, Tonkolili iron"],
+["#ffd400","Stars: Abidjan, Accra, Sèmè City"],["#555","Alignment label on each country (Western, with nuances for Togo and Sierra Leone)"],["#7b4fc4","Arrows: corridors to the Sahel (Abidjan–Ouagadougou rail, Lomé corridor)"],["#b3261e","Dashed arrows: jihadist pressure coming from the Sahel"]];
+let md=new Set(store.get('map',[]));
+const ml=document.getElementById('mapList');
+function renderMap(){ml.innerHTML=MAP.map((m,i)=>`<label class="chk"><input type="checkbox" data-i="${i}" ${md.has(i)?'checked':''}><span><span class="dot" style="background:${m[0]}"></span>${esc(m[1])}</span></label>`).join('')}
+renderMap();
+ml.addEventListener('change',e=>{const i=+e.target.dataset.i;e.target.checked?md.add(i):md.delete(i);store.set('map',[...md]);upd()});
+const sm=document.getElementById('showMap'),mw=document.getElementById('mapWrap');
+sm.onclick=()=>{const on=mw.classList.toggle('on');sm.setAttribute('aria-expanded',on);sm.textContent=on?'Hide the model map':'Show the model map'};
+document.getElementById('resetMap').onclick=()=>{md=new Set();store.set('map',[]);renderMap();upd()};
+
+const W=[
+{t:"1. Areas at risk",q:"Identify the geopolitical and geo-economic risks of your area in 2027 (insecurity, war, mafias, criminality). Justify each red zone.",m:8,a:"The main hazard comes from the north: the jihadist war in the Sahel is spilling over into the coastal states. Northern Benin is the most exposed: JNIM uses the W-Arly-Pendjari parks as a haven, and ACLED recorded attacks rising from 22 in 2021 to 176 in 2024; JNIM killed 54 soldiers in April 2025 and 15 in March 2026, and violence is spreading east into Borgou. Northern Togo (Savanes) is just as vulnerable, with weak counter-terrorism capacity and porous borders with Burkina Faso. The northern borders of Côte d'Ivoire and Ghana face the same recruitment strategy, and Ghana adds the Bawku conflict. Amber risks are criminal and political: illegal gold mining (galamsey) in Ghana, the kush drug crisis in Sierra Leone, maritime crime off Togo and Benin, and a locked regime in Togo where protests were violently repressed in 2025."},
+{t:"2. Where to invest",q:"Where precisely would you invest, and why? Give the opportunity areas (green).",m:8,a:"First, Abidjan: the largest economy of the CFA zone, growing about 6.5% a year, home to the BRVM stock exchange and the African Development Bank, a gateway port for the Sahel, and rated by the IMF at low risk of debt distress since 2026; plus San-Pédro for cocoa and the offshore Baleine oil and gas field. Second, Accra–Tema: Ghana finished its IMF programme in July 2026, grew 6.2% in the first half of 2026 with inflation at 5.5%, and is a stable democracy. Third, logistics in Lomé and Cotonou, and agro-processing in Benin's Glo-Djigbé zone. Mining enclaves in Liberia and Sierra Leone for specialists only. Recommendation: regional HQ in Abidjan, second hub in Accra, no assets north of Korhogo, Kara or Parakou, political-risk insurance, and ACLED attack data as the indicator to monitor."},
+{t:"3. Alignment and influence",q:"What is the alignment of your area (Western / Eastern / Neutral)? Justify. What is the influence of the area?",m:7,a:"On the course's 5-colour map, all six countries are Western, while their Sahel neighbours are Eastern: the Gulf of Guinea is a Western front line facing the pro-Russian Sahel. Côte d'Ivoire is the closest partner of France and the US; Ghana is a democracy with US and UK partners; Benin cooperates with Western forces against JNIM; Liberia has historic links with the US. Two nuances for 2027: Togo courts the AES juntas and Russia and could slip to Pseudo-Western, and Sierra Leone is politically Western but economically tied to China, its main trade partner and investor. Influence: the area is the Sahel's sea gateway (Abidjan, Lomé, Cotonou), produces about 60% of the world's cocoa and Africa's largest gold output, and forms the stable core of ECOWAS since the Sahel states left in January 2025."},
+{t:"4. Currency",q:"What do you expect for currencies in your area? Who leads: East or West?",m:6,a:"The West leads. Côte d'Ivoire, Togo and Benin use the CFA franc, pegged to the euro at 655.957 per euro; Liberia uses the US dollar alongside its own currency; cocoa, gold and oil are priced in dollars; the yuan is marginal. In 2027 the CFA peg should hold; the eco reform stays on ECOWAS's agenda but a real launch is unlikely, and the main risk is political pressure from the AES juntas. The Ghanaian cedi stays volatile: it gained about 41% in 2025 thanks to gold, then weakened in 2026, so it will follow gold prices and the GoldBod model. The leone in Sierra Leone stays weak because of inflation and debt service, while Liberia remains stable thanks to dollarisation."},
+{t:"5. Internal politics",q:"What will happen internally in 2027? Make predictions for each country.",m:7,a:"Côte d'Ivoire: continuity under Ouattara's fourth term, but succession becomes the key political risk. Ghana: the most predictable democracy, fiscal discipline under an IMF monitoring instrument, no election until December 2028. Benin: Wadagni won 94% in April 2026 and the ruling coalition holds every seat in parliament after a coup attempt in December 2025, so expect a strong economic agenda, more military spending in the north and little room for opposition. Togo: Faure Gnassingbé rules as President of the Council with no term limit; protests were repressed in 2025, so stability on the surface but a risk of new unrest if prices rise. Liberia and Sierra Leone: stable but fragile, with mining deals before 2029 in Liberia and a contested second term and drug crisis in Sierra Leone."},
+{t:"6. Innovation hubs",q:"Do you identify a town or small area with big innovation and creativity potential where you could invest?",m:6,a:"Accra is the region's tech and fintech capital after Lagos, with mobile money, a Google AI research presence and a strong start-up scene. Abidjan combines fintech with the 2026–2030 national development plan, which pushes local processing of cocoa, cashew and rubber instead of raw exports. Sèmè City in Benin is a planned city of knowledge and innovation near Porto-Novo, next to the Glo-Djigbé industrial zone that processes cotton and cashew locally. Recommendation: the Abidjan–Accra axis for tech, finance and agro-processing, with Sèmè City as a smaller, early-stage bet."}];
+const crit=["Concepts","Analysis","Recommendation","Conventions"],lv=["Below","Meets","Exceeds"];
+const wb=document.getElementById('writeBox');
+wb.innerHTML=W.map((w,i)=>`<div class="card" data-i="${i}"><div class="qn">${esc(w.t)} · suggested time ${w.m} min</div><div class="qt">${esc(w.q)}</div>
+<div class="row"><span class="timer" id="tm${i}">${String(w.m).padStart(2,'0')}:00</span><button data-act="start" data-i="${i}">Start</button><button data-act="reset" data-i="${i}">Reset</button><span class="pg" id="wc${i}">0 words</span></div>
+<label class="pg" for="ta${i}" style="display:block;margin-top:8px">Your answer (in English)</label><textarea id="ta${i}" data-i="${i}"></textarea>
+<div class="row"><button class="pri" data-act="model" data-i="${i}" aria-expanded="false">Show the model answer</button></div>
+<div class="model" id="md${i}">${esc(w.a)}</div>
+<div class="grade" id="gr${i}"><span class="pg">Self-assessment</span>${lv.map(l=>`<span class="pg" style="text-align:center">${l}</span>`).join('')}${crit.map((c,ci)=>`<span>${c}</span>${lv.map((l,li)=>`<label><input type="radio" name="g${i}_${ci}" value="${li}"></label>`).join('')}`).join('')}</div></div>`).join('');
+const drafts=store.get('drafts',{}),grades=store.get('grades',{});
+W.forEach((w,i)=>{const ta=document.getElementById('ta'+i);ta.value=drafts[i]||'';wc(i);(grades[i]||[]).forEach((v,ci)=>{if(v!=null){const r=wb.querySelector(`input[name="g${i}_${ci}"][value="${v}"]`);if(r)r.checked=true}})});
+function wc(i){const n=(document.getElementById('ta'+i).value.trim().match(/\S+/g)||[]).length;document.getElementById('wc'+i).textContent=n+' words'}
+wb.addEventListener('input',e=>{if(e.target.tagName==='TEXTAREA'){const i=+e.target.dataset.i;drafts[i]=e.target.value;store.set('drafts',drafts);wc(i);upd()}});
+wb.addEventListener('change',e=>{if(e.target.type==='radio'){const [a,b]=e.target.name.slice(1).split('_').map(Number);grades[a]=grades[a]||[];grades[a][b]=+e.target.value;store.set('grades',grades)}});
+const timers={};
+wb.addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b)return;const i=+b.dataset.i,act=b.dataset.act;
+ if(act==='model'){const m=document.getElementById('md'+i),on=m.classList.toggle('on');b.setAttribute('aria-expanded',on);b.textContent=on?'Hide the model answer':'Show the model answer'}
+ if(act==='start'){const T=timers[i]||(timers[i]={left:W[i].m*60,id:null});if(T.id){clearInterval(T.id);T.id=null;b.textContent='Resume';return}
+  b.textContent='Pause';T.id=setInterval(()=>{T.left--;show(i);if(T.left<=0){clearInterval(T.id);T.id=null;b.textContent='Time is up'}},1000)}
+ if(act==='reset'){const T=timers[i];if(T&&T.id)clearInterval(T.id);timers[i]={left:W[i].m*60,id:null};show(i);wb.querySelector(`button[data-act="start"][data-i="${i}"]`).textContent='Start'}});
+function show(i){const l=Math.max(0,timers[i].left),el=document.getElementById('tm'+i);el.textContent=String(Math.floor(l/60)).padStart(2,'0')+':'+String(l%60).padStart(2,'0');el.classList.toggle('low',l<60)}
+
+const F=[["176","Jihadist attacks in northern Benin in 2024, up from 22 in 2021 (ACLED)."],["15 soldiers","Killed in a JNIM attack in northern Benin in March 2026 (54 in April 2025)."],["94%","Wadagni's score in Benin's presidential election, 12 April 2026; in office since 24 May 2026."],["Dec 2025","Coup attempt in Benin."],["May 2025","Faure Gnassingbé becomes President of the Council in Togo, with no term limit."],["6.5%","Côte d'Ivoire's growth in 2025 (AfDB); IMF debt distress risk lowered to low in 2026."],["Oct 2025","Ouattara re-elected for a fourth term."],["July 2026","Ghana completes its IMF programme (Extended Credit Facility)."],["6.2% / 5.5%","Ghana: growth in H1 2026 / inflation in October 2026."],["+41%","Cedi's appreciation against the dollar in 2025, driven by gold."],["655.957","CFA francs per euro: the fixed peg used by Côte d'Ivoire, Togo and Benin."],["5.1% / 4%","Liberia: growth / inflation in 2025."]];
+document.getElementById('factGrid').innerHTML=F.map(f=>`<div class="fact"><b>${esc(f[0])}</b>${esc(f[1])}</div>`).join('');
+
+function upd(){
+ document.getElementById('kQuiz').textContent=Object.values(qs).filter(v=>v).length+'/'+Q.length;
+ document.getElementById('kCards').textContent=seen.size+'/'+CARDS.length;
+ document.getElementById('kMap').textContent=md.size+'/'+MAP.length;
+ document.getElementById('kWrite').textContent=W.filter((w,i)=>(drafts[i]||'').trim().split(/\s+/).filter(Boolean).length>=40).length+'/6';
+}
+renderQ();upd();
+}
+</script></body></html>

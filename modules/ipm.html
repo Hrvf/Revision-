@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IPM entraînement final</title>
+<meta name="claude:search" content="Interactive revision trainer for an International Project Management final exam. The learner practises two-blank fill-in sentences, multiple-choice questions with explanations, randomly generated earned value, critical path, PERT and risk calculations, flashcards and a timed 60-minute mock exam. Deep blue header, white cards and a magenta accent, like a study workbook or quiz app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, exam-focused, encouraging; French UI, English questions.
+   IDEA: a project control workbook — every module is a work package with its own progress bar.
+   PICTURE: the live quiz card itself, under a progress strip drawn like Gantt bars.
+   COLOUR and TYPE: oxford blue band, white panels, magenta for results; Red Hat Display + Red Hat Text.
+   LAYOUT: one centred column (max 780px), sticky tab row, cards stacked, phone first. */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f7,#070f26);--panel:light-dark(#fff,#0f1d44);--ink:light-dark(#0b1630,#e9edf7);--mute:light-dark(#53607a,#a6b0c8);--line:light-dark(#d6dbe7,#22325f);--blue:#0b1f4b;--acc:#e0115f;--ok:light-dark(#11724f,#4fd1a0);--bad:light-dark(#c0262d,#ff7a7f);--okbg:light-dark(#e3f5ee,#0d3a2c);--badbg:light-dark(#fde8e8,#45141a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:780px;margin:0 auto;padding:0 max(4vw,14px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<meta name="theme-color" content="#f2f2f7">
+<link rel="stylesheet" href="apple.css">
+</head>
+<body data-mod="ipm">
+<nav class="hubbar" aria-label="Retour"><a href="../index.html#subjects"><svg viewBox="0 0 13 21" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2 2.5 10.5 11 19"/></svg>Matières</a><b>Project Management</b></nav>
+
+<style>
+.top{background:var(--blue);color:#fff;padding:22px 0 14px}
+.top h1{font-size:clamp(26px,5vw,38px)}
+.when{margin:6px 0 14px;color:#c9d3ec;font-size:15px}
+.when b{color:#fff}
+.prog{display:grid;gap:7px}
+.pr{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:13px;color:#c9d3ec}
+.bar{height:12px;background:#1b3170;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:6px;transition:width .4s}
+.pr span:last-child{text-align:right;color:#fff;font-weight:700;white-space:nowrap}
+.tabs{position:sticky;top:0;z-index:5;background:var(--blue);border-top:1px solid #1b3170}
+.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
+.tab{flex:none;border:0;background:transparent;color:#c9d3ec;padding:10px 14px;border-radius:22px;min-height:44px;font-weight:500;white-space:nowrap}
+.tab[aria-selected=true]{background:#fff;color:var(--blue);font-weight:700}
+.tab .n{display:inline-block;margin-left:5px;background:var(--acc);color:#fff;border-radius:10px;padding:0 7px;font-size:12px}
+</style>
+<header class="top">
+  <div class="wrap">
+    <h1>International Project Management, entraînement final</h1>
+    <p class="when">Examen le <b>lundi 14 décembre à 14 h 30</b>, salle 1613 · <span id="jx"></span></p>
+    <div class="prog" id="prog"></div>
+  </div>
+</header>
+<nav class="tabs" aria-label="Modules">
+  <div class="wrap" role="tablist">
+    <button class="tab" role="tab" data-t="completer">Phrases à trous</button>
+    <button class="tab" role="tab" data-t="qcm">QCM</button>
+    <button class="tab" role="tab" data-t="calculs">Calculs</button>
+    <button class="tab" role="tab" data-t="fiches">Fiches</button>
+    <button class="tab" role="tab" data-t="examen">Examen blanc</button>
+    <button class="tab" role="tab" data-t="erreurs">Mes erreurs<span class="n" id="errn">0</span></button>
+    <button class="tab" role="tab" data-t="formules">Formules</button>
+  </div>
+</nav>
+
+<style>
+main{padding:20px 0 60px}
+.pane{display:none}.pane.on{display:block}
+.lead{color:var(--mute);margin:0 0 14px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:22px;padding:8px 14px;min-height:40px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+:root[data-theme=dark] .chip[aria-pressed=true]{background:#e9edf7;color:#0b1f4b}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chip[aria-pressed=true]{background:#e9edf7;color:#0b1f4b}}
+.meta{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute);margin-bottom:8px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,26px);box-shadow:0 1px 0 var(--line),0 10px 28px -18px rgba(11,31,75,.45)}
+.src{margin:0 0 8px;font-size:13px;color:var(--mute)}
+.q{font-size:18px;margin:0 0 16px;font-weight:500}
+.gap{display:inline-block;min-width:3.2em;border-bottom:2px solid var(--acc);margin:0 2px}
+.in,select.in{width:100%;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);min-height:48px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.b1,.b2{border-radius:10px;min-height:44px;padding:10px 16px;font-weight:700}
+.b1{background:var(--acc);color:#fff;border:0}
+.b2{background:transparent;border:1.5px solid var(--line)}
+.nav{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
+.fb{margin-top:12px}
+.fb:empty{display:none}
+.ok,.ko{border-radius:10px;padding:12px 14px;font-size:15px}
+.ok{background:var(--okbg);color:var(--ok)}
+.ko{background:var(--badbg);color:var(--bad)}
+.ok p,.ko p{margin:4px 0 0;color:var(--ink)}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;text-align:left;width:100%;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;min-height:48px;font-size:16px}
+.opt b{flex:none;width:1.4em;color:var(--mute)}
+.opt.good{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default}
+.empty{color:var(--mute);text-align:center;padding:30px 10px}
+</style>
+<main class="wrap">
+
+<section class="pane" id="p-completer">
+  <p class="lead">Les 40 phrases des quiz Learn 1a, 1b, 2a et Risk. À l’examen, il n’y aura <b>qu’un seul mot</b> à écrire, et pas forcément le même que sur Learn. Le mode « 1 mot » est donc celui par défaut. Le mode « 2 mots » reprend le format Learn (mot/mot).</p>
+  <div class="chips" id="fillMode"><button class="chip" data-v="one" aria-pressed="true">Mode 1 mot</button><button class="chip" data-v="two" aria-pressed="false">Mode 2 mots</button></div>
+  <div class="chips" data-f="fill"></div>
+  <div class="meta"><span class="count"></span><button class="chip shuf">Mélanger</button></div>
+  <div class="stage"></div>
+  <div class="nav"><button class="b2 prev">Précédent</button><button class="b1 next">Suivant</button></div>
+</section>
+
+<section class="pane" id="p-qcm">
+  <p class="lead">Une sélection du 122 MCQ PM Test (semaine 8) avec les réponses du corrigé officiel, sans les questions hors cours, plus 15 questions des quiz Learn. Pour celles-ci, les distracteurs ont été rédigés pour l’entraînement.</p>
+  <div class="chips" data-f="mcq"></div>
+  <div class="meta"><span class="count"></span><button class="chip shuf">Mélanger</button></div>
+  <div class="stage"></div>
+  <div class="nav"><button class="b2 prev">Précédent</button><button class="b1 next">Suivant</button></div>
+</section>
+
+<style>
+.fields{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.fld label{display:block;font-size:14px;font-weight:700;margin-bottom:4px}
+.fld .in{padding:10px 12px}
+.fld.good .in{border-color:var(--ok);background:var(--okbg)}
+.fld.bad .in{border-color:var(--bad);background:var(--badbg)}
+.fld small{display:block;font-size:13px;margin-top:3px;color:var(--bad)}
+.data{width:100%;border-collapse:collapse;font-size:15px;margin:4px 0 16px}
+.data th,.data td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+.data td.r,.data th.r{text-align:right;font-variant-numeric:tabular-nums}
+.data tr.crit td{color:var(--acc);font-weight:700}
+.givens{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 16px;font-size:17px}
+.givens span{white-space:nowrap}
+.sol{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px;font-size:15px}
+.sol p{margin:4px 0}
+.hint{font-size:13px;color:var(--mute);margin:8px 0 0}
+</style>
+<section class="pane" id="p-calculs">
+  <p class="lead">Des exercices générés au hasard, avec des chiffres neufs à chaque fois. Tape les nombres sans séparateur de milliers. Pour les décimales, la virgule ou le point conviennent, avec deux décimales.</p>
+  <div class="chips" id="calcChips"></div>
+  <div class="stage" id="calcStage"></div>
+</section>
+
+<style>
+.flash{min-height:220px;display:flex;flex-direction:column;justify-content:space-between}
+.flash .front{font-size:19px;font-weight:500;margin:0}
+.flash .back{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);font-size:16px}
+</style>
+<section class="pane" id="p-fiches">
+  <p class="lead">Définitions de Learn et situations de leadership des quiz 1 et 2. Réfléchis d’abord, puis révèle la réponse.</p>
+  <div class="chips" data-f="cards"></div>
+  <div class="meta"><span class="count"></span><button class="chip shuf">Mélanger</button></div>
+  <div class="stage"></div>
+  <div class="nav"><button class="b2 prev">Précédent</button><button class="b1 next">Suivant</button></div>
+</section>
+
+<style>
+.timer{position:sticky;top:60px;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--blue);color:#fff;border-radius:12px;padding:10px 14px;margin-bottom:14px}
+.timer b{font-family:"Red Hat Display";font-size:24px;font-variant-numeric:tabular-nums}
+.exq{margin-bottom:12px}
+.exq .num{font-weight:700;color:var(--acc);margin-right:6px}
+.score{text-align:center;padding:10px 0 4px}
+.score b{display:block;font-family:"Red Hat Display";font-size:clamp(44px,10vw,64px);color:var(--acc);line-height:1}
+.rules{margin:0 0 14px;padding-left:1.2em}
+.rules li{margin:4px 0}
+.radio{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;min-height:46px;cursor:pointer;background:var(--bg)}
+.radio input{margin-top:5px;accent-color:var(--acc);width:18px;height:18px;flex:none}
+.radio.good{border-color:var(--ok);background:var(--okbg)}
+.radio.bad{border-color:var(--bad);background:var(--badbg)}
+</style>
+<section class="pane" id="p-examen">
+  <div id="exam"></div>
+</section>
+
+<section class="pane" id="p-erreurs">
+  <p class="lead">Chaque phrase ou QCM raté atterrit ici. Une bonne réponse le retire de la liste.</p>
+  <div class="meta"><span class="count"></span><button class="chip" id="clearErr">Vider la liste</button></div>
+  <div class="stage"></div>
+  <div class="nav"><button class="b2 prev">Précédent</button><button class="b1 next">Suivant</button></div>
+</section>
+
+<style>
+.sheet h2{font-size:22px;margin:22px 0 8px}
+.sheet h2:first-child{margin-top:0}
+.sheet table{width:100%;border-collapse:collapse;font-size:15px}
+.sheet td,.sheet th{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:top;text-align:left}
+.sheet td:first-child{font-weight:700;white-space:nowrap}
+.sheet p,.sheet li{font-size:15px}
+.sheet .ex{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:15px}
+</style>
+<section class="pane sheet" id="p-formules">
+  <div class="card">
+    <h2>Chemin critique et marges : priorité</h2>
+    <p class="ex">D’après l’info du 9 décembre, des questions comme « quelle est la marge totale ici ? » peuvent tomber. L’Earned Value ne sera pas à l’examen : sa section reste en bas de page, pour mémoire.</p>
+    <h2>Chemin critique (cours 2a, PERT-MPM)</h2>
+    <table>
+      <tr><td>Aller</td><td>ES = plus grand EF des prédécesseurs · EF = ES + durée</td></tr>
+      <tr><td>Retour</td><td>LF = plus petit LS des successeurs · LS = LF − durée</td></tr>
+      <tr><td>Marge totale</td><td>TM = LS − ES = LF − EF, le retard possible sans décaler le projet</td></tr>
+      <tr><td>Marge libre</td><td>ES le plus petit des successeurs − EF, le retard possible sans décaler la tâche suivante</td></tr>
+      <tr><td>Chemin critique</td><td>Plus long chemin, activités à marge totale nulle. Il en existe toujours au moins un.</td></tr>
+      <tr><td>Drag</td><td>Sans activité en parallèle : drag = durée. Sinon, le plus petit entre la durée et la plus petite marge totale du chemin parallèle.</td></tr>
+      <tr><td>Crashing</td><td>Raccourcir des activités critiques en ajoutant des ressources. On vise en priorité les plus gros drags.</td></tr>
+      <tr><td>Fast tracking</td><td>Faire des activités en parallèle</td></tr>
+      <tr><td>Lead / Lag</td><td>Lead = chevauchement (−) · Lag = attente (+), ex. FF+3</td></tr>
+    </table>
+    <p class="ex">Projet Ω : 50 jours, chemin critique C–G–J, drag de 4 pour C, G et J (chemin parallèle A–E–I avec une marge de 4).</p>
+
+    <h2>PERT à trois estimations</h2>
+    <table>
+      <tr><td>Durée attendue</td><td>(O + 4M + P) / 6</td></tr>
+      <tr><td>Écart-type</td><td>(P − O) / 6</td></tr>
+      <tr><td>Variance</td><td>((P − O) / 6)²</td></tr>
+    </table>
+
+    <h2>Risque (cours 4)</h2>
+    <table>
+      <tr><td>Définition</td><td>Événement ou condition incertain, à effet positif ou négatif</td></tr>
+      <tr><td>EMV</td><td>Probabilité × montant du gain ou de la perte. Affinage possible : P = Pe × Pi (intensité) ou P = Pe × Pnd (non-détection).</td></tr>
+      <tr><td>Sévérité</td><td>Impact (1-5) × probabilité (1-5), sur 25. Les risques se numérotent par sévérité décroissante.</td></tr>
+      <tr><td>Réponses</td><td>Avoidance (changer le plan) · Transference (sous-traiter, assurer) · Mitigation (réduire impact ou probabilité) · Acceptance (plan B prêt)</td></tr>
+      <tr><td>Réserves</td><td>Contingency = risques identifiés (known unknowns) · Management = unknown unknowns, de 5 % (prévisible) à 30 % (logiciel)</td></tr>
+      <tr><td>Identification</td><td>Historique, brainstorming, Nominal Group Technique, SWOT, experts, checklists</td></tr>
+      <tr><td>Catégories</td><td>Financier, développement et exécution, organisationnel, social et politique · interne ou externe</td></tr>
+      <tr><td>Contrats</td><td>Type choisi selon le périmètre et le risque. Prix fixe (FFP, FPI) : risque côté vendeur. Cost reimbursable (Cost + FF) : risque côté acheteur.</td></tr>
+      <tr><td>Échecs (PMI 2015)</td><td>Priorités changeantes 40 %, exigences inexactes 38 %, objectifs modifiés 35 %, puis risques non définis, mauvaise communication et objectifs flous (30 % chacun)</td></tr>
+    </table>
+
+    <h2>Bases (cours 1a et 1b)</h2>
+    <ul>
+      <li>Projet : temporaire, unique, avec un début et une fin · Programme : plusieurs projets, sans fin définie · Portefeuille : au-dessus, géré globalement, stratégique.</li>
+      <li>Organisations : fonctionnelle (très courante), projetisée (courante), matricielle (rare).</li>
+      <li>Cycle de vie : Conception, Definition (PLAN), Initiation, Implementation (DO), Evaluation (REVIEW).</li>
+      <li>Triangle : fast + good, good + cheap ou cheap + fast, jamais les trois.</li>
+      <li>4 problèmes de scope : objectifs flous, demandes implicites, changements de scope en cours, objectifs impossibles.</li>
+      <li>Quadrants : Traditional (objectif et solution clairs), Agile (solution floue), New Tech (objectif flou), Extreme (les deux flous).</li>
+      <li>Dépendances : mandatory (hard), discretionary, external.</li>
+    </ul>
+
+    <h2 id="evm-h">Earned Value (cours 3b), hors examen</h2>
+    <table>
+      <tr><td>PV</td><td>Planned Value = BCWS, ce qui devait être fait</td></tr>
+      <tr><td>EV</td><td>Earned Value = BCWP, valeur du travail réellement fait</td></tr>
+      <tr><td>AC</td><td>Actual Cost = ACWP, ce qui a été dépensé</td></tr>
+      <tr><td>SV = EV − PV</td><td>&lt; 0 en retard · 0 à l’heure · &gt; 0 en avance</td></tr>
+      <tr><td>CV = EV − AC</td><td>&lt; 0 hors budget · 0 dans le budget · &gt; 0 sous le budget</td></tr>
+      <tr><td>SPI = EV / PV</td><td>&lt; 1 mauvais (retard), ≥ 1 bon</td></tr>
+      <tr><td>CPI = EV / AC</td><td>&lt; 1 mauvais (surcoût), ≥ 1 bon</td></tr>
+      <tr><td>BAC</td><td>Budget total prévu, somme de toutes les dépenses</td></tr>
+      <tr><td>EAC = BAC / CPI</td><td>Coût final prévu si la performance actuelle continue (formule du cours)</td></tr>
+      <tr><td>EAC = AC + BAC − EV</td><td>Variante « au taux budgété » (MCQ Q44)</td></tr>
+      <tr><td>ETC = EAC − AC</td><td>Ce qu’il reste à dépenser</td></tr>
+      <tr><td>VAC = BAC − EAC</td><td>Écart final prévu</td></tr>
+    </table>
+    <p class="ex">Le mur de 10 m pour 1 000 € en 10 jours : au jour 5, PV = 500 €, AC = 600 € et 4 m faits donc EV = 400 €. SV = −100, CV = −200, SPI = 0,80 et CPI = 0,67.</p>
+  </div>
+</section>
+</main>
+
+<script>
+{
+const FILL=[
+["1a","A project is a ___ venture to create a ___ product, service or result.","temporary/unique"],
+["1a","In any ___, there are ongoing ___ and projects.","organization/operations"],
+["1a","The three organizational types are ___, projectized and ___.","functional/matrix"],
+["1a","A program contains more than one ___ and is ___.","project/open-ended"],
+["1a","A ___ sits above programs and projects and is managed ___.","portfolio/globally"],
+["1a","Management includes planning, ___, leading and ___.","organizing/controlling"],
+["1a","A project ___ is anyone who can be ___ or positively affected by the project.","stakeholder/negatively"],
+["1a","Hard ___ include ___, scheduling, controlling and contracting.","skills/estimating"],
+["1a","Soft skills include ___, negotiating, leading and ___.","communicating/mentoring"],
+["1a","The project ___ includes conception, ___ and initiation phases.","life cycle/definition",["lifecycle/definition","life-cycle/definition"],1],
+["1b","Planning ensures people only work on ___ which are needed, and do them ___ the first time.","activities/correctly"],
+["1b","Anticipate potential ___ and take preventative ___.","problems/action"],
+["1b","The PM triangle is also called the PM triple ___ or the PM triangular ___.","constraint/trade-off"],
+["1b","You cannot have your ___ fast, good and ___.","project/cheap"],
+["1b","The project ___ is a formal document that brings the project into ___.","charter/existence"],
+["1b","The most common ___ that projects fail is poor ___ definition.","reason/scope"],
+["1b","When a list of tangible ___ is completed, a set of ___ is agreed upon.","results/deliverables"],
+["1b","Each of the ___ deliverables must be clear, concise, tangible and ___.","project/measurable"],
+["1b","The work ___ is the lowest level of ___ that the project manager needs to manage.","package/management"],
+["1b","We must convert the ___ into individual pieces of work integrated into the work ___ structure.","deliverables/breakdown"],
+["2a","Scheduling determines the ___ of various activities needed to execute the ___.","timing/plan"],
+["2a","Time management includes activity ___, duration estimating, schedule ___ and control.","sequencing/development"],
+["2a","In a ___-to-start relationship, the ___ activity can start once the independent activity finishes.","finish/dependent"],
+["2a","When the first ___ is still running and the second starts, this is called ___.","activity/lead"],
+["2a","When there is a ___ or wait period after the first activity completes, this is called ___.","delay/lag"],
+["2a","Henry Gantt developed a kind of ___ chart to illustrate project ___.","bar/schedules"],
+["2a","The Gantt chart consists of a number of ___ bars, each one representing an ___.","rectangular/activity"],
+["2a","The ___ of each bar corresponds to the estimated ___ to complete the activity.","length/time"],
+["2a","A Gantt chart is a clear and complete ___ of the project ___ established by the managers.","summary/analysis"],
+["2a","Total ___ is the maximum period by which the ___ of an activity can be delayed without affecting project duration.","float/start",["margin/start"]],
+["Risk","A ___ is an uncertain event or condition that has a positive or negative ___ on a project’s outcome.","risk/effect"],
+["Risk","Risk ___ must be done during the whole ___ of the project.","management/life"],
+["Risk","___ between the stakeholders is of the highest ___.","communication/importance"],
+["Risk","Expected ___ value is the probability times the amount of ___ or loss.","monetary/gain"],
+["Risk","Mitigation reduces the ___ or ___ of the risk.","impact/probability"],
+["Risk","Management ___ account for the unknown unknowns, the ___ that we didn’t see coming.","reserves/events"],
+["Risk","Changing ___ within the organization are among the most common ___ of project failure.","priorities/causes"],
+["Risk","A ___ is an exchange of ___ between two or more parties.","contract/promises"],
+["Risk","Contract ___ is determined primarily by ___ definition and risk.","type/scope"],
+["Risk","Fixed price contracts require a ___ amount of money, whereas cost ___ contracts do not.","fixed/reimbursable"]
+].map((r,i)=>({id:"f"+i,s:r[0],n:(i%10)+1,q:r[1],a:r[2],alt:r[3]||[],u:!!r[4]}));
+
+const M=[
+["122",10,"A project is:",["An activity with a fixed start date, but no end date","A number of ongoing tasks an organization undertakes","A set of activities with fixed start and end dates","A task without a budget"],2,"Un projet est temporaire : il a un début et une fin fixés (cours 1a, p. 5)."],
+["122",11,"Project management is:",["Just like any other kind of management","Done differently in the United States and Europe","A job that should only be undertaken by technical staff","The planning and controlling of resources for a specific time to achieve a predetermined goal"],3,"Le corrigé le définit comme planifier et contrôler des ressources sur une durée donnée pour atteindre un objectif fixé d’avance."],
+["122",12,"Which one of these is not part of the project life cycle?",["Implementation","Ongoing maintenance","Conceptualization","Planning"],1,"La maintenance continue relève des opérations. On peut la prévoir pendant le projet, mais elle n’en fait pas partie."],
+["122",13,"Projects can fail because:",["The project is planned in too much detail","The project is not controlled closely","Stakeholder requirements are too specific","Project risks are identified too early in the project"],1,"Un projet mal contrôlé échoue. Les autres options décrivent plutôt des qualités."],
+["122",15,"The project charter:",["Is only used for large projects","Is the project mission statement","Is a detailed project plan for the project","Does not contain the stakeholder’s responsibilities"],1,"La charte est un document court qui énonce la mission du projet. Ce n’est pas un plan détaillé (cours 1b, p. 12)."],
+["122",16,"The Work Breakdown Structure (WBS):",["Is a list of the main phases of the project","Is only needed if a project planning software is used","Should cover task on an hour by hour basis","A hierarchical description of all the tasks to be performed"],3,"La WBS décompose tout le travail de façon hiérarchique, jusqu’aux work packages (cours 1b, p. 22-23)."],
+["122",18,"The following are methods for project estimation:",["Standards within the company","Estimates based on costing individual activities","Algorithmic techniques","All of the above"],3,"Les standards internes, l’estimation activité par activité (bottom-up) et les techniques algorithmiques sont toutes des méthodes valables."],
+["122",19,"The project schedule:",["Is used to calculate how long the project will take","Can only be done using a software program","Contains the lists of tasks, their duration and resources allocated","Is the same as the Gantt chart"],2,"Le planning contient les tâches, leurs durées et les ressources. C’est plus qu’un Gantt, et on peut le faire à la main."],
+["122",21,"The most common factors, which contribute to the risk of a project, are:",["Cost, schedule and scope","Resources and liability","A and B","Ownership and contractors"],2,"Coût, délai et périmètre, plus ressources et responsabilité : la réponse est A et B."],
+["122",24,"Project controls are used to assess:",["Schedule","Budget","Quality","All of the above"],3,"Le PM contrôle le délai, le budget et la qualité."],
+["122",25,"Quality control is",["Ensured by use of standards like ISO","The responsibility of every team member","Can be added at the end of the project","Not important in small projects"],1,"L’ISO pose un cadre, mais la qualité dépend de l’effort de chaque membre de l’équipe."],
+["122",27,"In an Earned Value Analysis, the Schedule Variance (SV) is calculated as:",["EV – AC","EV – PV","AC + ETC","PMB – ETC"],1,"SV = EV − PV. EV − AC, c’est le CV (cours 3b, p. 12)."],
+["122",28,"The Schedule Performance Index (SPI) is calculated from:",["EV/PV","EV/AC","(BAC-EV)/CPI","None of the above"],0,"SPI = EV / PV. EV / AC, c’est le CPI (cours 3b, p. 13)."],
+["122",29,"Which one of the following statements is not true?",["The functional organization is ideally suited to run projects","In the functional organization, the entire organization is structured around logically coherent units","Functional organizations give people the opportunity to specialize","Project organizations can result in a duplication of work effort"],0,"C’est faux : en organisation fonctionnelle, la responsabilité du projet reste floue et les gens se cachent derrière leur fonction."],
+["122",37,"Dave is managing a project to create a radio-operated model plane ($200,000, six months). The initial document authorizing this project and giving Dave the authority to apply organizational resources is called",["Project charter","Scope statement","Project management plan","Organizational process assets"],0,"La charte autorise le projet et donne au PM l’autorité d’utiliser les ressources."],
+["122",38,"Since the levels of both cost and risk vary throughout the project life cycle, which statement is true?",["Costs are high and Risk is low at the initiating stage","Both Costs and Risks are high at the initiating stage","Costs are low and Risk is high at the initiating stage","Both Costs and Risks are low at the initiating stage"],2,"Au démarrage, les coûts sont faibles et l’incertitude, donc le risque, est forte. Ensuite les coûts montent et le risque baisse."],
+["122",39,"Which of the following terms is synonymous for phase end?",["Phase exits","Kill points","Milestones","All of the above"],3,"Phase exits, kill points, stage gates et milestones désignent tous la fin d’une phase."],
+["122",40,"A furniture manufacturer automates its manufacturing. Manufacturing personnel fear for their jobs. As the project manager, what would your first step be?",["Create a probability and impact matrix","Include manufacturing personnel as project stakeholders","Meet with manufacturing employees and tell them their jobs are safe","Meet with the sponsor to get their advice"],1,"D’abord reconnaître comme parties prenantes ceux qui sont touchés négativement. Les rassurer sans analyse serait imprudent."],
+["122",44,"EV = $300,000, AC = $280,000, BAC = $500,000. What is the Estimate at Completion (EAC) if the future work is performed at the budgeted rate?",["580,000","480,000","780,000","500,000"],1,"Au taux budgété, EAC = AC + (BAC − EV) = 280 000 + 200 000 = 480 000. Attention, la formule du cours est EAC = BAC / CPI."],
+["122",45,"EV = $100,000, AC = $80,000, BAC = $200,000. What is the current CPI?",["80","50","2.50","1.25"],3,"CPI = EV / AC = 100 000 / 80 000 = 1,25. Le BAC ne sert pas ici."],
+["122",46,"A team member indicates FF+3 on the network diagram. What does it indicate?",["Activities with a Finish-to-finish relationship and 3 days of lag time","The activity has 3 days of final float","Activity with a finish-to-finish relationship and 3 days of lead time","None of the above"],0,"FF veut dire finish-to-finish. Le + indique un lag (attente), le − un lead (chevauchement)."],
+["122",50,"During execution, a project has negative values for both cost variance and schedule variance. Its status is:",["Ahead of schedule and under budget","Behind schedule and under budget","Over budget and behind schedule","Ahead of schedule and over budget"],2,"Un CV négatif signifie un dépassement de budget, un SV négatif un retard."],
+["122",51,"Clifford holds a kickoff to build trust, clarify the objective, learn about members and assign roles. His team is in which stage?",["Storming","Performing","Norming","Forming"],3,"Kick-off, découverte des membres et attribution des rôles : c’est le stade forming."],
+["122",52,"Planned value, earned value and actual cost all have identical values. The project status is:",["Over budget and behind schedule","The cost variance and the schedule variance values are positive","On schedule and on budget","CPI and SPI values are zero"],2,"PV = EV = AC donne SV = CV = 0 et SPI = CPI = 1 : le projet est dans les temps et dans le budget."],
+["122",61,"A communication management plan identifies the relevant information that should be communicated to:",["the project team","the project stakeholders","the project board","the project sponsor"],1,"Le plan de communication vise toutes les parties prenantes."],
+["122",63,"Project risk management is best described as:",["managing responses to threats","identifying and acknowledging threats and opportunities","planning responses to threats","minimizing threats and maximizing opportunities"],3,"Un risque peut être positif : on minimise les menaces et on maximise les opportunités."],
+["122",64,"Which one of the following best describes a project issue?",["A major problem that requires formal escalation","A problem that the project manager has to deal with on a day-to-day basis","An uncertain event that may or may not occur","An opportunity that occurs through change control"],0,"Un issue est un problème avéré qui exige une escalade formelle. L’événement incertain, c’est un risque."],
+["122",66,"Which one of the following statements is true?",["An increase in project scope is likely to increase project cost","A decrease in the project time is likely to increase project quality","An increase in quality requirements is likely to decrease project cost","A decrease in the project cost is likely to decrease project time"],0,"Triangle de fer : plus de périmètre implique en général plus de coût."],
+["122",70,"Which one of the following statements is true?",["The business case is owned by the sponsor and is created during the concept phase","The business case is owned by the project manager and is created during the concept phase","The business case is owned by the sponsor and is created during the definition phase","The business case is owned by the project manager and is created during the definition phase"],0,"Le business case appartient au sponsor et naît en phase de conception."],
+["122",74,"A project is typically defined in terms of scope, time, cost and which other parameter?",["Benefits","Quality","Tolerance","Controls"],1,"Périmètre, délai, coût… et qualité."],
+["122",75,"Which one of the following statements is true?",["Business-as-usual activities cannot be improved","Business-as-usual activities are more difficult to manage than projects","Projects are transient endeavors that bring about change to business-as-usual","A project is always the starting point for operation refinement"],2,"Un projet est temporaire et apporte du changement aux opérations courantes."],
+["122",76,"What is defined as “the ability to influence and align others towards a common purpose”?",["Teamwork","Motivation","Management","Leadership"],3,"Influencer et aligner les autres vers un but commun, c’est le leadership."],
+["122",77,"Which one is a true statement relating to project communications?",["A project sponsor is responsible for all communication methods and media","Different stakeholders typically have different communication needs","It is best to have a standard set of project reports used for every project","Email is the only way to communicate with large numbers of people"],1,"Chaque partie prenante a ses propres besoins de communication, comme dans le cas RECRE-COM."],
+["122",79,"The main outcome of risk identification, in a risk management process, is to:",["identify and determine the relative importance of the project risks","identify and describe all risks that might occur on the project","identify and determine the responses to the project risks","identify and describe risks that have occurred on previous projects"],1,"L’identification sert à identifier et décrire les risques. Leur importance relève de l’analyse, et leurs réponses de la planification."],
+["122",82,"Which one of the following is captured in the Work Breakdown Structure (WBS)?",["The life cycle phases","The logical order of tasks","The scope of the project","Project costs"],2,"La WBS capture le périmètre. L’ordre des tâches vient du réseau PERT ou du Gantt."],
+["122",84,"Which one of the following statements best defines an estimate?",["An approximation of project time and cost targets, refined throughout the project life cycle","A prediction of a future condition or event based on information or knowledge available now","The value of useful work done at any given point in a project to give a measure of progress","A situation that affects or influences the outcome of the project expressed in time or cost terms"],0,"Une estimation est une approximation de délai et de coût qu’on affine au fil du projet. L’option C décrit l’EV."],
+["122",85,"The justification for the investment to be made in a project is documented in the:",["Cost Breakdown Structure","procurement strategy","business case","Project Management Plan"],2,"La justification de l’investissement se trouve dans le business case."],
+["122",87,"One of the reasons a project life cycle is split into phases is to:",["facilitate formal go/no-go decision making during the project","balance the costs of work in each phase","mirror the major deployments of resources","chunk work into time periods of similar durations"],0,"Les phases créent des points de décision go/no-go, les gate reviews."],
+["122",89,"Which one of the following statements best describes a project?",["A set of tools and techniques often used when delivering organizational change","The sum of activities needed to remove uncertainty from a unique piece of work","A unique transient endeavor undertaken to achieve a desired outcome","A method of planning work"],2,"Un projet est une entreprise unique et transitoire qui vise un résultat voulu."],
+["122",90,"The document that identifies what information needs to be shared, to whom, why, when and how is called the:",["communication management plan","stakeholder mapping grid","document distribution schedule","responsibility assignment matrix"],0,"Quoi, à qui, pourquoi, quand et comment : c’est le plan de management des communications."],
+["122",91,"An important aim of a post-project review is to:",["validate overall progress to date against the budget and schedule","capture learning and document it for future usage","ensure acceptance of all permanent documentation, signed by the sponsor","establish that project benefits have been identified"],1,"La revue post-projet capitalise l’apprentissage (lessons learned)."],
+["122",96,"A Responsibility Assignment Matrix (RAM) can be used to:",["define the terms of reference of the project manager","define the limits of the project sponsor’s responsibilities","allocate risk management response activities to project personnel","allocate work packages to those responsible for project work"],3,"La RAM affecte les work packages aux personnes responsables."],
+["122",99,"Comparative estimating uses:",["current data from similar projects","historic data from all projects","historic data from similar projects","current data from all projects"],2,"L’estimation comparative, ou analogue, repose sur les données historiques de projets similaires (cours 3b, p. 5)."],
+["122",100,"Which one of the following best describes a project stakeholder?",["A party who is concerned about the project going ahead","A party with an interest or role in the project or is impacted by the project","A party who has a vested interest in the outcome of the project","A party who has a financial stake in the organization managing the project"],1,"Une partie prenante a un intérêt ou un rôle dans le projet, ou subit son impact, positif comme négatif."],
+["122",102,"Who has ultimate responsibility for project risk?",["Steering group","Risk owner","Project sponsor","Project manager"],2,"Selon le corrigé officiel, c’est le sponsor qui porte la responsabilité ultime du risque."],
+["122",107,"A review undertaken to decide whether a project should proceed into its next phase is known as a:",["gate review","feasibility study","milestone review","evaluation review"],0,"La revue qui décide du passage à la phase suivante est la gate review."],
+["122",109,"The main aim of a project risk management process should be to:",["identify project risks and then manage them appropriately","identify all project risks and transfer them immediately","identify all the things that are threats or opportunities on a project","satisfy the organization’s project management process"],0,"On identifie les risques, puis on les gère de façon adaptée. On ne les transfère pas tous."],
+["122",110,"What is a visual representation of a project’s planned activities against a calendar called?",["A Gantt chart","A critical path network","A product flow diagram","A Pareto chart"],0,"Des activités planifiées sur un calendrier : c’est le diagramme de Gantt."],
+["122",113,"The accuracy of an estimate should:",["decrease as a project progresses through its life cycle","increase as a project progresses through its life cycle","stay constant throughout the project life cycle","vary independently of where the project is in its life cycle"],1,"Plus le projet avance, plus l’information est fiable, donc plus l’estimation est précise."],
+["122",117,"The phases of a project life cycle are:",["starting, planning, control and closing","concept, definition, development, handover and closure","initiation, definition, planning, monitoring and operations","concept, definition, implementation and operations"],1,"C’est la réponse du corrigé officiel. Le cours de Ruiz donne conception, definition, initiation, implementation et evaluation."],
+["122",118,"A portfolio can best be defined as:",["a group of projects and programs carried out within an organization","a group of programs carried out under the sponsorship of an organization","a group of projects carried out under the sponsorship of an organization","a range of products and services offered by an organization"],0,"Un portefeuille réunit des projets et des programmes au sein d’une organisation."],
+["122",120,"Which structure shows the reporting relationships and communications channels for a project?",["Work Breakdown Structure","Organizational Breakdown Structure","Product Breakdown Structure","Responsibility assignment structure"],1,"L’OBS montre les liens hiérarchiques et les canaux de communication."],
+["1a",16,"Which choice gives the most comprehensive project definition?",["A set of routine tasks performed by one department","A temporary initiative with a specific purpose and results and a definite start and end","Any activity that has a budget","A long-term program with no fixed end"],1,"Un projet est temporaire, avec un but précis, des résultats, un début et une fin (cours 1a, p. 5)."],
+["1a",17,"A functional manager focuses on the cost of operating the finished system and its useful life. Which cycle is this?",["Project life cycle","Product life cycle","Program life cycle","Portfolio cycle"],1,"Le coût d’exploitation et la durée de vie du système relèvent du cycle de vie du produit, qui va au-delà du projet."],
+["1a",18,"What best defines a cross-functional work team?",["Members from the same department","Participants drawn from different functional groups across the company","External consultants only","Senior managers only"],1,"Une équipe transverse réunit des membres issus de différents services."],
+["1a",19,"Who should create the project management plan?",["The sponsor alone","The project manager and the team","The customer","The functional managers"],1,"Le PM et l’équipe élaborent le plan de management du projet."],
+["1a",20,"The CIO and CFO are closely involved in a compliance project. Where do they sit on the stakeholder grid?",["High power / low interest","High power / high interest","Low power / high interest","Low power / low interest"],1,"Décisionnaires et très impliqués : pouvoir élevé et intérêt élevé, à gérer de près."],
+["1b",16,"What is the main benefit of having the team create the WBS?",["Faster documentation","Buy-in from the people doing the work","Lower project cost","Automatic sponsor approval"],1,"Quand l’équipe construit la WBS, ceux qui feront le travail y adhèrent (buy-in)."],
+["1b",17,"After completing the WBS, which of these can begin?",["Cost estimates","Scheduling","Duration estimates","All of the above, following the appropriate scheduling sequence"],3,"Les coûts, le planning et les durées découlent tous de la WBS (cours 1b, p. 22)."],
+["1b",18,"Which proposed item is not a WBS benefit?",["It helps estimate costs and durations","Each work package can be assigned to one person","Identifying special project work packages outside the WBS","It provides a basis for scheduling"],2,"Tout le travail doit figurer dans la WBS. Des work packages en dehors ne sont pas un avantage."],
+["1b",19,"A call center uses pilot tests to project unknown signup times. What has it created?",["Constraints","Assumptions","Deliverables","Risks"],1,"Projeter des temps inconnus à partir de tests pilotes, c’est poser des hypothèses (assumptions)."],
+["1b",20,"How does leadership evolve over the project management life cycle?",["Support → facilitation → coaching → directing","Directing → coaching → facilitation → support","Coaching throughout","Directing throughout"],1,"On dirige, puis on coache, on facilite et on soutient. Le dossier signale cette réponse comme moins certaine."],
+["Risk",16,"What is the most comprehensive definition of project risk?",["A negative event that will occur","A positive or negative event that may or may not occur","A problem that is already happening","Any cost overrun"],1,"Un risque est un événement incertain, positif ou négatif (cours 4, p. 7)."],
+["Risk",17,"Four business units co-sponsor a first-time data warehouse project. What is the biggest risk?",["The technology choice","Conflicting sponsor goals","Hardware cost","Data volume"],1,"Avec quatre sponsors sur une première, le plus gros risque vient d’objectifs contradictoires."],
+["Risk",18,"What do management reserves cover?",["Identified risks (known unknowns)","Risk events that cannot logically be forecasted","Planned overtime","Approved scope changes"],1,"Les réserves de management couvrent les unknown unknowns, impossibles à prévoir. Les risques identifiés relèvent de la contingency (cours 4, p. 20)."],
+["Risk",19,"An organization purchases professional liability insurance. What risk response is this?",["Avoidance","Transference","Mitigation","Acceptance"],1,"S’assurer, c’est transférer le risque à un tiers."],
+["Risk",20,"Which outsourcing contract generally puts the least cost-overrun risk on the buyer?",["Cost plus fixed fee","Time and materials","Fixed-price contract","Cost reimbursable"],2,"En prix fixe, c’est le vendeur qui supporte le dépassement."]
+].map((r,i)=>({id:"m"+i,s:r[0],n:r[1],q:r[2],o:r[3],a:r[4],e:r[5],ev:r[0]==="122"&&[27,28,44,45,50,52].includes(r[1])}));
+
+const DEFS=[
+["Functional Organization","Hierarchical organization where each employee has one clear superior and staff are grouped by specialization."],
+["Grade","A category or rank used to distinguish items that have the same functional use but different technical characteristics."],
+["Ground Rules","Expectations regarding acceptable behavior by project team members."],
+["Group Decision-Making Techniques","Techniques to assess multiple alternatives, used to generate, classify and prioritize requirements."],
+["Guideline","An official recommendation or advice on how policies, standards or procedures should be accomplished."],
+["Historical Information","Documents and data on prior projects: records, correspondence, closed contracts and closed projects."],
+["Identify Stakeholders","Determine the people or organizations that could affect or be affected by a decision, activity or outcome of the project."],
+["Input","Any item required by a process before that process can proceed."],
+["Inspections and Audits","Observing the performance of contracted work or the promised product against agreed requirements."],
+["Issue Log","A document used to record and monitor information on items under discussion or in dispute."],
+["Activity Duration","Time in calendar units between the start and finish of a schedule activity."],
+["Milestone","A significant point or event in a project, program or portfolio."],
+["Applying Leads and Lags","Adjusting the amount of time between predecessor and successor activities."],
+["Bar Chart","A graphic display of schedule-related information."],
+["Develop Schedule","Analyzing activity sequences, durations, resource requirements and constraints to create the schedule model."],
+["Diagramming Techniques","Approaches to presenting information with logical linkages that aid understanding."],
+["Control Schedule","Monitoring project status and managing changes to the schedule baseline."],
+["Estimate Activity Durations","Estimating the number of work periods needed to complete individual activities with estimated resources."],
+["Network Path","Any continuous series of schedule activities connected with logical relationships."],
+["Activity Network Diagrams","Graphical representation of the logical relationships among schedule activities."],
+["Brainstorming","A group creativity and data-gathering technique to identify risks, ideas or solutions."],
+["Claim","A request, demand or assertion of rights to compensation, payment or other consideration under a contract."],
+["Contingency","An event that could affect the project, which may be accounted for with a reserve."],
+["Contract","A mutually binding agreement that obliges the seller to provide the product and the buyer to pay for it."],
+["Secondary Risk","A risk that arises as a direct result of implementing a risk response."],
+["Critical Path","The longest path through the project; its activities cannot be delayed without delaying the project."],
+["Free Margin","The maximum delay of a task without delaying the start of the following tasks."],
+["Critical Path Drag","Time a critical activity adds to project duration; the most it can be shortened before leaving the critical path."],
+["Analogous Estimate","Top-down estimate using the actual cost of similar past projects."],
+["Bottom-up Estimate","Estimating the details (often via the WBS) and rolling them up: accurate but long and costly."]
+].map((r,i)=>({id:"d"+i,t:"Définition",front:r[0],back:r[1]}));
+
+const LEAD=[
+["Long project kickoff with a team given limited context. How should the meeting begin?","B. Motivate the team by showing the benefits for them (esteem, pride, development) while limiting technical detail at that stage."],
+["Tom takes charge informally and plans work assigned to others. How do you react?","A. Avoid an immediate intervention. See whether others want to review Tom’s plans."],
+["The team is struggling to build schedules but is asking relevant questions.","B. Encourage them and suggest alternatives while letting the team solve the problem."],
+["Functional managers reject optimistic schedules with harsh messages and team morale drops.","C (option retenue par le formulaire). A : l’inaction ne règle rien. B : une réunion spéciale sur le moral peut aggraver la situation."],
+["Several assigned functional employees appear unable to do the required work.","C. Assess the risks with the team, seek input and prepare contingency plans."],
+["Bob’s performance is deteriorating for an unknown reason.","B. Discuss it with Bob privately, identify the cause and ask him to help find a solution."],
+["George submits a marginal progress report and is busy closing another project.","A. Acknowledge his workload and ask him to rewrite the report."],
+["The end of R&D reveals a likely two-week prototype delay.","D. Take an active leadership role and help identify alternatives under time pressure."],
+["The project is back on schedule after successful recovery.","C. Give positive feedback and seek ideas to shorten the next phase."],
+["Work is on schedule and motivation is high at the end of month seven.","A. Leave well enough alone."],
+["A customer informally raises a potentially severe design change and asks for a formal onsite meeting.","D. Assign specific preparation responsibilities and handouts (A vaut 3/5, B et C zéro)."],
+["The customer requests a design change and the team must rebuild manufacturing plans.","B. Reinforce team spirit and encourage the team to proceed (C vaut 4/5)."],
+["While planning a redesign, a customer asks for a risk assessment of canceling and starting a new project.","D. Take a strong leadership role with minimal team involvement in that assessment."],
+["A functional manager asks you to evaluate staff whom your team knows best.","C. Evaluate the staff as a team and seek agreement."],
+["Carol wants to be released from the project to take her first project-lead role.","C. Discuss workload and constraints with the team, seeking input while keeping responsibility for the decision."],
+["A functional manager restricts access to information, but the team still obtains it.","A. Take no action while the existing process delivers what is needed."],
+["A replacement joins two months before completion and is unknown to the team.","D. Ask each team member to welcome the newcomer and share context individually."],
+["An employee asks to attend a course that may conflict with workload.","B. Discuss the request with the employee and assess the impact on performance."],
+["A wrong-materials test costs money covered by contingency. A rerun will keep the schedule.","A. Let the team handle the rerun: the situation is under control."],
+["The final report may determine whether the company gets follow-on work.","D. Provide leadership, at least by defining the report’s structure, and own its quality."]
+].map((r,i)=>({id:"l"+i,t:"Leadership · situation "+(i+1),front:r[0],back:r[1]}));
+
+/* ---------- state ---------- */
+const K="ipm-trainer-v1";
+let S={err:{},st:{}};
+try{const r=localStorage.getItem(K);if(r){const p=JSON.parse(r);S.err=p.err||{};S.st=p.st||{}}}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function stat(mod,ok){const s=S.st[mod]||(S.st[mod]=[0,0]);s[1]++;if(ok)s[0]++;save();drawProg()}
+function mark(id,ok){if(ok)delete S.err[id];else S.err[id]=1;save();document.getElementById("errn").textContent=Object.keys(S.err).length}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const fr=(n,d=2)=>Number(n).toLocaleString("fr-FR",{maximumFractionDigits:d});
+const byId=id=>id[0]==="f"?FILL[+id.slice(1)]:M[+id.slice(1)];
+
+function drawProg(){
+  const rows=[["Phrases","fill"],["QCM","mcq"],["Calculs","calc"],["Examen blanc","exam"]];
+  document.getElementById("prog").innerHTML=rows.map(([l,k])=>{const s=S.st[k]||[0,0];const p=s[1]?Math.round(s[0]/s[1]*100):0;
+    return `<div class="pr"><span>${l}</span><span class="bar"><i style="width:${p}%"></i></span><span>${s[1]?p+" %":"—"}</span></div>`}).join("");
+}
+
+/* ---------- item renderers ---------- */
+const norm=s=>s.toLowerCase().replace(/[’']/g,"").trim().replace(/\s*\/\s*/g,"/").replace(/\s+/g," ");
+function fillOk(it,v){return [it.a,...it.alt].map(norm).includes(norm(v))}
+function stem(q){return esc(q).replace(/___/g,'<span class="gap">&nbsp;</span>')}
+function srcFill(it){return "Quiz "+it.s+" · Q"+it.n}
+function srcM(it){return it.ev?"122 MCQ PM Test · Q"+it.n+" · Earned Value, hors examen d’après l’info du 9 déc.":it.s==="122"?"122 MCQ PM Test · Q"+it.n+" · corrigé officiel":"Quiz "+it.s+" · Q"+it.n+" · options rédigées pour l’entraînement"}
+
+let fillMode="one";
+function oneStem(q,w,h){let k=0;return esc(q).replace(/___/g,()=>{const i=k++;return i===h?'<span class="gap">&nbsp;</span>':"<b>"+esc(w[i]||"")+"</b>"})}
+function oneOk(it,h,v){return [it.a,...it.alt].map(x=>norm(x).split("/")[h]).includes(norm(v).replace(/\//g,""))}
+function renderOne(it,host){
+  const w=it.a.split("/"),h=R(0,1);
+  host.innerHTML=`<article class="card"><p class="src">${srcFill(it)} · un mot</p><p class="q">${oneStem(it.q,w,h)}</p>
+  <input class="in" aria-label="Le mot manquant" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="un mot">
+  <div class="acts"><button class="b1" data-a="c">Vérifier</button><button class="b2" data-a="s">Voir la réponse</button></div><div class="fb" aria-live="polite"></div></article>`;
+  const inp=host.querySelector("input"),fb=host.querySelector(".fb");let done=false;
+  const note="<p>Ce mot vient du cours. À l’examen, un mot proche peut aussi être accepté.</p>";
+  function check(){const v=inp.value;if(!v.trim())return;const ok=oneOk(it,h,v);
+    if(!done){done=true;stat("fill",ok);mark(it.id,ok)}else if(ok)mark(it.id,true);
+    fb.innerHTML=ok?`<div class="ok"><b>Correct.</b> ${esc(w[h])}</div>`:`<div class="ko"><b>Pas tout à fait.</b><p>Mot attendu : <b>${esc(w[h])}</b>.</p>${note}</div>`}
+  host.querySelector('[data-a=c]').onclick=check;
+  inp.addEventListener("keydown",e=>{if(e.key==="Enter")check()});
+  host.querySelector('[data-a=s]').onclick=()=>{if(!done){done=true;stat("fill",false);mark(it.id,false)}fb.innerHTML=`<div class="ko"><b>Réponse :</b> ${esc(w[h])}${note}</div>`};
+}
+function renderFill(it,host){
+  if(fillMode==="one")return renderOne(it,host);
+  host.innerHTML=`<article class="card"><p class="src">${srcFill(it)}</p><p class="q">${stem(it.q)}</p>
+  <input class="in" aria-label="Ta réponse, forme mot/mot" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="mot/mot">
+  <div class="acts"><button class="b1" data-a="c">Vérifier</button><button class="b2" data-a="s">Voir la réponse</button></div><div class="fb" aria-live="polite"></div></article>`;
+  const inp=host.querySelector("input"),fb=host.querySelector(".fb");let done=false;
+  const note=it.u?"<p>Réponse marquée † dans le dossier : formulation moins certaine.</p>":"";
+  function check(){const v=inp.value;if(!v.trim())return;const ok=fillOk(it,v);
+    if(!done){done=true;stat("fill",ok);mark(it.id,ok)}else if(ok)mark(it.id,true);
+    if(ok){fb.innerHTML=`<div class="ok"><b>Correct.</b> ${esc(it.a)}${note}</div>`;return}
+    const g=norm(v).split("/"),a=it.a.split("/");const w=a.map((x,i)=>g[i]===x?"✓ "+x:"✗ "+(g[i]||"vide")+" → "+x).join(" · ");
+    fb.innerHTML=`<div class="ko"><b>Pas tout à fait.</b><p>${esc(w)}</p><p>Réponse attendue : <b>${esc(it.a)}</b>. Aucun point partiel à l’examen : les deux mots doivent être justes.</p>${note}</div>`}
+  host.querySelector('[data-a=c]').onclick=check;
+  inp.addEventListener("keydown",e=>{if(e.key==="Enter")check()});
+  host.querySelector('[data-a=s]').onclick=()=>{if(!done){done=true;stat("fill",false);mark(it.id,false)}fb.innerHTML=`<div class="ko"><b>Réponse :</b> ${esc(it.a)}${note}</div>`};
+}
+function renderMcq(it,host){
+  host.innerHTML=`<article class="card"><p class="src">${srcM(it)}</p><p class="q">${esc(it.q)}</p>
+  <div class="opts">${it.o.map((o,i)=>`<button class="opt" data-i="${i}"><b>${"abcd"[i]}.</b><span>${esc(o)}</span></button>`).join("")}</div><div class="fb" aria-live="polite"></div></article>`;
+  const fb=host.querySelector(".fb");
+  host.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,ok=i===it.a;
+    host.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.i===it.a)x.classList.add("good")});
+    if(!ok)b.classList.add("bad");stat("mcq",ok);mark(it.id,ok);
+    fb.innerHTML=`<div class="${ok?"ok":"ko"}"><b>${ok?"Bonne réponse.":"Raté, la bonne réponse est "+"abcd"[it.a]+"."}</b><p>${esc(it.e)}</p></div>`});
+}
+function renderCard(it,host){
+  host.innerHTML=`<article class="card flash"><div><p class="src">${esc(it.t)}</p><p class="front">${esc(it.front)}</p><div class="back" hidden>${esc(it.back)}</div></div>
+  <div class="acts"><button class="b1" data-a="r">Révéler</button></div></article>`;
+  host.querySelector('[data-a=r]').onclick=e=>{host.querySelector(".back").hidden=false;e.target.remove()};
+}
+
+/* ---------- decks ---------- */
+function deck(pane,cfg){
+  const el=document.getElementById(pane),stage=el.querySelector(".stage"),cnt=el.querySelector(".count");
+  let list=[],i=0,filt=cfg.filters?cfg.filters[0][1]:null;
+  const chips=el.querySelector(".chips");
+  if(chips&&cfg.filters){chips.innerHTML=cfg.filters.map(([l,v])=>`<button class="chip" data-v="${v}" aria-pressed="${v===filt}">${l}</button>`).join("");
+    chips.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{filt=c.dataset.v;chips.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===c));start(false)})}
+  function start(sh){list=cfg.pool(filt);if(sh)list=shuffle(list);i=0;show()}
+  function show(){if(!list.length){cnt.textContent="";stage.innerHTML=`<p class="empty">${cfg.empty||"Rien ici."}</p>`;return}
+    if(i>=list.length)i=0;if(i<0)i=list.length-1;cnt.textContent=(i+1)+" / "+list.length;cfg.render(list[i],stage)}
+  el.querySelector(".next").onclick=()=>{i++;show();stage.scrollIntoView({block:"nearest"})};
+  el.querySelector(".prev").onclick=()=>{i--;show()};
+  const sh=el.querySelector(".shuf");if(sh)sh.onclick=()=>start(true);
+  start(false);return{refresh:()=>start(false)};
+}
+const fillDeck=deck("p-completer",{filters:[["Toutes","all"],["Quiz 1a","1a"],["Quiz 1b","1b"],["Quiz 2a","2a"],["Risk","Risk"]],
+  pool:f=>FILL.filter(x=>f==="all"||x.s===f),render:renderFill});
+const fm=document.getElementById("fillMode");
+fm.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{fillMode=c.dataset.v;fm.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===c));fillDeck.refresh()});
+deck("p-qcm",{filters:[["Toutes sauf EVM","all"],["122 MCQ","122"],["Quiz Learn","learn"],["EVM (hors examen)","ev"]],
+  pool:f=>M.filter(x=>f==="ev"?x.ev:!x.ev&&(f==="all"||(f==="122"?x.s==="122":x.s!=="122"))),render:renderMcq});
+deck("p-fiches",{filters:[["Définitions","d"],["Leadership","l"]],pool:f=>f==="d"?DEFS:LEAD,render:renderCard});
+const errDeck=deck("p-erreurs",{pool:()=>Object.keys(S.err).filter(id=>byId(id)).map(byId),
+  render:(it,h)=>it.id[0]==="f"?renderFill(it,h):renderMcq(it,h),empty:"Aucune erreur enregistrée pour l’instant. Fais quelques phrases ou QCM et reviens ici."});
+document.getElementById("clearErr").onclick=()=>{S.err={};save();mark("x",true);errDeck.refresh()};
+
+/* ---------- calculation generators ---------- */
+function gEVM(){
+  let PV,EV,AC;do{PV=R(10,40)*10000;EV=Math.round(PV*R(70,125)/100/1000)*1000;AC=Math.round(EV*R(75,130)/100/1000)*1000}while(EV===PV||EV===AC);
+  const BAC=Math.round(PV*R(20,40)/10/10000)*10000;
+  const SV=EV-PV,CV=EV-AC,SPI=EV/PV,CPI=EV/AC,EAC=BAC/CPI,ETC=EAC-AC;
+  const st=(SV<0?"Behind schedule":"Ahead of schedule")+", "+(CV<0?"over budget":"under budget");
+  const opts=shuffle(["Behind schedule, over budget","Behind schedule, under budget","Ahead of schedule, over budget","Ahead of schedule, under budget"]);
+  return{t:"Earned Value",html:`<p class="q">A project is being reviewed. Calculate the indicators and give the status.</p>
+  <div class="givens"><span>PV = ${fr(PV)}</span><span>EV = ${fr(EV)}</span><span>AC = ${fr(AC)}</span><span>BAC = ${fr(BAC)}</span></div>`,
+  f:[{l:"SV",ans:SV,tol:1},{l:"CV",ans:CV,tol:1},{l:"SPI",ans:SPI,tol:.011},{l:"CPI",ans:CPI,tol:.011},
+     {l:"EAC (BAC / CPI)",ans:EAC,tol:Math.max(500,EAC*.012)},{l:"ETC (EAC − AC)",ans:ETC,tol:Math.max(500,EAC*.012)},
+     {l:"Status",ans:st,k:"sel",o:opts}],
+  sol:`<p>SV = EV − PV = ${fr(EV)} − ${fr(PV)} = <b>${fr(SV)}</b></p><p>CV = EV − AC = ${fr(EV)} − ${fr(AC)} = <b>${fr(CV)}</b></p>
+  <p>SPI = EV / PV = <b>${fr(SPI)}</b> · CPI = EV / AC = <b>${fr(CPI)}</b></p><p>EAC = BAC / CPI = ${fr(BAC)} / ${fr(CPI,4)} = <b>${fr(EAC,0)}</b></p>
+  <p>ETC = EAC − AC = <b>${fr(ETC,0)}</b></p><p>${SV<0?"SV < 0, donc retard":"SV > 0, donc avance"} ; ${CV<0?"CV < 0, donc dépassement de budget":"CV > 0, donc sous le budget"}.</p>`};
+}
+function cpmNet(){
+  const n=R(5,7),L="ABCDEFG".slice(0,n).split(""),T=L.map((l,k)=>{let p=[];if(k>=2){const c=k>=3&&Math.random()<.5?2:1;p=shuffle(L.slice(0,k)).slice(0,c).sort()}return{l,d:R(1,9),p}});
+  return cpmCalc(T);
+}
+function cpmCalc(T){
+  T.forEach(t=>{t.es=Math.max(0,...t.p.map(x=>T.find(y=>y.l===x).ef));t.ef=t.es+t.d});
+  const D=Math.max(...T.map(t=>t.ef));
+  for(let k=T.length-1;k>=0;k--){const t=T[k],sc=T.filter(y=>y.p.includes(t.l));t.lf=sc.length?Math.min(...sc.map(y=>y.ls)):D;t.ls=t.lf-t.d;t.tf=t.ls-t.es;t.ff=(sc.length?Math.min(...sc.map(y=>y.es)):D)-t.ef}
+  return{T,D};
+}
+const netTable=T=>`<table class="data"><thead><tr><th>Task</th><th class="r">Duration</th><th>Predecessor(s)</th></tr></thead><tbody>${T.map(t=>`<tr><td>${t.l}</td><td class="r">${t.d}</td><td>${t.p.length?t.p.join(", "):"START"}</td></tr>`).join("")}</tbody></table>`;
+const solTable=T=>`<table class="data"><thead><tr><th>Task</th><th class="r">ES</th><th class="r">EF</th><th class="r">LS</th><th class="r">LF</th><th class="r">TM</th></tr></thead><tbody>${T.map(t=>`<tr class="${t.tf===0?"crit":""}"><td>${t.l}</td><td class="r">${t.es}</td><td class="r">${t.ef}</td><td class="r">${t.ls}</td><td class="r">${t.lf}</td><td class="r">${t.tf}</td></tr>`).join("")}</tbody></table>`;
+function gMargin(){
+  const{T,D}=cpmNet(),tg=pick(T);
+  return{t:"Marge totale",html:`<p class="q">Using the table below (finish-to-start links, no lags), what is the total margin of activity ${tg.l}?</p>${netTable(T)}`,
+  f:[{l:"Total margin of "+tg.l,ans:tg.tf,tol:0},{l:"Is "+tg.l+" on the critical path?",ans:tg.tf===0?"Yes":"No",k:"sel",o:["Yes","No"]}],
+  sol:`${solTable(T)}<p>Durée du projet = <b>${D}</b>. Marge totale de ${tg.l} = LS − ES = ${tg.ls} − ${tg.es} = <b>${tg.tf}</b>, donc ${tg.tf===0?"activité critique":"activité non critique"}.</p>`};
+}
+function gDelay(){
+  const a=cpmNet(),T0=a.T.map(t=>({l:t.l,d:t.d,p:t.p.slice()})),old=a.T.filter(t=>t.tf===0).map(t=>t.l).join(", ");
+  const tg=pick(a.T),k=R(1,7),tf0=tg.tf;
+  const T1=T0.map(t=>({l:t.l,d:t.l===tg.l?t.d+k:t.d,p:t.p}));const b=cpmCalc(T1),neu=b.T.filter(t=>t.tf===0).map(t=>t.l).join(", ");
+  const ch=old!==neu?"Yes":"No";
+  return{t:"Retard sur une activité",html:`<p class="q">The planned project lasts ${a.D} days, with critical path ${old}. Activity ${tg.l} is now ${k} day${k>1?"s":""} late (its duration becomes ${tg.d+k}). Recompute the project.</p>${netTable(T0)}`,
+  f:[{l:"New project duration",ans:b.D,tol:0},{l:"Has the critical path changed?",ans:ch,k:"sel",o:["Yes","No"]},{l:"New critical activities",ans:neu,k:"set"}],
+  sol:`${solTable(b.T)}<p>${tg.l} avait une marge totale de ${tf0}. ${k<=tf0?"Le retard ("+k+") ne dépasse pas cette marge : la durée ne bouge pas.":"Le retard ("+k+") dépasse cette marge de "+(k-tf0)+" : le projet passe de "+a.D+" à "+b.D+" jours."}</p><p>Activités critiques : <b>${neu}</b> (avant : ${old}). C’est la logique de la question 2 du problème PERT-MPM.</p>`};
+}
+function gCPM(){
+  const{T,D}=cpmNet(),crit=T.filter(t=>t.tf===0).map(t=>t.l).join(", "),nc=T.filter(t=>t.tf>0),tg=nc.length?pick(nc):pick(T);
+  return{t:"Chemin critique",html:`<p class="q">Using the table below (finish-to-start links, no lags), compute the network.</p>
+  <table class="data"><thead><tr><th>Task</th><th class="r">Duration</th><th>Predecessor(s)</th></tr></thead><tbody>${T.map(t=>`<tr><td>${t.l}</td><td class="r">${t.d}</td><td>${t.p.length?t.p.join(", "):"START"}</td></tr>`).join("")}</tbody></table>`,
+  f:[{l:"Project duration",ans:D,tol:0},{l:"Critical activities (ex. A, C, F)",ans:crit,k:"set"},{l:"Total float of "+tg.l,ans:tg.tf,tol:0},{l:"Free float of "+tg.l,ans:tg.ff,tol:0}],
+  sol:`<table class="data"><thead><tr><th>Task</th><th class="r">ES</th><th class="r">EF</th><th class="r">LS</th><th class="r">LF</th><th class="r">TM</th><th class="r">FM</th></tr></thead><tbody>${T.map(t=>`<tr class="${t.tf===0?"crit":""}"><td>${t.l}</td><td class="r">${t.es}</td><td class="r">${t.ef}</td><td class="r">${t.ls}</td><td class="r">${t.lf}</td><td class="r">${t.tf}</td><td class="r">${t.ff}</td></tr>`).join("")}</tbody></table>
+  <p>Durée = plus grand EF = <b>${D}</b>. En magenta, les activités critiques (marge totale nulle) : <b>${crit}</b>.</p><p>Marge totale de ${tg.l} = LS − ES = ${tg.ls} − ${tg.es} = <b>${tg.tf}</b>. Marge libre = plus petit ES des successeurs − EF = <b>${tg.ff}</b>.</p>`};
+}
+function gPERT(){
+  const O=R(1,6),Mo=O+R(1,6),P=Mo+R(2,12),TE=(O+4*Mo+P)/6,SD=(P-O)/6;
+  return{t:"PERT",html:`<p class="q">An activity has three duration estimates (weeks). Compute the PERT values.</p><div class="givens"><span>O = ${O}</span><span>M = ${Mo}</span><span>P = ${P}</span></div>`,
+  f:[{l:"Expected duration",ans:TE,tol:.011},{l:"Standard deviation",ans:SD,tol:.011},{l:"Variance",ans:SD*SD,tol:.03}],
+  sol:`<p>Durée attendue = (O + 4M + P) / 6 = (${O} + ${4*Mo} + ${P}) / 6 = <b>${fr(TE)}</b></p><p>Écart-type = (P − O) / 6 = ${P-O} / 6 = <b>${fr(SD)}</b></p><p>Variance = écart-type² = <b>${fr(SD*SD)}</b></p>`};
+}
+function gRisk(){
+  const p=R(1,9)*10,amt=R(4,60)*5000,imp=R(1,5),pr=R(1,5),sev=imp*pr;
+  return{t:"Risque",html:`<p class="q">A supplier default has a ${p}% probability and would cost ${fr(amt)} €. In the risk planning table it is rated impact ${imp}/5 and probability ${pr}/5.</p>`,
+  f:[{l:"EMV (€)",ans:p/100*amt,tol:1},{l:"Severity (/25)",ans:sev,tol:0},{l:"Internal or external?",ans:"External",k:"sel",o:["Internal","External"]}],
+  sol:`<p>EMV = probabilité × montant = ${p}% × ${fr(amt)} = <b>${fr(p/100*amt)} €</b></p><p>Sévérité = impact × probabilité = ${imp} × ${pr} = <b>${sev}</b></p><p>La défaillance d’un fournisseur est un risque <b>externe</b> (cours 4, p. 10 et 19).</p>`};
+}
+const GENS={cpm:gCPM,marge:gMargin,retard:gDelay,pert:gPERT,risk:gRisk,evm:gEVM};
+function num(v){let s=String(v).trim().replace(/[\s €$]/g,"");if(/^-?\d{1,3}(,\d{3})+$/.test(s))s=s.replace(/,/g,"");s=s.replace(",",".").replace("−","-");return s===""?NaN:Number(s)}
+const setN=s=>String(s).toUpperCase().replace(/[^A-G]/g,"").split("").sort().join("");
+function fieldOk(f,v){if(f.k==="sel")return v===f.ans;if(f.k==="set")return setN(v)===setN(f.ans)&&v.trim()!=="";const x=num(v);return !isNaN(x)&&Math.abs(x-f.ans)<=f.tol+1e-9}
+function showAns(f){return f.k?f.ans:fr(f.ans,f.tol>=1?0:2)}
+function fieldsHtml(fs,pre){return `<div class="fields">${fs.map((f,j)=>`<div class="fld" id="${pre}${j}"><label for="${pre}i${j}">${esc(f.l)}</label>${f.k==="sel"?`<select class="in" id="${pre}i${j}"><option value="">Choisir…</option>${f.o.map(o=>`<option>${esc(o)}</option>`).join("")}</select>`:`<input class="in" id="${pre}i${j}" inputmode="${f.k==="set"?"text":"decimal"}" autocomplete="off">`}<small></small></div>`).join("")}</div>`}
+function gradeFields(fs,pre,reveal){let all=true;fs.forEach((f,j)=>{const box=document.getElementById(pre+j),v=document.getElementById(pre+"i"+j).value,ok=fieldOk(f,v);all=all&&ok;
+  box.classList.toggle("good",ok);box.classList.toggle("bad",!ok);box.querySelector("small").textContent=ok||!reveal?"":"Attendu : "+showAns(f)});return all}
+
+let calcKind="cpm";
+const cc=document.getElementById("calcChips");
+cc.innerHTML=[["Réseau complet","cpm"],["Marge totale","marge"],["Retard sur une tâche","retard"],["PERT 3 estimations","pert"],["Risque (EMV)","risk"],["Au hasard","mix"],["Earned Value (hors examen)","evm"]].map(([l,v])=>`<button class="chip" data-v="${v}" aria-pressed="${v===calcKind}">${l}</button>`).join("");
+cc.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{calcKind=c.dataset.v;cc.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===c));newCalc()});
+function newCalc(){
+  const g=calcKind==="mix"?GENS[pick(["cpm","marge","retard","pert","risk"])]:GENS[calcKind],it=g(),st=document.getElementById("calcStage");
+  st.innerHTML=`<article class="card"><p class="src">${esc(it.t)} · exercice généré</p>${it.html}${fieldsHtml(it.f,"c")}
+  <p class="hint">Pas de points partiels à l’examen : vise juste partout.</p>
+  <div class="acts"><button class="b1" data-a="c">Vérifier</button><button class="b2" data-a="s">Voir la solution</button><button class="b2" data-a="n">Nouvel exercice</button></div><div class="fb"></div><div class="sol" hidden>${it.sol}</div></article>`;
+  let done=false;const fb=st.querySelector(".fb"),sol=st.querySelector(".sol");
+  st.querySelector('[data-a=c]').onclick=()=>{const ok=gradeFields(it.f,"c",true);if(!done){done=true;stat("calc",ok)}
+    fb.innerHTML=ok?`<div class="ok"><b>Tout est juste.</b></div>`:`<div class="ko"><b>Il y a des erreurs.</b><p>Les cases en rouge montrent la valeur attendue. Ouvre la solution pour voir le détail.</p></div>`};
+  st.querySelector('[data-a=s]').onclick=()=>{if(!done){done=true;stat("calc",false)}gradeFields(it.f,"c",true);sol.hidden=false};
+  st.querySelector('[data-a=n]').onclick=newCalc;
+}
+newCalc();
+
+/* ---------- mock exam ---------- */
+const ex=document.getElementById("exam");let timer=null;
+function examIntro(last){
+  clearInterval(timer);
+  ex.innerHTML=`<article class="card"><h2 style="font-size:26px;margin-bottom:10px">Examen blanc de 60 minutes</h2>
+  <ul class="rules"><li>30 questions : 10 phrases à trous à un mot, 14 QCM et 6 calculs (4 sur le réseau PERT et les marges, 1 PERT à trois estimations, 1 EMV).</li><li>Sans Earned Value, conformément à l’info du 9 décembre.</li><li>Comme le vrai : pas de pénalité, pas de point partiel, calculatrice simple autorisée.</li><li>Aucune correction avant la fin. La copie est rendue automatiquement à 00:00.</li><li>Les phrases et QCM ratés rejoignent « Mes erreurs ».</li></ul>
+  ${last?`<p class="lead">Dernier score : ${last}</p>`:""}<div class="acts"><button class="b1" id="go">Commencer</button></div></article>`;
+  document.getElementById("go").onclick=examStart;
+}
+function examStart(){
+  const fills=shuffle(FILL).slice(0,10),mcqs=shuffle(M.filter(x=>!x.ev)).slice(0,14);
+  const calcs=["marge","marge","cpm","retard","pert","risk"].map(k=>{const it=GENS[k]();const f=k==="marge"?it.f[0]:k==="retard"?pick(it.f.slice(0,2)):pick(it.f.filter(x=>x.k!=="sel"));return Object.assign(it,{f:[f]})});
+  const Q=[...fills.map(x=>({k:"f",it:x,h:R(0,1)})),...mcqs.map(x=>({k:"m",it:x})),...calcs.map(x=>({k:"c",it:x}))];
+  let left=3600;
+  ex.innerHTML=`<div class="timer"><span>Temps restant</span><b id="clk">60:00</b><button class="b1" id="sub">Rendre la copie</button></div>
+  ${Q.map((q,n)=>{const h=`<span class="num">${n+1}.</span>`;
+    if(q.k==="f")return `<article class="card exq"><p class="src">Phrase à trous · un mot</p><p class="q">${h}${oneStem(q.it.q,q.it.a.split("/"),q.h)}</p><input class="in" id="x${n}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="un mot"><div class="fb" id="xf${n}"></div></article>`;
+    if(q.k==="m")return `<article class="card exq"><p class="src">QCM</p><p class="q">${h}${esc(q.it.q)}</p><div class="opts">${q.it.o.map((o,i)=>`<label class="radio" id="x${n}_${i}"><input type="radio" name="x${n}" value="${i}"><span><b>${"abcd"[i]}.</b> ${esc(o)}</span></label>`).join("")}</div><div class="fb" id="xf${n}"></div></article>`;
+    return `<article class="card exq"><p class="src">Calcul · ${esc(q.it.t)}</p><div style="display:flex;gap:4px">${h}<div style="flex:1">${q.it.html}</div></div>${fieldsHtml(q.it.f,"x"+n+"c")}<div class="fb" id="xf${n}"></div><div class="sol" hidden id="xs${n}">${q.it.sol}</div></article>`}).join("")}
+  <div class="acts"><button class="b1" id="sub2">Rendre la copie</button></div>`;
+  const clk=document.getElementById("clk");
+  timer=setInterval(()=>{left--;clk.textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");if(left<=0)grade()},1000);
+  function grade(){
+    clearInterval(timer);let score=0;const sec={f:[0,0],m:[0,0],c:[0,0]};
+    Q.forEach((q,n)=>{let ok;const fb=document.getElementById("xf"+n);
+      if(q.k==="f"){const v=document.getElementById("x"+n).value;ok=oneOk(q.it,q.h,v);mark(q.it.id,ok);fb.innerHTML=ok?`<div class="ok"><b>Correct.</b></div>`:`<div class="ko"><b>Mot attendu :</b> ${esc(q.it.a.split("/")[q.h])}</div>`}
+      else if(q.k==="m"){const c=ex.querySelector(`input[name=x${n}]:checked`),v=c?+c.value:-1;ok=v===q.it.a;mark(q.it.id,ok);
+        document.getElementById(`x${n}_${q.it.a}`).classList.add("good");if(!ok&&v>=0)document.getElementById(`x${n}_${v}`).classList.add("bad");
+        fb.innerHTML=`<div class="${ok?"ok":"ko"}"><b>${ok?"Bonne réponse.":v<0?"Sans réponse.":"Raté."}</b><p>${esc(q.it.e)}</p></div>`}
+      else{ok=gradeFields(q.it.f,"x"+n+"c",true);fb.innerHTML=ok?`<div class="ok"><b>Correct.</b></div>`:`<div class="ko"><b>Faux.</b> Voir la solution ci-dessous.</div>`;document.getElementById("xs"+n).hidden=false}
+      sec[q.k][1]++;if(ok){sec[q.k][0]++;score++}});
+    ex.querySelectorAll("input,select").forEach(i=>i.disabled=true);
+    const s=S.st.exam||(S.st.exam=[0,0]);s[0]+=score;s[1]+=Q.length;save();drawProg();
+    const used=3600-Math.max(left,0),last=`${score}/30 en ${Math.ceil(used/60)} min`;S.lastExam=last;try{localStorage.setItem(K+"-last",last)}catch(e){}
+    const head=document.createElement("article");head.className="card exq";
+    head.innerHTML=`<div class="score"><b>${score}/30</b><p>${Math.round(score/30*100)} % · Phrases ${sec.f[0]}/10 · QCM ${sec.m[0]}/14 · Calculs ${sec.c[0]}/6 · ${Math.ceil(used/60)} min</p></div><div class="acts" style="justify-content:center"><button class="b1" id="again">Nouvel examen</button></div>`;
+    const tm=ex.querySelector(".timer");tm.replaceWith(head);ex.querySelector("#sub2").parentElement.remove();
+    head.querySelector("#again").onclick=()=>examIntro(last);head.scrollIntoView({block:"start"});
+  }
+  document.getElementById("sub").onclick=grade;document.getElementById("sub2").onclick=grade;
+}
+let lastS="";try{lastS=localStorage.getItem(K+"-last")||""}catch(e){}
+examIntro(lastS);
+
+/* ---------- tabs, countdown ---------- */
+const tabs=[...document.querySelectorAll(".tab")];
+function go(t){if(!document.getElementById("p-"+t))t="completer";
+  tabs.forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));
+  document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id==="p-"+t));
+  if(t==="erreurs")errDeck.refresh()}
+tabs.forEach(b=>b.onclick=()=>{location.hash=b.dataset.t;go(b.dataset.t)});
+window.addEventListener("hashchange",()=>go(location.hash.slice(1)));
+go(location.hash.slice(1)||"completer");
+const now=new Date(),d0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),dd=Math.round((new Date(2026,11,14)-d0)/864e5);
+document.getElementById("jx").textContent=dd>1?"J−"+dd:dd===1?"c’est demain":dd===0?"c’est aujourd’hui":"examen passé";
+document.getElementById("errn").textContent=Object.keys(S.err).length;
+drawProg();
+}
+</script>
+</body>
+</html>
