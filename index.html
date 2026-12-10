@@ -272,7 +272,7 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.8,.2,1)}
   </div>
   <div class="eyebrow" style="margin:20px 16px 6px">Dates des partiels</div>
   <div class="grp" id="examDates"></div>
-  <p class="note">IPM lundi 14 (14 h 30, salle 1613), Entrepreneurship mardi 15, Géopolitique mercredi 16, Law jeudi 17. Les heures des trois derniers restent à préciser.</p>
+  <p class="note">IPM lundi 14, 14 h 30, salle 1613 · Entrepreneurship mardi 15, 9 h–12 h, salle 304 · Géopolitique mercredi 16, 14 h–17 h, salle 1153 · Law jeudi 17, 14 h–17 h, salle 1153 (Talence).</p>
   <div class="eyebrow" style="margin:20px 16px 6px">Données</div>
   <div class="grp">
     <button class="row" id="exportBtn"><span class="t" style="color:var(--blue)">Exporter ma progression</span></button>
@@ -294,13 +294,13 @@ const hash=s=>{let h=5381;for(const c of s)h=(h*33^c.charCodeAt(0))>>>0;return h
 const dayKey=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 
 const SUBJ={
- geopo:{name:"Business Geopolitics",short:"Géopolitique",sub:"Golfe de Guinée 2027",em:"🌍",c1:"#34c759",c2:"#0a8f3c",exam:"2026-12-16T00:00",
+ geopo:{name:"Business Geopolitics",short:"Géopolitique",sub:"Golfe de Guinée 2027",em:"🌍",c1:"#34c759",c2:"#0a8f3c",exam:"2026-12-16T14:00",
    mods:[["📖","Cours / Course","Les 10 séances et les supports du prof, FR + EN","modules/geopo.html#cours"],["🎯","Entraînement complet","Quiz, flashcards, carte de mémoire, rédaction chronométrée","modules/geopo.html"],["🗺️","Prévision 2027","La carte des risques et les 6 réponses modèles","modules/geopo-forecast.html"],["✍️","Rédaction chronométrée","Les 6 questions d'examen avec corrigé","modules/geopo.html#write"],["📍","Carte à redessiner","Coche ce que tu as mis, puis compare","modules/geopo.html#map"]]},
  ipm:{name:"International Project Management",short:"Project Mgmt",sub:"Chemin critique, PERT, risques",em:"📐",c1:"#5e5ce6",c2:"#3634a3",exam:"2026-12-14T14:30",
    mods:[["📖","Cours","Les 10 chapitres en FR + EN","modules/ipm.html#cours"],["⏱","Examen blanc 60 min","30 questions, correction à la fin","modules/ipm.html#examen"],["🧮","Calculs générés","Marges, chemin critique, PERT, EMV","modules/ipm.html#calculs"],["✏️","Phrases à trous","Les 40 phrases des quiz Learn","modules/ipm.html#completer"],["✅","QCM","122 MCQ et quiz Learn","modules/ipm.html#qcm"],["📘","Formules","Fiche de synthèse","modules/ipm.html#formules"],["↺","Mes erreurs","Ce que tu as raté dans le module","modules/ipm.html#erreurs"]]},
- ie:{name:"International Entrepreneurship",short:"Entrepreneurship",sub:"PESTEL, STP, modes d'entrée",em:"🚀",c1:"#ff9f0a",c2:"#e0600b",exam:"2026-12-15T00:00",
+ ie:{name:"International Entrepreneurship",short:"Entrepreneurship",sub:"PESTEL, STP, modes d'entrée",em:"🚀",c1:"#ff9f0a",c2:"#e0600b",exam:"2026-12-15T09:00",
    mods:[["📖","Cours","Fiches des sessions, FR + EN","modules/entrepreneurship.html#cours"],["✅","QCM par session","Format examen de 10 questions","modules/entrepreneurship.html#qcm"],["📝","Cas pratiques","BoltFood, SM, NOVA, Tamra avec grille","modules/entrepreneurship.html#cas"],["❏","Flashcards","26 concepts du cours","modules/entrepreneurship.html#cartes"],["💡","Méthode","Quel outil pour quelle question","modules/entrepreneurship.html#methode"]]},
- law:{name:"Law in International Business",short:"Law",sub:"170 questions, 9 séances",em:"⚖️",c1:"#ff453a",c2:"#c41a2d",exam:"2026-12-17T00:00",
+ law:{name:"Law in International Business",short:"Law",sub:"170 questions, 9 séances",em:"⚖️",c1:"#ff453a",c2:"#c41a2d",exam:"2026-12-17T14:00",
    mods:[["📖","Cours","Fiches des 9 séances, FR + EN","modules/law.html#cours"],["⚖️","QCM et examen blanc","Entraînement, examen 80 Q, erreurs","modules/law.html#qcm"]]}
 };
 const ORDER=["ipm","ie","geopo","law"]; // ordre des partiels
@@ -502,19 +502,19 @@ const PLAN=[
   ["ie",120,"Après 1 h de repos : onglet Méthode, cas NOVA, erreurs du QCM",E+"methode"],
   ["geopo",30,"La carte une fois",G+"map"],
   ["law",20,"Mes erreurs seulement",L+"qcm"]]},
- {d:"2026-12-15",t:"Mardi 15",h:"Partiel Entrepreneurship",x:[
-  ["ie",30,"Matin : flashcards, rien de nouveau",E+"cartes"],
-  ["ie",-1,"Partiel International Entrepreneurship",""],
-  ["geopo",120,"Examen blanc : carte en 15 min, les 6 réponses sans regarder, puis le quiz",G+"write"],
-  ["law",20,"Mes erreurs seulement",L+"qcm"]]},
- {d:"2026-12-16",t:"Mercredi 16",h:"Partiel Géopolitique",x:[
-  ["geopo",30,"Matin : chiffres clés et la carte",G+"facts"],
-  ["geopo",-1,"Partiel Business Geopolitics",""],
-  ["law",90,"Examen blanc de 80 questions chronométré",L+"qcm"],
+ {d:"2026-12-15",t:"Mardi 15",h:"Partiel Entrepreneurship · 9 h",x:[
+  ["ie",30,"Avant 9 h : flashcards, rien de nouveau",E+"cartes"],
+  ["ie",-1,"Partiel International Entrepreneurship · 9 h–12 h · salle 304",""],
+  ["geopo",120,"Après-midi, examen blanc : carte en 15 min, les 6 réponses sans regarder, puis le quiz",G+"write"],
+  ["law",60,"Soir : Mes erreurs, puis fiches S3 (CISG) et S4 (Incoterms)",L+"cours-s3"]]},
+ {d:"2026-12-16",t:"Mercredi 16",h:"Partiel Géopolitique · 14 h",x:[
+  ["geopo",60,"Matin : chiffres clés, la carte une dernière fois, relis les 6 réponses modèles",G+"facts"],
+  ["geopo",-1,"Partiel Business Geopolitics · 14 h–17 h · salle 1153",""],
+  ["law",90,"Soir : examen blanc de 80 questions chronométré",L+"qcm"],
   ["law",60,"Revois tes erreurs, puis relis les 9 encadrés « Pièges ». Ensuite, dodo.",L+"cours"]]},
- {d:"2026-12-17",t:"Jeudi 17",h:"Partiel Law",x:[
-  ["law",15,"Matin : encadrés « Pièges » et tableau des Incoterms",L+"cours-s4"],
-  ["law",-1,"Partiel Law in International Business",""]]}
+ {d:"2026-12-17",t:"Jeudi 17",h:"Partiel Law · 14 h",x:[
+  ["law",60,"Matin : Mes erreurs, encadrés « Pièges » et tableau des Incoterms, rien de nouveau",L+"cours-s4"],
+  ["law",-1,"Partiel Law in International Business · 14 h–17 h · salle 1153",""]]}
 ];
 S.plan=S.plan||{};
 const fmt=m=>m>=60?Math.floor(m/60)+" h"+(m%60?" "+String(m%60).padStart(2,"0"):""):m+" min";
