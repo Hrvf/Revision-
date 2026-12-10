@@ -58,8 +58,8 @@ body[data-mod=ipm] .timer{top:62px}
 body[data-mod=ie]{--blue:light-dark(#007aff,#0a84ff);--red:light-dark(#ff3b30,#ff453a);--green:light-dark(#34c759,#30d158);--bg:light-dark(#f2f2f7,#000);--paper:light-dark(#fff,#1c1c1e);--line:light-dark(#e5e5ea,#38383a);--soft:light-dark(#eef4ff,#1a2436);--ink:light-dark(#000,#fff);--mute:light-dark(#6e6e73,#98989d)}
 body[data-mod=ie] header{background:linear-gradient(145deg,#ff9f0a,#e0600b)!important;color:#fff;border:0!important;border-radius:0 0 28px 28px}
 body[data-mod=ie] header .sub{color:rgba(255,255,255,.9)!important}
-body[data-mod=ie] nav a{color:rgba(255,255,255,.85)!important;border-bottom-color:transparent!important}
-body[data-mod=ie] nav a.on{color:#fff!important;border-bottom-color:#fff!important}
+body[data-mod=ie] header nav a{color:rgba(255,255,255,.85)!important;border-bottom-color:transparent!important}
+body[data-mod=ie] header nav a.on{color:#fff!important;border-bottom-color:#fff!important}
 body[data-mod=ie] .card,body[data-mod=ie] .fc .face{border:0!important;border-radius:22px!important;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px -14px rgba(0,0,0,.16)}
 body[data-mod=ie] .card.margin::before{display:none}
 body[data-mod=ie] .card.margin{padding-left:clamp(18px,3vw,28px)!important}
@@ -80,3 +80,17 @@ body[data-mod=law] .opt{border-radius:14px!important}
 body[data-mod=law] .opt b{border-radius:50%!important}
 body[data-mod=law] details{border:0!important;background:var(--paper);border-radius:16px!important}
 body[data-mod=law] .tag{border-radius:99px!important}
+
+/* ---------- Onglets « Cours » ---------- */
+body[data-mod=ipm] .ch,body[data-mod=ipm] .toc a{border:0!important;border-radius:18px!important;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px -14px rgba(0,0,0,.16)}
+body[data-mod=ipm] .toc a{border-radius:99px!important}
+body[data-mod=ipm] .trap{border-left-color:#5e5ce6!important}
+body[data-mod=ie] .toc a{border-radius:99px!important}
+body[data-mod=ie] .def{border-left-color:#ff9500!important}
+body[data-mod=law] .tabs{border-bottom-color:rgba(255,255,255,.3)!important}
+body[data-mod=law] .tabs a{border-radius:12px 12px 0 0!important}
+body[data-mod=law] .cs button{border-radius:99px!important}
+body[data-mod=law] .case,body[data-mod=law] .trap{border-radius:14px!important}
+body[data-mod=geopo] .cours details{border:0!important;border-radius:16px!important;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px -14px rgba(0,0,0,.14)}
+body[data-mod=geopo] .cours .app{border-radius:12px!important}
+body[data-mod=geopo] .meth div{border-radius:14px!important}

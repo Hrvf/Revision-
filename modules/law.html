@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>QCM Law in International Business</title>
-<meta name="claude:search" content="Entraîneur QCM pour le partiel Law in International Business à KEDGE : 170 questions en anglais sur les 9 séances, corrigées en français avec la page du support. Modes entraînement, examen blanc de 80 questions chronométré et révision des erreurs. Aspect d'un code juridique rouge et blanc, comme un livret Dalloz.">
+<meta name="claude:search" content="Entraîneur QCM pour le partiel Law in International Business à KEDGE : 170 questions en anglais sur les 9 séances, corrigées en français avec la page du support. Fiches de cours par séance en français et en anglais (sources du droit, contrats, CISG, Incoterms, Rome I, arbitrage, implantation, anticorruption, concurrence) et modes entraînement, examen blanc de 80 questions chronométré et révision des erreurs. Aspect d'un code juridique rouge et blanc, comme un livret Dalloz.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -15,13 +15,14 @@
    LAYOUT: bandeau rouge (titre + réglages), carte question centrée 760px, progression par séance dessous. */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#141215);--paper:light-dark(#ffffff,#1d1a1e);--ink:light-dark(#151316,#f1edef);--mut:light-dark(#5f5a60,#b3abb1);--line:light-dark(#e4dfe2,#36303a);--red:light-dark(#b3121f,#c9202d);--redink:#fff;--soft:light-dark(#f7f2f3,#241f25);--ok:light-dark(#0b7a43,#3ccf86);--okbg:light-dark(#e8f6ee,#13291e);--ko:light-dark(#b3121f,#ff6b74);--kobg:light-dark(#fcebec,#2e1619)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,.q{font-family:"Source Serif 4",Georgia,serif}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <meta name="theme-color" content="#f2f2f7">
 <link rel="stylesheet" href="apple.css">
 </head>
@@ -39,11 +40,15 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .chip[aria-pressed=true]{background:#fff;color:#8d0e18;border-color:#fff}
 .go{min-height:48px;padding:10px 22px;border-radius:10px;border:0;background:#fff;color:#8d0e18;font-weight:600}
 .tiny{font-size:13px;opacity:.85}
+.tabs{display:flex;gap:6px;margin-top:20px;border-bottom:1.5px solid rgba(255,255,255,.35)}
+.tabs a{color:#fff;text-decoration:none;font-weight:600;padding:10px 18px;min-height:44px;border-radius:10px 10px 0 0;opacity:.8}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--red);opacity:1}
 </style>
 <header class="top"><div class="wrap">
-<h1>Law in International Business, entraîne-toi au QCM</h1>
-<p>170 questions en anglais sur les 9 séances, corrigées en français avec la page du dossier PDF. Une seule bonne réponse par question.</p>
-<div class="set">
+<h1>Law in International Business, révise et entraîne-toi</h1>
+<p>Les 9 séances en fiches de cours, puis 170 questions de QCM en anglais corrigées en français, avec la page du dossier PDF.</p>
+<nav class="tabs" aria-label="Sections"><a href="#cours" id="tC">Cours</a><a href="#qcm" id="tQ">QCM</a></nav>
+<div class="set" id="qset">
  <div class="row" role="group" aria-label="Mode"><span class="lab">Mode</span>
   <button class="chip" data-mode="train" aria-pressed="true">Entraînement</button>
   <button class="chip" data-mode="exam" aria-pressed="false">Examen blanc (80 Q)</button>
@@ -54,6 +59,32 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 </div>
 </div></header>
 
+<style>
+#vc{padding:clamp(18px,3vw,32px) max(5vw,16px) 48px}
+.ctop{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:22px}.cs{display:flex;flex-wrap:wrap;gap:8px}
+.lang{display:flex;border:1.5px solid var(--red);border-radius:10px;overflow:hidden}.lang button{min-height:44px;min-width:52px;border:0;background:transparent;font-weight:700;color:var(--red)}.lang button[aria-pressed=true]{background:var(--red);color:#fff}
+.cs button{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;font-weight:500}
+.cs button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.fiche h2{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:0 0 4px;text-wrap:balance}
+.fiche .pg{color:var(--mut);font-size:14px;margin:0 0 14px}
+.fiche .lead{font-size:18px;margin:0 0 8px}
+.fiche h3{font-family:"Source Serif 4",Georgia,serif;font-size:21px;margin:30px 0 8px}
+.fiche ul,.fiche ol{padding-inline-start:22px}.fiche li{margin:6px 0}
+.fiche table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
+.fiche th{text-align:left;background:var(--soft);font-weight:600}
+.fiche th,.fiche td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.steps{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0!important;counter-reset:s}
+.steps li{counter-increment:s;margin:0!important;padding:6px 12px;border:1.5px solid var(--line);border-radius:8px;font-size:15px}
+.steps li::before{content:counter(s) ". ";font-weight:700;color:var(--red)}
+.case{border-left:4px solid var(--red);background:var(--soft);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0;font-size:15.5px}
+.trap{border:1.5px dashed var(--red);padding:12px 16px;border-radius:10px;margin:22px 0 0;font-size:15.5px}
+.cnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:26px}
+.cnav a{text-decoration:none;display:inline-grid;place-items:center}
+.fb a{color:var(--red);font-weight:600}
+.scroll{overflow-x:auto}
+@media(max-width:600px){.fiche table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;font-weight:600;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<section id="vc" hidden><div class="wrap"><div class="ctop"><div class="cs" id="cs" role="group" aria-label="Choisir une séance"></div><div class="lang" role="group" aria-label="Langue"><button data-l="fr">FR</button><button data-l="en">EN</button></div></div><article class="fiche" id="fiche"></article></div></section>
 <style>
 main{padding:clamp(20px,4vw,40px) max(5vw,16px)}
 .card{max-width:820px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3.5vw,34px);box-shadow:0 14px 40px -24px rgba(80,10,20,.35)}
@@ -81,7 +112,7 @@ main{padding:clamp(20px,4vw,40px) max(5vw,16px)}
 .timer{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink)}
 .empty{text-align:center;color:var(--mut)}
 </style>
-<main><div class="card" id="card"><p class="empty">Choisis un mode et des séances, puis appuie sur « Commencer ».</p></div></main>
+<div id="vq"><main><div class="card" id="card"><p class="empty">Choisis un mode et des séances, puis appuie sur « Commencer ».</p></div></main>
 
 <style>
 .prog{padding:0 max(5vw,16px) 40px}
@@ -110,7 +141,7 @@ details li{margin:8px 0}
 <li><b>CIF.</b> La p. 171 parle du « ship's rail » (anciens Incoterms) ; les Incoterms 2020 retiennent « on board » (p. 154).</li>
 <li><b>Quiz Mentimeter / AhaSlides.</b> Seule la première question de chaque quiz était visible ; les réponses viennent du dossier, sans corrigé officiel (p. 4).</li>
 </ul></details>
-</div></section>
+</div></section></div>
 
 <script>
 // [session, kind k=connaissance c=cas, src s=corrigé du support d=réponse reconstituée du dossier w=rédigée d'après le cours, page, question, [bonne, faux1, faux2, faux3], explication FR]
@@ -304,6 +335,652 @@ const Q=[
 [9,"k","w",323,"Which contract clause lets parties renegotiate or terminate if new sanctions make performance impossible?",["A dynamic change-of-law clause","An entire agreement clause","A retention of title clause","A price variation clause"],"p. 323 : la clause de changement de loi prévoit adaptation, renégociation ou résiliation. Elle complète les garanties de conformité export et sanctions."]
 ];
 
+const C={
+1:{t:"Sources du droit et systèmes juridiques",p:"p. 15-41",h:`
+<p class="lead">Savoir d'où vient une règle, laquelle l'emporte, et comment raisonnent la <i>civil law</i> et la <i>common law</i>.</p>
+<h3>Les sources du droit (p. 21-22)</h3>
+<p>Une <b>source of law</b> est l'origine qui donne sa force obligatoire à une règle. Elle apporte prévisibilité, légitimité, droits exécutoires et base pour trancher les litiges.</p>
+<ul>
+<li><b>Constitutional law</b> : loi suprême, tout doit s'y conformer.</li>
+<li><b>Statutory law</b> : lois votées par le Parlement.</li>
+<li><b>Case law</b> : décisions de justice, précédents (central en common law).</li>
+<li><b>Regulatory law</b> : règles des administrations, par délégation du législateur.</li>
+<li><b>Customary law</b> : usages non écrits devenus obligatoires par une pratique constante.</li>
+<li><b>International law</b> : traités et conventions qui lient les États signataires.</li>
+</ul>
+<h3>Hiérarchie en France (p. 23)</h3>
+<ol class="steps"><li>Constitution</li><li>Droit international et UE (traités, règlements, directives)</li><li>Lois</li><li>Règlements (décrets, arrêtés)</li><li>Jurisprudence, doctrine, coutume</li></ol>
+<p>La source supérieure l'emporte. <b>Exemple RGPD</b> (p. 24) : règlement UE 2016/679, <b>directement applicable</b> sans transposition, appliqué par la CNIL selon la procédure française.</p>
+<div class="case"><b>Cas Greenwashing (p. 25-26).</b> Un cosméticien français, sanctionné par une agence UE, invoque les règles publicitaires françaises et une jurisprudence plus souple. Le règlement UE l'emporte ; les anciennes décisions éclairent mais ne priment pas. Il faut s'aligner sur la source la plus haute.</div>
+<h3>Les grands systèmes (p. 28-33)</h3>
+<p>Civil law (romano-germanique), common law (anglo-américaine), droit religieux (charia, droit canonique, hébraïque, hindou), droit coutumier, <b>systèmes mixtes</b> : Afrique du Sud, Québec, Louisiane, Israël, Écosse.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Aspect</th><th>Civil law</th><th>Common law</th></tr></thead><tbody>
+<tr><td>Où</td><td>Europe continentale, Amérique latine, Japon, une grande partie de l'Asie et de l'Afrique</td><td>UK, USA, Canada, Inde, Australie, ex-colonies britanniques</td></tr>
+<tr><td>Source principale</td><td>Codes et lois</td><td>Précédent judiciaire</td></tr>
+<tr><td>Rôle du juge</td><td>Interprète et applique le code</td><td>Crée le droit par ses décisions</td></tr>
+<tr><td>Précédent</td><td>Ne lie pas les tiers</td><td>Lie les juridictions inférieures</td></tr>
+<tr><td>Raisonnement</td><td><b>Déductif</b> (code → cas)</td><td><b>Inductif</b> (cas → principe)</td></tr>
+<tr><td>Procès</td><td><b>Inquisitoire</b> : le juge enquête</td><td><b>Accusatoire</b> (<i>adversarial</i>) : les parties s'affrontent</td></tr>
+<tr><td>Liberté contractuelle</td><td>Limitée par les règles impératives</td><td>Large, peu de restrictions</td></tr>
+<tr><td>Doctrine</td><td>Forte influence</td><td>Faible (le précédent prime)</td></tr>
+<tr><td>Contrats</td><td>Courts, le code comble les vides</td><td>Longs et détaillés</td></tr>
+</tbody></table></div>
+<h3>Arrêts à connaître</h3>
+<ul>
+<li><b>Code Napoléon (1804)</b> ; <b>art. 1240 C. civ.</b> : celui qui cause un dommage par sa faute doit le réparer (p. 32).</li>
+<li><b>Donoghue v Stevenson (UK, 1932)</b> : l'escargot dans la ginger beer → <i>negligence</i> et <i>duty of care</i> du fabricant envers le consommateur (p. 32).</li>
+<li><b>Carlill v Carbolic Smoke Ball (1893)</b> : la pub promettant 100 £ = offre unilatérale au monde entier, acceptée en utilisant le produit → contrat. En France, même résultat via les art. 1113 et suivants et la bonne foi (art. 1104) (p. 35-36).</li>
+<li><b>Lauro Lines v Chasser (Cour suprême US, 1989)</b> : la clause du billet désignant Naples est valable ; les tribunaux US ne gardent pas l'affaire. Une clause de for est valable si elle n'est pas abusive (p. 37).</li>
+</ul>
+<p><b>Impact financier (p. 37)</b> : aux USA, <i>punitive damages</i> possibles ; en France et en Italie, dommages <b>compensatoires</b> seulement. Le choix du for change le risque.</p>
+<div class="case"><b>Legal System Diagnosis (p. 38-39).</b> Contrat de distribution de 5 pages, en français, qui renvoie à l'<b>art. 1218 C. civ.</b> pour la force majeure → <b>civil law</b>. En common law, la clause listerait les événements, la notification, l'atténuation et les conséquences. Art. 1218 : événement hors du contrôle du débiteur, imprévisible à la conclusion, aux effets inévitables.</div>
+<div class="trap"><b>Pièges.</b> Règlement UE = applicable directement (la directive doit être transposée). Déductif + inquisitoire = civil law. Le précédent lie en common law, pas en civil law.</div>`},
+
+2:{t:"Théorie générale des contrats internationaux",p:"p. 42-89",h:`
+<p class="lead">Les éléments d'un contrat, ce qui le rend international, sa structure et les clauses clés, à rédiger avec précision.</p>
+<h3>Les 6 éléments d'un contrat (p. 45)</h3>
+<ul>
+<li><b>Offer</b> : proposition claire et précise (prix, quantité, livraison) avec volonté d'être lié.</li>
+<li><b>Acceptance</b> : accord sans réserve sur toutes les conditions, communiqué à l'offrant.</li>
+<li><b>Consideration</b> : contrepartie de valeur échangée (notion de <b>common law</b>).</li>
+<li><b>Legal intent</b> : intention de créer des obligations juridiques.</li>
+<li><b>Capacity</b> : majeur, sain d'esprit, ou représentant habilité d'une société.</li>
+<li><b>Legality</b> : objet licite dans tous les pays concernés.</li>
+</ul>
+<p>« Friendship » n'est <b>pas</b> un élément (quiz p. 82-83).</p>
+<h3>Contrat international (p. 46)</h3>
+<p>Liens significatifs avec plus d'un État : parties établies dans des pays différents, marchandises qui traversent une frontière, paiement en devise étrangère. Ce qui compte, c'est l'<b>élément d'extranéité</b> du contrat lui-même. Deux sociétés françaises, livraison en France, revente export ultérieure par l'acheteur → <b>pas</b> international.</p>
+<h3>Repères historiques (p. 47)</h3>
+<ul><li><b>Lex Mercatoria</b> (XIIe-XVIe s.) : droit des marchands, fondé sur les usages.</li>
+<li>XVIIe-XIXe s. : droits nationaux (Code civil 1804, BGB 1900) → fragmentation.</li>
+<li><b>CISG</b> (Vienne, 1980) ; <b>UNIDROIT Principles</b> (1994, 2016) = <i>soft law</i> ; <b>Incoterms</b> (ICC, 1936 → 2020) ; essor de l'arbitrage et du e-commerce.</li></ul>
+<p><b>Types</b> (p. 48) : vente, licence, franchise, distribution, joint venture, agence. <b>Risques</b> (p. 49) : commerciaux, juridiques et réglementaires, politiques, financiers (change, inflation, rapatriement des fonds).</p>
+<h3>3 règles d'or et structure type (p. 50-51)</h3>
+<p>Être précis (« 14 business days », pas « promptly ») ; prévoir les problèmes (force majeure, résiliation, remèdes) ; choisir sa loi de façon stratégique.</p>
+<ol class="steps"><li>Titre et date</li><li>Parties</li><li>Préambule (<i>recitals</i>)</li><li>Définitions</li><li>Obligations</li><li>Paiement et livraison (Incoterms)</li><li>Responsabilité et assurance</li><li>Loi applicable et juridiction</li><li>Résiliation et force majeure</li></ol>
+<h3>Les clauses clés</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Clause</th><th>À retenir</th></tr></thead><tbody>
+<tr><td>Limitation of liability (p. 52-54)</td><td>Exclut les dommages <b>indirects et consécutifs</b> (gain manqué). Protège surtout le <b>vendeur</b> ; l'acheteur perd ses pertes indirectes.</td></tr>
+<tr><td>Hardship (p. 55-56)</td><td>L'exécution reste <b>possible mais excessivement coûteuse</b> (environ +50 %) → <b>renégociation</b> de bonne foi. Reconnue sans clause en France (<i>imprévision</i>) et en Italie, rarement en common law.</td></tr>
+<tr><td>Force majeure</td><td>Exécution <b>impossible</b> ou interdite par la loi.</td></tr>
+<tr><td>Price variation (p. 57-58)</td><td>Indexe le prix (matières premières, change). Protège le vendeur ; question : couvrir aussi les baisses ?</td></tr>
+<tr><td>Termination (p. 59-60)</td><td>Pour convenance (90 j de préavis), pour faute avec <b>délai de remède de 30 j</b>, force majeure au-delà de 60 j, conséquences, clauses qui survivent. Texte symétrique ≠ équilibre réel : celui qui a investi est plus exposé.</td></tr>
+<tr><td>Confidentiality (p. 61-62)</td><td>Remèdes : <b>injonction</b>, dommages, résiliation, restitution des documents. Reconnue partout.</td></tr>
+<tr><td>Change of control (p. 63-64)</td><td>Plus de <b>50 %</b> des droits de vote → l'autre partie peut résilier sous 30 j ou renégocier.</td></tr>
+<tr><td>Anti-corruption (p. 65)</td><td>FCPA, UK Bribery Act, Sapin II ; violation → résiliation immédiate.</td></tr>
+<tr><td>Non-compete / exclusivity (p. 66-67)</td><td>Doit être limitée dans le temps, l'espace et les produits, sinon risque antitrust.</td></tr>
+<tr><td>IP (p. 68-69)</td><td>Propriété au fournisseur (licence au client), au client, ou partagée. Essentielle pour le logiciel et la R&D.</td></tr>
+<tr><td>Governing law & jurisdiction (p. 70)</td><td>Loi = règles de fond ; juridiction = qui tranche. Deux choix indépendants.</td></tr>
+</tbody></table></div>
+<div class="case"><b>Calcul de la clause de prix (p. 58).</b> 100 000 € ÷ 6 = 16 666,67 € ; +15 % → 19 166,67 € par mois ; × 6 = <b>115 000 €</b>, soit 15 000 € de plus pour l'acheteur.</div>
+<div class="case"><b>Rédaction (p. 74-77).</b> « Promptly » → « within 14 business days ». « Reasonable price within a reasonable time » → « Buyer shall pay €10,000 within 30 days of invoice date ».</div>
+<div class="case"><b>Cas 1, Delayed Shipment (p. 78-79).</b> Sacs chinois livrés avec 2 mois de retard (congestion à Shanghai). On regarde : force majeure, pénalités, conditions de livraison. Solutions : livraison partielle par avion, remise, conditions pour les commandes futures.<br><b>Cas 2, Non-Conformity (p. 80-81).</b> Machines allemandes, 30 % impayés. On regarde : spécifications, délai d'inspection et de notification, garantie, conditions de paiement. Solutions : expertise indépendante, réparation, remise, médiation ou arbitrage.</div>
+<h3>Le contrat modèle (p. 86-89)</h3>
+<p>EuroTech (France) vend des machines à Global Manufacturing (New York) pour 500 000 €, payés 40 % à la signature et 60 % après livraison. DAP, risque transféré à la livraison. <b>Inspection sous 10 jours ouvrés</b>, sinon acceptation réputée. Droit français. <b>Arbitrage ICC</b>, 1 arbitre, siège Paris, en anglais. Force majeure avec notification sous 5 jours. Dommages indirects exclus <b>sauf faute lourde ou intentionnelle</b>. Confidentialité 3 ans. Résiliation avec 30 jours pour remédier. Clause d'intégralité (<i>entire agreement</i>).</p>
+<div class="trap"><b>Pièges.</b> Hardship ≠ force majeure. Les contrats longs sont typiques de la common law. Une notification à 20 jours dépasse les 10 jours du contrat modèle. Un retard intentionnel fait tomber l'exclusion des dommages indirects. Le contrat modèle indique DAP France p. 86 mais New York p. 88.</div>`},
+
+3:{t:"Vente internationale de marchandises : la CISG",p:"p. 90-130",h:`
+<p class="lead">La convention de Vienne de 1980, adoptée sous l'égide de la CNUDCI, ratifiée par 97 États et applicable aux deux tiers du commerce mondial. Elle s'applique <b>par défaut</b>, sauf exclusion expresse (<i>opt-out</i>).</p>
+<p>Membres : USA, Chine, Allemagne, Russie, Japon. <b>Non-membres notables : Royaume-Uni, Inde</b> (p. 93).</p>
+<h3>Art. 1 : champ d'application (p. 95-97)</h3>
+<p>Vente de marchandises entre parties établies dans des <b>États différents</b>, et (a) les deux États sont contractants, <b>ou</b> (b) les règles de droit international privé mènent à la loi d'un État contractant.</p>
+<div class="case">France + USA, contrat muet → <b>CISG oui</b>. Canada + UK, le DIP mène au droit anglais → <b>non</b>. « Governed by French law » → <b>n'exclut pas</b> la CISG (elle fait partie du droit français). Pour l'exclure : « The parties expressly exclude the application of the CISG ».</div>
+<h3>Formation : art. 14, 16, 18, 19 (p. 98-103)</h3>
+<ul>
+<li><b>Art. 14, l'offre</b> : précise (marchandises, quantité, prix) + intention d'être lié. Un catalogue « prices subject to change » est une <b>invitation to treat</b> ; c'est la commande qui est l'offre.</li>
+<li><b>Art. 16, la révocation</b> : possible si elle parvient avant l'<b>expédition</b> de l'acceptation. Impossible si l'offre est irrévocable (« open for 7 days ») ou si le destinataire s'y est raisonnablement fié.</li>
+<li><b>Art. 18, l'acceptation</b> : le <b>silence ne vaut pas acceptation</b> ; elle prend effet quand elle <b>parvient</b> à l'offrant.</li>
+<li><b>Art. 19, réponse modifiée</b> : modification <b>substantielle</b> = contre-offre (prix, paiement, qualité, quantité, lieu et date de livraison, responsabilité, litiges). Modification <b>non substantielle</b> = acceptation, sauf objection sans retard de l'offrant.</li>
+</ul>
+<div class="case">Prix 50 000 → 48 000 € : contre-offre. Caisses en bois, pas d'objection : contrat avec la modification. Essai de 45 jours au lieu de 30, objection immédiate : pas de contrat.</div>
+<h3>Conformité : art. 35 (p. 104-106)</h3>
+<p>Quantité, qualité, description, emballage prévus au contrat. À défaut : (a) usage ordinaire, (b) <b>usage spécial</b> porté à la connaissance du vendeur, (c) qualités de l'<b>échantillon</b>, (d) emballage habituel ou adéquat.</p>
+<div class="case">Huile « Grade B » au lieu de « Grade A » → 35(1). Pompes pour produits corrosifs, adéquation garantie → 35(2)(b). Sacs différents de l'échantillon → 35(2)(c).</div>
+<h3>Les remèdes</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Article</th><th>Règle</th><th>Exemple du cours</th></tr></thead><tbody>
+<tr><td>50 Réduction du prix</td><td>Proportionnelle à la valeur à la livraison (livré / conforme), prix payé ou non. <b>Impossible</b> si le vendeur remédie (art. 37 ou 48) ou si l'acheteur refuse le remède.</td><td>Café « A » valant 80 % de « AAA » → payer 80 %. Refus des 50 unités manquantes proposées → pas de réduction.</td></tr>
+<tr><td>25 Contravention essentielle</td><td>Prive <b>substantiellement</b> l'autre partie de ce qu'elle attendait.</td><td>Ouvre la résolution.</td></tr>
+<tr><td>49 Résolution par l'acheteur</td><td>(1)(a) contravention essentielle ; (1)(b) non-livraison dans le délai supplémentaire (art. 47). Après livraison : déclarer dans un <b>délai raisonnable</b>.</td><td>Cuves inutilisables → oui. Café non livré après 15 j de plus → oui. Manteaux « waterproof », défaut découvert 2 mois après → probablement non.</td></tr>
+<tr><td>64 Résolution par le vendeur</td><td>(1)(a) contravention essentielle de l'acheteur ; (1)(b) pas de paiement ou de prise de livraison dans le délai supplémentaire (art. 63).</td><td>Impayé après 14 j de plus → oui. Vin non enlevé après 7 j → oui. Client qui ne fournit ni spécifications ni accès → 64(1)(a).</td></tr>
+<tr><td>71 Suspension</td><td>Il devient apparent que l'autre ne fera pas une partie substantielle (solvabilité, comportement). <b>Notifier immédiatement</b> ; reprendre en cas d'<b>assurance adéquate</b>.</td><td>Note de crédit dégradée → suspendre. « Too busy, just wait » → pas une assurance.</td></tr>
+<tr><td>74 Dommages-intérêts</td><td>Perte + <b>gain manqué</b>, dans la limite de ce qui était <b>prévisible</b> à la conclusion. <b>Pas de dommages punitifs.</b></td><td>50 000 + 75 000 + 2 000 = <b>127 000 $</b>. 10 000 $ × 14 j = <b>140 000 $</b>. Frais d'avocat d'un investisseur inconnu → non.</td></tr>
+</tbody></table></div>
+<h3>Obligations des parties (p. 123-124)</h3>
+<p><b>Vendeur</b> (art. 30-44) : livrer, conformité, remettre les documents (B/L, certificat d'origine), transférer la propriété sans charge. <b>Acheteur</b> (art. 53-60) : payer, prendre livraison, examiner rapidement, notifier les défauts dans un délai raisonnable.</p>
+<p><b>CISG vs droit national</b> (p. 126) : la CISG ne couvre pas la <b>validité</b> du contrat ni la <b>propriété</b> ; le droit national comble ces vides.</p>
+<div class="case"><b>Vin, 10 % de bouteilles gâtées (p. 127-128).</b> Art. 35, 49, 50, 74. Résolution partielle, réduction, remplacement, dommages. Refus total seulement s'il y a contravention essentielle (90 % utilisable ? urgence ? bouteilles séparables ?).</div>
+<div class="trap"><b>Pièges.</b> Révocation : l'<b>expédition</b> de l'acceptation la bloque ; l'acceptation prend effet à la <b>réception</b>. Une modification immatérielle forme le contrat sauf objection. Le choix d'une loi nationale n'exclut pas la CISG. Pas de dommages punitifs.</div>`},
+
+4:{t:"Transport, risque et Incoterms 2020",p:"p. 131-175",h:`
+<p class="lead">Les Incoterms (ICC, version 2020) disent qui organise et paie le transport, <b>quand le risque passe</b>, qui dédouane et qui assure.</p>
+<h3>Modes et documents (p. 134-136)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Mode</th><th>Document</th><th>Points clés</th></tr></thead><tbody>
+<tr><td>Maritime</td><td><b>Bill of Lading (B/L)</b></td><td>Négociable : reçu, contrat de transport et <b>titre de propriété</b>. Lent mais économique.</td></tr>
+<tr><td>Aérien</td><td><b>Air Waybill (AWB)</b></td><td>Contrat et reçu. Rapide, cher.</td></tr>
+<tr><td>Route</td><td><b>CMR</b></td><td>Contrat type en Europe, porte-à-porte.</td></tr>
+<tr><td>Rail</td><td><b>CIM</b></td><td>Transit douanier uniforme.</td></tr>
+<tr><td>Multimodal</td><td>Multimodal Transport Document</td><td>Un seul document pour plusieurs modes.</td></tr>
+</tbody></table></div>
+<p>Pour tous les modes : facture commerciale, liste de colisage, certificat d'origine, déclarations export et import.</p>
+<h3>Les deux familles (p. 137)</h3>
+<p><b>Tous modes</b> : EXW, FCA, CPT, CIP, DAP, DPU, DDP. <b>Maritime et fluvial uniquement</b> : FAS, FOB, CFR, CIF.</p>
+<h3>Les 7 Incoterms du cours</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Terme</th><th>Le risque passe…</th><th>Le vendeur paie / fait</th><th>Attention</th></tr></thead><tbody>
+<tr><td><b>EXW</b> Ex Works</td><td>À la mise à disposition chez le vendeur</td><td>Presque rien ; pas de dédouanement export ; pas de chargement</td><td>Déconseillé à l'international</td></tr>
+<tr><td><b>FCA</b> Free Carrier</td><td>À la remise au transporteur de l'acheteur, au lieu convenu</td><td>Dédouanement export ; chargement si livraison chez lui</td><td>Tous modes ; à préférer pour les conteneurs</td></tr>
+<tr><td><b>FOB</b> Free On Board</td><td>Marchandise <b>à bord</b> au port d'embarquement</td><td>Export + frais jusqu'à bord</td><td>Maritime ; inadapté aux conteneurs remis au terminal → FCA</td></tr>
+<tr><td><b>CIF</b> Cost Insurance Freight</td><td><b>À bord</b> au port d'embarquement</td><td>Fret + <b>assurance minimale</b> jusqu'au port de destination</td><td>Coût jusqu'à destination, risque dès le départ</td></tr>
+<tr><td><b>CPT</b> Carriage Paid To</td><td>À la remise au <b>premier transporteur</b></td><td>Transport jusqu'à destination, <b>sans assurance</b></td><td>Tous modes ; même piège coût/risque</td></tr>
+<tr><td><b>DAP</b> Delivered At Place</td><td>À destination, <b>prêt à décharger</b></td><td>Transport + export</td><td>L'acheteur décharge et dédouane l'import</td></tr>
+<tr><td><b>DDP</b> Delivered Duty Paid</td><td>À destination, dédouané, prêt à décharger</td><td><b>Tout</b>, droits et taxes d'import compris</td><td>Obligation maximale du vendeur</td></tr>
+</tbody></table></div>
+<h3>Les cas du cours</h3>
+<div class="case">
+<b>EXW France</b> : cartes abîmées pendant le chargement sur le camion de l'acheteur → <b>acheteur</b> (p. 145).<br>
+<b>FCA usine Vietnam</b> : incendie dans l'entrepôt du transporteur → <b>acheteur</b> (p. 149).<br>
+<b>FOB Shanghai</b> : incendie à bord, navire encore à quai → <b>acheteur</b> (p. 153).<br>
+<b>CIF Londres</b> : tempête en mer → <b>acheteur</b>, qui réclame à l'assurance souscrite par le vendeur. Il ne refuse pas de payer (p. 157, 171).<br>
+<b>CPT Toronto</b> : accident du camion vers Hambourg → <b>acheteur</b>, qui aurait dû avoir sa propre assurance (p. 161).<br>
+<b>DAP port de Hambourg</b> : grève, déchargement impossible → <b>acheteur</b> (risque et surestaries) (p. 165).<br>
+<b>DAP Madrid</b> : vaccins bloqués 48 h en douane avant l'arrivée → <b>vendeur</b> (p. 173).<br>
+<b>DDP Montréal</b> : nouvelle certification environnementale → <b>vendeur</b> (frais et stockage) (p. 169).</div>
+<div class="trap"><b>Pièges.</b> En CIF et CPT, le vendeur paie jusqu'à destination mais le risque passe tôt. CIF = assurance minimale, CPT = pas d'assurance. En DAP, l'acheteur décharge et dédouane l'import ; en DDP, le vendeur dédouane l'import. La p. 171 parle de « ship's rail » (anciens Incoterms) ; en 2020, c'est « on board ».</div>`},
+
+5:{t:"Conflits de juridictions et conflits de lois",p:"p. 176-210",h:`
+<p class="lead">Deux questions distinctes dans tout litige transfrontalier : <b>quel tribunal ?</b> (<i>jurisdiction</i>) et <b>quelle loi ?</b> (<i>conflict of laws</i>). Un juge compétent n'applique pas forcément sa propre loi.</p>
+<h3>Compétence : Bruxelles I bis (p. 180-183)</h3>
+<ul>
+<li><b>Champ</b> : actions engagées depuis le <b>10 janvier 2015</b> ; matière civile et commerciale. <b>Exclus</b> : fiscal, douane, administratif, <b>arbitrage</b>, insolvabilité, successions, sécurité sociale, une partie du droit de la famille.</li>
+<li><b>Art. 4</b> : on assigne le défendeur devant les tribunaux de son <b>domicile</b> (pour une société : siège, administration centrale ou principal établissement).</li>
+<li><b>Art. 7(1)</b> : contrat → lieu d'exécution. Vente = lieu de <b>livraison</b> ; services = lieu de <b>prestation</b>. <b>Art. 7(2)</b> : délit → lieu du fait dommageable.</li>
+<li><b>Art. 25</b> : clauses d'élection de for.</li>
+</ul>
+<div class="case">Alpha (FR) / Beta (DE), logiciel intégré en Belgique → tribunaux <b>français</b> (art. 4) et <b>belges</b> (art. 7(1)) (p. 185).<br>Ceramica (IT) / Distribuciones (ES), livraison au Portugal → <b>Italie</b> et <b>Portugal</b> (p. 187).</div>
+<div class="case"><b>Corman-Collins c. La Maison du Whisky (CJUE, 19 déc. 2013)</b> : un contrat de distribution = <b>prestation de services</b> (collaboration durable, promotion, stock). Lieu d'exécution : État où le distributeur exerce son activité principale (p. 188).</div>
+<h3>Autres instruments</h3>
+<ul>
+<li><b>Convention de La Haye 2005</b> (élection de for, 32 États dont UE, UK, Singapour) : le tribunal choisi est compétent, les autres doivent <b>se dessaisir</b> ; jugement reconnu sauf ordre public, fraude ou défaut de notification (p. 189).</li>
+<li><b>Convention de New York 1958</b> : sentences <b>arbitrales</b>.</li>
+<li><b>Forum non conveniens</b> (common law) : le juge peut décliner s'il existe un for nettement plus approprié (p. 190).</li>
+</ul>
+<div class="case"><b>Spiliada (House of Lords, 1987)</b> : 1) le défendeur montre qu'un autre for est <b>clairement plus approprié</b> ; 2) le demandeur doit alors prouver qu'il n'y obtiendrait pas une justice substantielle. Résultat : la Colombie-Britannique (lieu du chargement, témoins, droit canadien) (p. 191).</div>
+<h3>Loi applicable : Rome I et Rome II (p. 192-199)</h3>
+<p>Principe : <b>autonomie des parties</b>. À défaut de choix, on suit les facteurs de rattachement. <b>Rome I</b> = contrats conclus depuis le <b>17 décembre 2009</b> (avant : convention de Rome de 1980) ; s'applique dès qu'un juge de l'UE est saisi, même si la loi désignée est celle d'un pays tiers. <b>Rome II</b> = obligations non contractuelles.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Contrat (sans choix)</th><th>Loi applicable</th></tr></thead><tbody>
+<tr><td>Vente de marchandises, 4(1)(a)</td><td>Résidence habituelle du <b>vendeur</b></td></tr>
+<tr><td>Services, 4(1)(b)</td><td>Résidence du <b>prestataire</b></td></tr>
+<tr><td>Franchise et distribution, 4(1)(f)</td><td>Résidence du <b>franchisé / distributeur</b></td></tr>
+<tr><td>Immobilier</td><td>Lieu de l'immeuble</td></tr>
+<tr><td>Consommateur</td><td>Résidence du consommateur (si le professionnel y dirige son activité)</td></tr>
+<tr><td>Autres</td><td>Résidence de la partie qui fournit la <b>prestation caractéristique</b></td></tr>
+</tbody></table></div>
+<div class="case">TechnoGmbH (DE) vend des robots à RoboSARL (FR), juge français → <b>droit allemand</b> (p. 197). ElectroTech (DE) / DistriNord (IT), juge italien → <b>droit italien</b> (p. 199).<br><b>CA Paris, 11 mars 2021, Lorgeril c. Divin Paradis</b> : la rupture brutale relève du contractuel (Granarolo) ; l'art. L.442-6 n'est <b>pas une loi de police</b> (Unamar, interprétation stricte) ; Rome I 4(1)(b) → <b>droit québécois</b> (p. 200).</div>
+<h3>Convention de La Haye 1955 (p. 201-202)</h3>
+<p>Ventes de meubles corporels entre États parties (France, Belgique, Italie…), prioritaire sur Rome I (art. 25). Choix libre ; à défaut, loi du <b>vendeur</b>, sauf commande reçue dans le pays de l'acheteur → loi de l'acheteur. Elle désigne une loi sans créer de règles de fond ; si le droit français s'applique, la CISG peut jouer.</p>
+<h3>Limites et vocabulaire (p. 206-209)</h3>
+<ul><li><b>Public policy / ordre public</b> et <b>lois de police</b> : écartent un choix contraire aux principes fondamentaux du for.</li>
+<li><b>Forum shopping</b> : choisir le for le plus favorable. <b>Lis pendens</b> : deux tribunaux ne jugent pas en même temps la même affaire.</li></ul>
+<div class="case"><b>Vendeur allemand / acheteur brésilien, contrat muet (p. 207).</b> Tribunaux allemands (domicile du vendeur) ou brésiliens (acheteur, livraison) ; <b>CISG</b> applicable (deux signataires) ; risque de procédures parallèles. La leçon : toujours rédiger les deux clauses (p. 208).</div>
+<div class="trap"><b>Pièges.</b> Bruxelles I bis = tribunal, Rome I = loi. Le domicile du demandeur n'est pas un critère. Distribution = services (Corman-Collins). La p. 203 dit que le juge applique sa loi ; les p. 192 et 204 disent le contraire : retiens les p. 192/204.</div>`},
+
+6:{t:"Règlement des litiges",p:"p. 211-239",h:`
+<p class="lead">Trois voies : le juge (<i>litigation</i>), l'arbitre (<i>arbitration</i>), le médiateur (<i>mediation</i>). Le choix dépend de la confidentialité, du coût, du délai, de l'exécution et de la relation à préserver.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Critère</th><th>Contentieux</th><th>Arbitrage</th><th>Médiation</th></tr></thead><tbody>
+<tr><td>Forum</td><td>Tribunaux publics</td><td>Tribunal arbitral privé</td><td>Discussion facilitée</td></tr>
+<tr><td>Décideur</td><td>Juge ou jury</td><td>Arbitre(s)</td><td>Les parties</td></tr>
+<tr><td>Résultat</td><td>Jugement contraignant</td><td>Sentence contraignante</td><td>Non contraignant tant que non signé</td></tr>
+<tr><td>Confidentialité</td><td><b>Public</b></td><td>Confidentiel</td><td>Confidentiel</td></tr>
+<tr><td>Durée</td><td>Années</td><td>Mois à 1-2 ans</td><td>Semaines à mois</td></tr>
+<tr><td>Coût</td><td>Élevé</td><td>Élevé</td><td>Faible à modéré</td></tr>
+<tr><td>Exécution</td><td>Tribunaux nationaux</td><td>International (New York 1958)</td><td>Comme un contrat une fois signé</td></tr>
+<tr><td>Relation</td><td>Souvent détruite</td><td>Assez conflictuelle</td><td>Peut être préservée</td></tr>
+</tbody></table></div>
+<h3>Contentieux (p. 213-215)</h3>
+<p><b>Plus</b> : jugement exécutoire, précédent, <i>discovery</i>, appel. <b>Moins</b> : coût et durée, relation abîmée, publicité, résultat imprévisible (jury). Exemple : <b>Apple c. Samsung</b>, plus de 50 procès dans plus de 10 pays depuis 2011.</p>
+<h3>Arbitrage (p. 217-229)</h3>
+<p><b>Consensuel</b> : il faut une clause. Confidentiel, procédure souple, arbitres experts, sentence reconnue à l'étranger. <b>Convention de New York (1958)</b> : plus de 170 pays, peu de motifs de refus.</p>
+<p><b>Contrôle du juge</b> (p. 219) : convention invalide, droits de la défense violés, arbitres hors mandat, tribunal irrégulier, <b>ordre public</b>, matière non arbitrable. <b>Yukos c. Russie (2014)</b> : annulation partielle aux Pays-Bas pour incompétence (Traité sur la Charte de l'énergie). <b>Westacre c. Jugoimport (1999)</b> : exécution refusée en Angleterre, contrat entaché de corruption (ordre public).</p>
+<p><b>Clause</b> (p. 221-222) : étendue (« any dispute arising out of or in connection with »), règlement (ICC, LCIA, AAA ou ad hoc), nombre d'arbitres (1 = rapide et moins cher ; 3 = dossiers complexes), <b>siège</b>, langue.</p>
+<p><b>Le siège</b> (p. 223) fixe le droit de la procédure, le juge de contrôle (annulation) et pèse sur l'exécution. Choisir un siège neutre et stable.</p>
+<div class="case"><b>Corrigé de la clause (p. 5, reconstitué)</b> : « Any dispute arising out of or in connection with this contract shall be finally settled under the Rules of Arbitration of the ICC by one arbitrator… The seat of arbitration shall be Paris, France. The language of the arbitration shall be English. »</div>
+<div class="case"><b>Dow c. PIC</b> (ICC Paris, 2009-2012) : JV K-Dow de 17,4 Md$ annulée, 2,16 Md$ accordés à Dow. <b>BP c. Rosneft</b> (LCIA Londres, 2012) : BP en violation du pacte d'actionnaires. Coût de l'arbitrage : 1 à 10 % de l'enjeu.<br><b>Occidental c. Équateur</b> (<b>CIRDI/ICSID</b>, TBI USA-Équateur) : concession résiliée en 2006, 1,77 Md$ accordés en 2012, réduits ensuite à 1,06 Md$.<br><b>Français c. distributeur singapourien</b> : clause ICC, siège Paris, 1 arbitre, en anglais, droit français → 9 mois au lieu de 3 ans et plus, confidentialité, arbitre expert du luxe, exécution à Singapour via New York (p. 228-229).</div>
+<h3>Médiation (p. 230-235)</h3>
+<p>Volontaire, centrée sur les <b>intérêts</b> (pas les positions), facilitée par un tiers neutre, <b>non contraignante</b> jusqu'à la signature. Le médiateur ne tranche pas : il reformule, clarifie, aide à construire des options. <b>Plus</b> : relation, rapidité, coût, créativité, confidentialité, contrôle. <b>Moins</b> : pas de résultat garanti, bonne foi nécessaire, pas de précédent, déséquilibre de pouvoir, peu d'échange de preuves.</p>
+<p><b>Clause multi-paliers</b> (p. 235) : négociation entre dirigeants (sous 15 j) → médiation ICC à Genève (après 30 j) → arbitrage ICC, 3 arbitres, siège Genève, droit suisse (si échec sous 60 j).</p>
+<div class="trap"><b>Quiz p. 238-239.</b> Jugement public = contentieux. Principal atout de l'arbitrage = exécution internationale (New York 1958). Rôle du médiateur = faciliter, pas décider. Attention : CIRDI/ICSID = litiges d'investissement fondés sur un TBI.</div>`},
+
+7:{t:"Implantation à l'étranger et structures",p:"p. 240-266",h:`
+<p class="lead">La structure juridique fixe trois choses : la <b>responsabilité</b>, le <b>contrôle</b> et la <b>fiscalité</b>. On compare aussi le coût, la conformité et l'adaptation locale (p. 242-243).</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Stratégie</th><th>Contrôle</th><th>Coût</th><th>Risque clé</th><th>Exemples</th></tr></thead><tbody>
+<tr><td>Export (direct ou via agents et distributeurs)</td><td>Faible</td><td>Faible</td><td>Responsabilité produit, litiges avec les distributeurs</td><td>Coca-Cola (embouteilleurs), HP, Dell</td></tr>
+<tr><td>Licence (IP contre redevances)</td><td>Faible</td><td>Faible</td><td><b>IP</b> : détournement, futurs concurrents</td><td>Disney, Microsoft, Calvin Klein, Ralph Lauren</td></tr>
+<tr><td>Franchise (système complet)</td><td>Moyen</td><td>Moyen</td><td>Conformité au droit de la franchise</td><td>McDonald's, Subway, Starbucks</td></tr>
+<tr><td>Joint venture</td><td>Partagé</td><td>Moyen</td><td>Gouvernance, conflits entre partenaires</td><td>Toyota-FAW, Danone-Wahaha, BMW-Brilliance</td></tr>
+<tr><td>IDE (succursale ou filiale)</td><td>Fort</td><td>Élevé</td><td>Complexité réglementaire, exposition</td><td>HSBC (succursales), Toyota, Apple (filiales)</td></tr>
+<tr><td>Fusions-acquisitions</td><td>Fort</td><td>Élevé</td><td><b>Due diligence</b>, passifs cachés</td><td>Walmart-Asda (1999), Tencent-Supercell (2016), Uber-Grab (2018)</td></tr>
+<tr><td>E-commerce</td><td>Fort</td><td>Faible</td><td><b>Protection des données</b> (RGPD, CCPA)</td><td>Shein, Netflix, Spotify</td></tr>
+</tbody></table></div>
+<h3>Franchise : règles de transparence (p. 249)</h3>
+<p><b>États-Unis</b> : FTC Franchise Rule, document d'information de <b>23 rubriques</b>. <b>France</b> : <b>loi Doubin (1986)</b>, document d'information précontractuel remis au moins <b>20 jours</b> avant la signature.</p>
+<h3>Succursale ou filiale ? (p. 254)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Critère</th><th>Succursale (branch)</th><th>Filiale (WOS)</th></tr></thead><tbody>
+<tr><td>Personnalité juridique</td><td><b>Non</b>, prolongement de la mère</td><td><b>Oui</b>, société de droit local</td></tr>
+<tr><td>Responsabilité</td><td>La mère répond de <b>toutes</b> les dettes</td><td>Limitée au <b>capital</b> de la filiale</td></tr>
+<tr><td>Impôt</td><td>Avec la mère (établissement stable)</td><td>Imposée localement</td></tr>
+<tr><td>Comptes</td><td>Consolidés avec la mère</td><td>Comptes propres</td></tr>
+<tr><td>Remontée des bénéfices</td><td>Directe, pas de dividendes</td><td>Dividendes et retenues à la source</td></tr>
+<tr><td>Usage</td><td>Entrée précoce, test, faible risque</td><td>Investissement durable, séparation des risques</td></tr>
+</tbody></table></div>
+<h3>Conformité (p. 261-263)</h3>
+<ul>
+<li><b>Restrictions à l'investissement étranger</b> dans les secteurs sensibles (télécoms, médias, défense, finance).</li>
+<li><b>Droit du travail local</b>, <b>IP territoriale</b> (enregistrer tôt ; beaucoup de pays sont « premier déposant »).</li>
+<li><b>Conventions fiscales</b> : évitent la double imposition, réduisent les retenues (dividendes, intérêts, redevances), définissent l'établissement stable, prévoient échange d'informations et procédure amiable.</li>
+<li><b>Prix de transfert</b> : prix de pleine concurrence (<i>arm's length</i>). <b>Données</b> : RGPD, LGPD (Brésil).</li>
+<li><b>Établissement stable</b> : installation fixe (bureau, usine, mine), <b>agent dépendant</b> qui conclut des contrats, chantier de plus de 6 à 12 mois → imposition dans le pays.</li>
+</ul>
+<div class="case"><b>Évolutions (p. 264).</b> Starbucks en Chine : JV puis filiale à 100 %. Netflix : 100 % numérique, puis contenus locaux. Coca-Cola : export, licences aux embouteilleurs, puis rachats.<br><b>Legal Fit Challenge (p. 265, piste reconstituée p. 5)</b> : fintech US vers l'Inde ou le Brésil. JV = accès à un partenaire et à son réseau ; filiale = contrôle de l'IP et des opérations ; franchise = peu de capital ; succursale = continuité avec la mère. Tout dépend des agréments financiers, des limites à l'investissement étranger et de la responsabilité de la mère.</div>
+<div class="trap"><b>Pièges.</b> Succursale = pas de personnalité juridique, mère responsable de tout. 23 rubriques (FTC) ≠ 20 jours (Doubin). Licence = risque IP ; e-commerce = risque données.</div>`},
+
+8:{t:"Éthique, conformité et anticorruption",p:"p. 267-300",h:`
+<p class="lead">L'éthique, c'est faire ce qui est juste ; la conformité (<i>compliance</i>), c'est faire ce qui est requis. Les deux protègent la réputation. Exemple : <b>Siemens (2008)</b>, 1,6 Md$ de pénalités.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Aspect</th><th>Éthique</th><th>Compliance</th></tr></thead><tbody>
+<tr><td>Nature</td><td>Valeurs volontaires</td><td>Règles obligatoires</td></tr>
+<tr><td>Motivation</td><td>Intégrité, confiance</td><td>Éviter les sanctions</td></tr>
+<tr><td>Guidée par</td><td>Culture d'entreprise</td><td>Lois, règlements, politiques</td></tr>
+<tr><td>Exemple</td><td>Payer un salaire décent</td><td>Respecter le salaire minimum</td></tr>
+</tbody></table></div>
+<p>Exemples (p. 270-271) : Patagonia, Ben & Jerry's (éthique) ; Google (4,3 Md€ d'amende UE, 2018), Volkswagen (Dieselgate, 2015) ; L'Oréal (formation mondiale).</p>
+<h3>RSE et reporting extra-financier (p. 273-275)</h3>
+<p><b>Directive 2014/95/UE</b> : déclaration de performance extra-financière (DPEF) obligatoire. Sociétés cotées : plus de <b>40 M€</b> de CA et au moins <b>500 salariés</b>. Non cotées : plus de <b>100 M€</b> (CA ou bilan) et au moins 500 salariés. Contenu : impacts sociaux, environnementaux, sociétaux et éthiques → risques, politiques, <b>KPI</b>. Risques : environnement, social, corruption, droits humains.</p>
+<h3>Formes de corruption (p. 277)</h3>
+<p>Abus d'un pouvoir confié à des fins privées : <b>pots-de-vin</b> (<i>bribery</i>), <b>paiements de facilitation</b> (<i>grease payments</i>), <b>rétrocommissions</b> (<i>kickbacks</i>), <b>conflits d'intérêts</b>.</p>
+<h3>Les trois lois</h3>
+<div class="scroll"><table class="stack"><thead><tr><th></th><th>FCPA (USA, 1977)</th><th>UK Bribery Act (2010)</th><th>Loi Sapin II (FR, 2016)</th></tr></thead><tbody>
+<tr><td>Cible</td><td>Corruption d'<b>agents publics étrangers</b> + obligations comptables</td><td>Public <b>et</b> privé ; offrir, accepter, corrompre un agent étranger, <b>ne pas prévenir</b></td><td>Corruption, <b>trafic d'influence</b>, conflits d'intérêts, enrichissement illicite</td></tr>
+<tr><td>Paiements de facilitation</td><td>Exception limitée (déconseillée)</td><td><b>Interdits sans exception</b></td><td>Interdits</td></tr>
+<tr><td>Programme de conformité</td><td>Non obligatoire, réduit les sanctions</td><td>Défense des « <b>adequate procedures</b> »</td><td><b>Obligatoire, 8 piliers</b></td></tr>
+<tr><td>Autorité</td><td><b>DOJ</b> (pénal) + <b>SEC</b> (civil)</td><td><b>SFO</b></td><td><b>AFA</b> (sanctions jusqu'à 1 M€)</td></tr>
+<tr><td>Portée</td><td>Personnes US, filiales, sociétés cotées aux USA, étrangers sur le sol US</td><td>Toute entreprise active au ou depuis le Royaume-Uni</td><td>Sociétés françaises, filiales étrangères, sociétés étrangères en France</td></tr>
+</tbody></table></div>
+<p><b>Les 8 piliers de Sapin II</b> (p. 284) : code de conduite, dispositif d'alerte, cartographie des risques, évaluation des tiers, contrôles comptables, formation, régime disciplinaire, suivi et évaluation.</p>
+<h3>Affaires emblématiques</h3>
+<ul>
+<li><b>Walmart Mexique</b> : pots-de-vin pour des permis de construire (FCPA).</li>
+<li><b>Alstom (2014)</b> : faux « consultants », amende record de <b>772 M$</b> ; Frédéric Pierucci et <i>Le Piège américain</i> → débat sur l'extraterritorialité, qui a mené à Sapin II.</li>
+<li><b>Rolls-Royce (2017)</b> : <b>DPA</b> avec le SFO, <b>671 M£</b>.</li>
+<li><b>Airbus (2020)</b> : <b>CJIP</b> (équivalent français du DPA), <b>3,6 Md€</b> au total entre la France, le UK et les USA, 3 ans de contrôle par l'AFA.</li>
+</ul>
+<h3>Les 4 cas pratiques (p. 287-294)</h3>
+<div class="case"><b>« Petit cadeau » de 50 € en douane</b> : interdit par le UKBA et Sapin II, risqué sous le FCPA → <b>refuser et escalader</b>.<br><b>Agent commercial</b> qui reverse une partie de sa commission en pots-de-vin : <b>les deux sont responsables</b> si la due diligence était insuffisante → vérifications préalables, clauses anticorruption, suivi des paiements.<br><b>Voyage de luxe à Paris</b> offert à un agent public avant un appel d'offres : presque certainement un pot-de-vin. L'hospitalité doit être proportionnée, enregistrée et pré-approuvée.<br><b>Lanceur d'alerte mis au placard</b> : représailles interdites → protéger son identité, enquêter de façon impartiale, rétablir son poste.</div>
+<h3>Cadres internationaux et programme efficace (p. 296-297)</h3>
+<p><b>Convention OCDE (1997)</b> : 44 pays, corruption d'agents publics étrangers, évaluation par les pairs. <b>CNUCC / UNCAC (2003)</b> : 188 pays, public et privé, recouvrement des avoirs. Programme efficace : exemplarité de la direction (<i>tone from the top</i>), cartographie des risques, code, formation, alerte, contrôle, amélioration continue.</p>
+<div class="trap"><b>Quiz du support (p. 4).</b> Ethics = appliquer des principes moraux aux décisions. Le FCPA vise surtout les pots-de-vin à des agents publics étrangers. Retiens les paires : DPA/SFO = Rolls-Royce ; CJIP/AFA = Airbus ; DOJ/SEC = FCPA.</div>`},
+
+9:{t:"Droit de la concurrence et restrictions commerciales",p:"p. 301-324",h:`
+<p class="lead">Les enjeux : amendes UE jusqu'à <b>10 % du CA mondial</b>, prison pour les dirigeants aux USA, opérations bloquées, chaînes d'approvisionnement gelées par les sanctions (p. 302).</p>
+<h3>Les 4 règles (p. 304)</h3>
+<ul>
+<li><b>Cartels</b> : fixation des prix, truquage d'offres, partage des marchés ou des clients. <b>Illégaux per se.</b></li>
+<li><b>Abus de position dominante</b> : prix prédateurs ou excessifs, éviction, refus de vente.</li>
+<li><b>Accords anticoncurrentiels</b> verticaux et horizontaux : prix de revente imposés, restrictions territoriales, exclusivités.</li>
+<li><b>Contrôle des concentrations</b> : notification obligatoire au-delà de seuils de CA.</li>
+</ul>
+<div class="scroll"><table class="stack"><thead><tr><th></th><th>Union européenne</th><th>États-Unis</th></tr></thead><tbody>
+<tr><td>Textes</td><td><b>Art. 101-102 TFUE</b></td><td>Sherman Act, Clayton Act, FTC Act</td></tr>
+<tr><td>Analyse</td><td>Objet ou effet anticoncurrentiel ; l'intention compte peu</td><td>Intention et effets ; règle de raison pour beaucoup d'accords verticaux</td></tr>
+<tr><td>Dominance</td><td>Plus stricte, pas besoin d'intention de nuire</td><td>Monopole + comportement d'éviction + intention</td></tr>
+<tr><td>Sanctions</td><td>Amendes administratives (10 %), programme de clémence</td><td>Poursuites pénales du DOJ (prison), FTC au civil, actions privées en <b>dommages triples</b></td></tr>
+</tbody></table></div>
+<div class="case"><b>Cartel du fret aérien (1999-2006)</b> : surcharges carburant et sécurité coordonnées <b>sans accord écrit</b> → plus de 1,8 Md$ d'amendes. Une entente informelle est aussi illégale qu'un contrat (p. 306).</div>
+<h3>Signaux d'alerte (p. 307)</h3>
+<p>Parler prix, marges ou coûts avec un concurrent, même au détour d'un salon ; <i>gentlemen's agreements</i> ; échanger des plans futurs ; réunions professionnelles sans ordre du jour ni procès-verbal. Règle d'or : ne dis rien que tu ne voudrais pas voir en une d'un journal.</p>
+<h3>Abus de position dominante (p. 308)</h3>
+<p><b>Prix prédateurs</b> (sous le coût pour évincer, puis hausse) ; <b>ciseau tarifaire</b> (<i>margin squeeze</i>, marge insuffisante laissée aux concurrents en aval) ; <b>refus de vente</b> d'une ressource essentielle sans justification ; <b>remises de fidélité</b> ; <b>exclusivités imposées</b>.</p>
+<h3>Accords verticaux et concentrations (p. 309-311)</h3>
+<ul>
+<li><b>Prix de revente imposé (minimum ou fixe)</b> = restriction caractérisée ; prix maximum ou recommandés possibles avec garde-fous.</li>
+<li>Protection territoriale absolue interdite ; distribution sélective à justifier et à appliquer uniformément ; clauses de parité et ventes en ligne surveillées.</li>
+<li><b>Obligation de suspension</b> (<i>standstill</i>) : pas de réalisation avant autorisation (risque de <i>gun-jumping</i>). Remèdes : cessions, engagements comportementaux, interdiction.</li>
+</ul>
+<div class="case"><b>Ryanair / Aer Lingus (2013)</b> : troisième tentative, <b>interdite</b> par la Commission (quasi-monopole sur les liaisons irlandaises, remèdes insuffisants). IAG a ensuite racheté Aer Lingus.</div>
+<h3>Contrôle des exportations (p. 313-316)</h3>
+<p><b>Biens à double usage</b> (civil et militaire). Textes : règlement UE double usage, <b>EAR</b> (USA, biens commerciaux), <b>ITAR</b> (défense). Le contrôle couvre aussi les transferts électroniques et le savoir-faire (<b>deemed export</b> : divulgation à un étranger dans ton propre pays). <b>Il suit le produit</b>, réexportations comprises.</p>
+<ol class="steps"><li>Classer le produit (ECCN ou liste UE)</li><li>Vérifier la destination</li><li>Contrôler l'utilisateur et l'usage final</li><li>Licence ou exception</li></ol>
+<div class="case"><b>Capteurs de pression → Turquie → raffinerie russe (p. 315-316)</b> : classer les capteurs, contrôler toutes les parties (UE, USA, ONU), vérifier l'usage final, ajouter des clauses d'interdiction de réexportation, des certificats d'usage final et des droits d'audit. Avec les sanctions sur l'énergie russe depuis 2022, l'opération est probablement soumise à autorisation, voire interdite.</div>
+<h3>Sanctions (p. 317-319)</h3>
+<p><b>Types</b> : globales (Iran, Corée du Nord, Syrie, Cuba), ciblées (personnes, entités, navires), sectorielles (énergie, défense, finance russes). <b>Autorités</b> : <b>OFAC</b> (USA), Conseil de l'UE, <b>OFSI</b> (UK), Conseil de sécurité de l'ONU.</p>
+<ul><li><b>Règle des 50 %</b> (USA) : une entité détenue à 50 % ou plus par une personne sanctionnée est elle-même sanctionnée.</li>
+<li><b>Responsabilité stricte</b> (USA) : « je ne savais pas » n'est pas une défense.</li>
+<li>Une <b>banque sanctionnée</b> dans la chaîne de paiement peut rendre toute l'opération interdite.</li>
+<li>Russie depuis 2022 : banques exclues de SWIFT, interdictions technologiques, plafonnement du prix du pétrole, risque de sanctions secondaires.</li></ul>
+<p><b>Autres barrières</b> (p. 320) : droits de douane, <b>quotas</b> (volume), obstacles techniques (normes), <b>embargos</b>. <b>Clauses utiles</b> (p. 323) : cloisonnement de l'information dans les JV, garanties export et sanctions, <b>clause de changement de loi</b>.</p>
+<div class="trap"><b>Quiz du support (p. 4).</b> Pratique de cartel = partager ses prix futurs avec des concurrents (les fusions relèvent du contrôle des concentrations ; le prix imposé est vertical). Ce qui n'est <b>pas</b> un abus : contribuer à des normes sectorielles.</div>`}
+};
+
+const CE={
+1:{t:"Legal sources and legal systems",h:`
+<p class="lead">Where a rule comes from, which one prevails, and how civil law and common law reason.</p>
+<h3>Sources of law (p. 21-22)</h3>
+<p>A <b>source of law</b> is the origin or authority that gives a legal rule its validity and force. Sources make outcomes predictable, give the system legitimacy, create enforceable rights and provide a basis for resolving disputes.</p>
+<ul>
+<li><b>Constitutional law</b>: the supreme law; everything else must conform to it.</li>
+<li><b>Statutory law</b>: laws passed by parliaments.</li>
+<li><b>Case law</b>: judicial decisions and precedents (central in common law).</li>
+<li><b>Regulatory law</b>: rules issued by agencies under delegated authority.</li>
+<li><b>Customary law</b>: unwritten practices made binding by consistent usage.</li>
+<li><b>International law</b>: treaties and conventions binding on signatory states.</li>
+</ul>
+<h3>Hierarchy in France (p. 23)</h3>
+<ol class="steps"><li>Constitution</li><li>International / EU law (treaties, regulations, directives)</li><li>Statutes (lois)</li><li>Regulations (décrets, arrêtés)</li><li>Case law, doctrine, custom</li></ol>
+<p>The higher source prevails. <b>GDPR example</b> (p. 24): EU Regulation 2016/679 is <b>directly applicable</b> without transposition and is enforced by the CNIL under French procedure.</p>
+<div class="case"><b>Greenwashing case (p. 25-26).</b> A French cosmetics firm fined by an EU agency relies on French advertising rules and more lenient case law. The EU regulation prevails; older decisions may inform but do not override it. Align with the highest-ranking source.</div>
+<h3>Major legal systems (p. 28-33)</h3>
+<p>Civil law (Roman-Germanic), common law (Anglo-American), religious law (Sharia, canon, Jewish, Hindu law), customary law, <b>mixed systems</b>: South Africa, Quebec, Louisiana, Israel, Scotland.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Aspect</th><th>Civil law</th><th>Common law</th></tr></thead><tbody>
+<tr><td>Where</td><td>Continental Europe, Latin America, Japan, most of Asia and Africa</td><td>UK, USA, Canada, India, Australia, former British colonies</td></tr>
+<tr><td>Primary source</td><td>Codes and statutes</td><td>Judicial precedent</td></tr>
+<tr><td>Role of judges</td><td>Interpret and apply codes</td><td>Develop law through decisions</td></tr>
+<tr><td>Precedent</td><td>Not binding on third parties</td><td>Binding on lower courts</td></tr>
+<tr><td>Reasoning</td><td><b>Deductive</b> (code → case)</td><td><b>Inductive</b> (cases → principle)</td></tr>
+<tr><td>Trial style</td><td><b>Inquisitorial</b>: the judge investigates</td><td><b>Adversarial</b>: the parties argue</td></tr>
+<tr><td>Freedom of contract</td><td>Limited by mandatory rules</td><td>Broad, few restrictions</td></tr>
+<tr><td>Doctrine</td><td>High influence</td><td>Lower (precedent prevails)</td></tr>
+<tr><td>Contracts</td><td>Shorter; codes fill the gaps</td><td>Longer and more detailed</td></tr>
+</tbody></table></div>
+<h3>Key cases</h3>
+<ul>
+<li><b>Code Napoléon (1804)</b>; <b>Art. 1240 Civil Code</b>: anyone who causes harm through fault must repair it (p. 32).</li>
+<li><b>Donoghue v Stevenson (UK, 1932)</b>: the snail in the ginger beer → modern <i>negligence</i> and the manufacturer's <i>duty of care</i> to end consumers (p. 32).</li>
+<li><b>Carlill v Carbolic Smoke Ball (1893)</b>: the £100 advert was a unilateral offer to the world, accepted by using the product → binding contract. French law would reach the same result through Arts 1113 ff. and good faith (Art. 1104) (p. 35-36).</li>
+<li><b>Lauro Lines v Chasser (US Supreme Court, 1989)</b>: the ticket clause choosing Naples was enforceable; US courts could not keep the case. Forum clauses are valid if not unfair (p. 37).</li>
+</ul>
+<p><b>Financial impact (p. 37)</b>: in the US, <i>punitive damages</i> are possible; in France and Italy, only <b>compensatory</b> damages. The choice of forum changes the risk.</p>
+<div class="case"><b>Legal System Diagnosis (p. 38-39).</b> A 5-page distribution agreement in French that refers to <b>Art. 1218 Civil Code</b> for force majeure → <b>civil law</b>. Under common law the clause would list events, notice, mitigation and consequences. Art. 1218: an event beyond the debtor's control, unforeseeable when the contract was concluded, whose effects cannot be avoided.</div>
+<div class="trap"><b>Traps.</b> An EU regulation applies directly (a directive must be transposed). Deductive + inquisitorial = civil law. Precedent binds in common law, not in civil law.</div>`},
+
+2:{t:"General theory of international contracts",h:`
+<p class="lead">What makes a contract, what makes it international, how it is structured, and the key clauses to draft precisely.</p>
+<h3>Six elements of a contract (p. 45)</h3>
+<ul>
+<li><b>Offer</b>: clear, definite proposal (price, quantity, delivery) showing willingness to be bound.</li>
+<li><b>Acceptance</b>: unconditional agreement to all terms, communicated to the offeror.</li>
+<li><b>Consideration</b>: something of value exchanged (a <b>common law</b> notion).</li>
+<li><b>Legal intent</b>: intention to create legal obligations.</li>
+<li><b>Capacity</b>: legal age, sound mind, or authorised representative of a company.</li>
+<li><b>Legality</b>: lawful purpose in every relevant jurisdiction.</li>
+</ul>
+<p>"Friendship" is <b>not</b> an element (quiz, p. 82-83).</p>
+<h3>International contract (p. 46)</h3>
+<p>Significant connections with more than one state: parties in different countries, goods crossing borders, payment in foreign currency. What matters is the <b>foreign element</b> of the contract itself. Two French companies, delivery in France, later export by the buyer → <b>not</b> international.</p>
+<h3>History (p. 47)</h3>
+<ul><li><b>Lex Mercatoria</b> (12th-16th c.): the Law Merchant, based on trade customs.</li>
+<li>17th-19th c.: national laws (Civil Code 1804, BGB 1900) → fragmentation.</li>
+<li><b>CISG</b> (Vienna, 1980); <b>UNIDROIT Principles</b> (1994, 2016) = <i>soft law</i>; <b>Incoterms</b> (ICC, 1936 → 2020); growth of arbitration and e-commerce.</li></ul>
+<p><b>Types</b> (p. 48): sale, licensing, franchise, distribution, joint venture, agency. <b>Risks</b> (p. 49): commercial, legal and regulatory, political, financial (currency, inflation, repatriation of funds).</p>
+<h3>Three golden rules and typical structure (p. 50-51)</h3>
+<p>Be specific ("14 business days", not "promptly"); plan for problems (force majeure, termination, remedies); choose the law strategically.</p>
+<ol class="steps"><li>Title & date</li><li>Parties</li><li>Recitals</li><li>Definitions</li><li>Obligations</li><li>Payment & delivery (Incoterms)</li><li>Liability & insurance</li><li>Governing law & jurisdiction</li><li>Termination & force majeure</li></ol>
+<h3>Key clauses</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Clause</th><th>Remember</th></tr></thead><tbody>
+<tr><td>Limitation of liability (p. 52-54)</td><td>Excludes <b>indirect / consequential</b> damages (lost profits). Mainly protects the <b>seller</b>; the buyer loses recovery of indirect losses.</td></tr>
+<tr><td>Hardship (p. 55-56)</td><td>Performance still <b>possible but excessively burdensome</b> (about +50%) → good-faith <b>renegotiation</b>. Recognised without a clause in France (<i>imprévision</i>) and Italy; rarely in common law.</td></tr>
+<tr><td>Force majeure</td><td>Performance <b>impossible</b> or legally prohibited.</td></tr>
+<tr><td>Price variation (p. 57-58)</td><td>Indexes the price (raw materials, FX). Protects the seller; should it also cover decreases?</td></tr>
+<tr><td>Termination (p. 59-60)</td><td>For convenience (90 days' notice), for cause with a <b>30-day cure period</b>, force majeure after 60 days, consequences, survival. Symmetrical wording ≠ real balance: the party that invested more is more exposed.</td></tr>
+<tr><td>Confidentiality (p. 61-62)</td><td>Remedies: <b>injunctive relief</b>, damages, termination, return of materials. Recognised worldwide.</td></tr>
+<tr><td>Change of control (p. 63-64)</td><td>Over <b>50%</b> of voting shares → the other party may terminate on 30 days' notice or renegotiate.</td></tr>
+<tr><td>Anti-corruption (p. 65)</td><td>FCPA, UK Bribery Act, Sapin II; breach → immediate termination.</td></tr>
+<tr><td>Non-compete / exclusivity (p. 66-67)</td><td>Must be limited in time, territory and products, or it risks antitrust issues.</td></tr>
+<tr><td>IP (p. 68-69)</td><td>Supplier keeps ownership (licence to client), client ownership, or shared ownership. Critical in software and R&D.</td></tr>
+<tr><td>Governing law & jurisdiction (p. 70)</td><td>Law = substantive rules; jurisdiction = who decides. Two independent choices.</td></tr>
+</tbody></table></div>
+<div class="case"><b>Price clause calculation (p. 58).</b> €100,000 ÷ 6 = €16,666.67; +15% → €19,166.67 a month; × 6 = <b>€115,000</b>, i.e. €15,000 more for the buyer.</div>
+<div class="case"><b>Drafting (p. 74-77).</b> "Promptly" → "within 14 business days". "Reasonable price within a reasonable time" → "Buyer shall pay €10,000 within 30 days of invoice date".</div>
+<div class="case"><b>Case 1, Delayed Shipment (p. 78-79).</b> Chinese handbags 2 months late (Shanghai congestion). Check force majeure, penalties, delivery terms. Solutions: partial air delivery, discount, terms for future orders.<br><b>Case 2, Non-Conformity (p. 80-81).</b> German machinery, 30% unpaid. Check specifications, inspection and notice period, warranty, payment terms. Solutions: independent inspection, repair, discount, mediation or arbitration.</div>
+<h3>Model contract (p. 86-89)</h3>
+<p>EuroTech (France) sells machines to Global Manufacturing (New York) for €500,000, 40% on signing and 60% after delivery. DAP, risk passes on delivery. <b>Inspection within 10 business days</b>, otherwise deemed acceptance. French law. <b>ICC arbitration</b>, one arbitrator, seat Paris, in English. Force majeure with notice within 5 days. Indirect damages excluded <b>except gross negligence or wilful misconduct</b>. Confidentiality for 3 years. Termination with 30 days to remedy. Entire agreement.</p>
+<div class="trap"><b>Traps.</b> Hardship ≠ force majeure. Long contracts are typical of common law. A notice 20 days after delivery exceeds the model contract's 10 days. Intentional delay removes the indirect-damages exclusion. The model contract says DAP France on p. 86 but New York on p. 88.</div>`},
+
+3:{t:"International sale of goods: the CISG",h:`
+<p class="lead">The 1980 Vienna Convention, prepared under UNCITRAL, ratified by 97 states and covering two-thirds of world trade. It applies <b>by default</b> unless expressly excluded (<i>opt-out</i>).</p>
+<p>Members: USA, China, Germany, Russia, Japan. <b>Notable non-members: United Kingdom, India</b> (p. 93).</p>
+<h3>Art. 1: scope (p. 95-97)</h3>
+<p>Sale of goods between parties with places of business in <b>different states</b>, and (a) both states are Contracting States, <b>or</b> (b) private international law leads to the law of a Contracting State.</p>
+<div class="case">France + USA, silent contract → <b>CISG applies</b>. Canada + UK, PIL leads to UK law → <b>no</b>. "Governed by French law" → <b>does not exclude</b> the CISG (it is part of French law). To exclude it: "The parties expressly exclude the application of the CISG".</div>
+<h3>Formation: Arts 14, 16, 18, 19 (p. 98-103)</h3>
+<ul>
+<li><b>Art. 14, offer</b>: definite (goods, quantity, price) + intention to be bound. A catalogue with "prices subject to change" is an <b>invitation to treat</b>; the order is the offer.</li>
+<li><b>Art. 16, revocation</b>: possible if it reaches the offeree before the acceptance is <b>dispatched</b>. Impossible if the offer is irrevocable ("open for 7 days") or the offeree reasonably relied on it.</li>
+<li><b>Art. 18, acceptance</b>: <b>silence is not acceptance</b>; acceptance is effective when it <b>reaches</b> the offeror.</li>
+<li><b>Art. 19, modified reply</b>: a <b>material</b> change = counter-offer (price, payment, quality, quantity, place and time of delivery, liability, disputes). An <b>immaterial</b> change = acceptance unless the offeror objects without undue delay.</li>
+</ul>
+<div class="case">Price €50,000 → €48,000: counter-offer. Wooden crates, no objection: contract with the change. 45-day trial instead of 30, immediate objection: no contract.</div>
+<h3>Conformity: Art. 35 (p. 104-106)</h3>
+<p>Quantity, quality, description and packaging required by the contract. Otherwise: (a) ordinary purpose, (b) <b>particular purpose</b> made known to the seller, (c) qualities of the <b>sample</b>, (d) usual or adequate packaging.</p>
+<div class="case">"Grade B" oil instead of "Grade A" → 35(1). Pumps for corrosive chemicals, suitability assured → 35(2)(b). Bags different from the sample → 35(2)(c).</div>
+<h3>Remedies</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Article</th><th>Rule</th><th>Course example</th></tr></thead><tbody>
+<tr><td>50 Price reduction</td><td>Proportional to value at delivery (delivered / conforming), whether paid or not. <b>Not available</b> if the seller cures (Arts 37/48) or the buyer refuses the cure.</td><td>"A" coffee worth 80% of "AAA" → pay 80%. Refusing the missing 50 units offered → no reduction.</td></tr>
+<tr><td>25 Fundamental breach</td><td><b>Substantially</b> deprives the other party of what it was entitled to expect.</td><td>Opens avoidance.</td></tr>
+<tr><td>49 Buyer's avoidance</td><td>(1)(a) fundamental breach; (1)(b) non-delivery within the additional period (Art. 47). After delivery: declare within a <b>reasonable time</b>.</td><td>Unusable tanks → yes. Coffee not delivered after 15 extra days → yes. "Waterproof" coats, defect found 2 months later → likely not.</td></tr>
+<tr><td>64 Seller's avoidance</td><td>(1)(a) buyer's fundamental breach; (1)(b) no payment or taking delivery within the additional period (Art. 63).</td><td>Unpaid after 14 extra days → yes. Wine not collected after 7 days → yes. Client providing no specs or access → 64(1)(a).</td></tr>
+<tr><td>71 Suspension</td><td>It becomes apparent the other party will not perform a substantial part (creditworthiness, conduct). <b>Notify immediately</b>; resume on <b>adequate assurance</b>.</td><td>Credit downgrade → suspend. "Too busy, just wait" → not an assurance.</td></tr>
+<tr><td>74 Damages</td><td>Loss + <b>lost profit</b>, limited to what was <b>foreseeable</b> when the contract was concluded. <b>No punitive damages.</b></td><td>50,000 + 75,000 + 2,000 = <b>$127,000</b>. $10,000 × 14 days = <b>$140,000</b>. Unknown investor's legal fees → no.</td></tr>
+</tbody></table></div>
+<h3>Parties' obligations (p. 123-124)</h3>
+<p><b>Seller</b> (Arts 30-44): deliver, conformity, hand over documents (B/L, certificate of origin), transfer clear title. <b>Buyer</b> (Arts 53-60): pay, take delivery, examine promptly, notify defects within a reasonable time.</p>
+<p><b>CISG vs national law</b> (p. 126): the CISG does not cover contract <b>validity</b> or <b>property</b>; national law fills these gaps.</p>
+<div class="case"><b>Wine, 10% spoiled bottles (p. 127-128).</b> Arts 35, 49, 50, 74. Partial avoidance, price reduction, replacement, damages. Refusing the whole shipment only if there is a fundamental breach (90% usable? urgency? can the bottles be separated?).</div>
+<div class="trap"><b>Traps.</b> Revocation: <b>dispatch</b> of the acceptance blocks it; acceptance takes effect on <b>receipt</b>. An immaterial change forms the contract unless the offeror objects. Choosing a national law does not exclude the CISG. No punitive damages.</div>`},
+
+4:{t:"Transport, risk and Incoterms 2020",h:`
+<p class="lead">Incoterms (ICC, 2020 version) say who arranges and pays for transport, <b>when risk passes</b>, who clears customs and who insures.</p>
+<h3>Modes and documents (p. 134-136)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Mode</th><th>Document</th><th>Key points</th></tr></thead><tbody>
+<tr><td>Sea</td><td><b>Bill of Lading (B/L)</b></td><td>Negotiable: receipt, contract of carriage and <b>document of title</b>. Slow but cheap.</td></tr>
+<tr><td>Air</td><td><b>Air Waybill (AWB)</b></td><td>Contract and receipt. Fast, expensive.</td></tr>
+<tr><td>Road</td><td><b>CMR</b></td><td>Standard contract in Europe, door to door.</td></tr>
+<tr><td>Rail</td><td><b>CIM</b></td><td>Uniform customs transit.</td></tr>
+<tr><td>Multimodal</td><td>Multimodal Transport Document</td><td>One document for several modes.</td></tr>
+</tbody></table></div>
+<p>For all modes: commercial invoice, packing list, certificate of origin, export and import declarations.</p>
+<h3>Two families (p. 137)</h3>
+<p><b>Any mode</b>: EXW, FCA, CPT, CIP, DAP, DPU, DDP. <b>Sea and inland waterway only</b>: FAS, FOB, CFR, CIF.</p>
+<h3>The 7 Incoterms of the course</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Term</th><th>Risk passes…</th><th>Seller pays / does</th><th>Watch out</th></tr></thead><tbody>
+<tr><td><b>EXW</b> Ex Works</td><td>When goods are made available at seller's premises</td><td>Almost nothing; no export clearance; no loading</td><td>Not recommended internationally</td></tr>
+<tr><td><b>FCA</b> Free Carrier</td><td>On delivery to the buyer's carrier at the named place</td><td>Export clearance; loading if delivery at its premises</td><td>Any mode; preferred for containers</td></tr>
+<tr><td><b>FOB</b> Free On Board</td><td>Goods <b>on board</b> at port of shipment</td><td>Export + costs until on board</td><td>Sea only; wrong for containers handed over at a terminal → FCA</td></tr>
+<tr><td><b>CIF</b> Cost Insurance Freight</td><td><b>On board</b> at port of shipment</td><td>Freight + <b>minimum insurance</b> to destination port</td><td>Cost to destination, risk from departure</td></tr>
+<tr><td><b>CPT</b> Carriage Paid To</td><td>On delivery to the <b>first carrier</b></td><td>Carriage to destination, <b>no insurance</b></td><td>Any mode; same cost/risk trap</td></tr>
+<tr><td><b>DAP</b> Delivered At Place</td><td>At destination, <b>ready for unloading</b></td><td>Carriage + export</td><td>Buyer unloads and clears import</td></tr>
+<tr><td><b>DDP</b> Delivered Duty Paid</td><td>At destination, cleared, ready for unloading</td><td><b>Everything</b>, import duties and taxes included</td><td>Maximum seller obligation</td></tr>
+</tbody></table></div>
+<h3>Course cases</h3>
+<div class="case">
+<b>EXW France</b>: boards dropped while loading onto the buyer's truck → <b>buyer</b> (p. 145).<br>
+<b>FCA factory, Vietnam</b>: fire in the carrier's warehouse → <b>buyer</b> (p. 149).<br>
+<b>FOB Shanghai</b>: fire on board, ship still docked → <b>buyer</b> (p. 153).<br>
+<b>CIF London</b>: storm at sea → <b>buyer</b>, who claims on the insurance the seller bought. It does not refuse payment (p. 157, 171).<br>
+<b>CPT Toronto</b>: truck crash on the way to Hamburg → <b>buyer</b>, who should have had its own insurance (p. 161).<br>
+<b>DAP Hamburg Port</b>: strike, no unloading → <b>buyer</b> (risk and demurrage) (p. 165).<br>
+<b>DAP Madrid</b>: vaccines held 48 h at customs before arrival → <b>seller</b> (p. 173).<br>
+<b>DDP Montreal</b>: new environmental certification → <b>seller</b> (fee and storage) (p. 169).</div>
+<div class="trap"><b>Traps.</b> In CIF and CPT, the seller pays to destination but risk passes early. CIF = minimum insurance, CPT = no insurance. Under DAP the buyer unloads and clears import; under DDP the seller clears import. P. 171 says "ship's rail" (old Incoterms); in 2020 it is "on board".</div>`},
+
+5:{t:"Conflict of jurisdiction and conflict of laws",h:`
+<p class="lead">Two separate questions in every cross-border dispute: <b>which court?</b> (jurisdiction) and <b>which law?</b> (conflict of laws). A competent court does not necessarily apply its own law.</p>
+<h3>Jurisdiction: Brussels I bis (p. 180-183)</h3>
+<ul>
+<li><b>Scope</b>: proceedings from <b>10 January 2015</b>; civil and commercial matters. <b>Excluded</b>: revenue, customs, administrative, <b>arbitration</b>, insolvency, succession, social security, some family law.</li>
+<li><b>Art. 4</b>: sue the defendant in the courts of its <b>domicile</b> (for a company: statutory seat, central administration or principal place of business).</li>
+<li><b>Art. 7(1)</b>: contract → place of performance. Sale = place of <b>delivery</b>; services = where they are <b>provided</b>. <b>Art. 7(2)</b>: tort → place of the harmful event.</li>
+<li><b>Art. 25</b>: choice-of-court agreements.</li>
+</ul>
+<div class="case">Alpha (FR) / Beta (DE), software integrated in Belgium → <b>French</b> (Art. 4) and <b>Belgian</b> (Art. 7(1)) courts (p. 185).<br>Ceramica (IT) / Distribuciones (ES), delivery in Portugal → <b>Italy</b> and <b>Portugal</b> (p. 187).</div>
+<div class="case"><b>Corman-Collins v La Maison du Whisky (CJEU, 19 Dec 2013)</b>: a distribution agreement = <b>provision of services</b> (long-term cooperation, promotion, stock). Place of performance: the state where the distributor carries out its main activity (p. 188).</div>
+<h3>Other instruments</h3>
+<ul>
+<li><b>Hague Convention 2005</b> (choice of court, 32 states incl. EU, UK, Singapore): the chosen court has jurisdiction, others must <b>decline</b>; the judgment is recognised save public policy, fraud or lack of notice (p. 189).</li>
+<li><b>New York Convention 1958</b>: <b>arbitral</b> awards.</li>
+<li><b>Forum non conveniens</b> (common law): a court may decline if another forum is clearly more appropriate (p. 190).</li>
+</ul>
+<div class="case"><b>Spiliada (House of Lords, 1987)</b>: 1) the defendant shows another forum is <b>clearly more appropriate</b>; 2) the claimant must then show substantial justice would not be done there. Result: British Columbia (loading, witnesses, Canadian law) (p. 191).</div>
+<h3>Applicable law: Rome I and Rome II (p. 192-199)</h3>
+<p>Principle: <b>party autonomy</b>. Without a choice, connecting factors apply. <b>Rome I</b> = contracts concluded from <b>17 December 2009</b> (before: 1980 Rome Convention); applies whenever an EU court is seised, even if the law designated is a non-EU law. <b>Rome II</b> = non-contractual obligations.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Contract (no choice)</th><th>Applicable law</th></tr></thead><tbody>
+<tr><td>Sale of goods, 4(1)(a)</td><td><b>Seller's</b> habitual residence</td></tr>
+<tr><td>Services, 4(1)(b)</td><td><b>Service provider's</b> residence</td></tr>
+<tr><td>Franchise & distribution, 4(1)(f)</td><td><b>Franchisee's / distributor's</b> residence</td></tr>
+<tr><td>Real estate</td><td>Where the property is</td></tr>
+<tr><td>Consumer</td><td>Consumer's residence (if the professional targets that country)</td></tr>
+<tr><td>Others</td><td>Residence of the party performing the <b>characteristic performance</b></td></tr>
+</tbody></table></div>
+<div class="case">TechnoGmbH (DE) sells robots to RoboSARL (FR), French court → <b>German law</b> (p. 197). ElectroTech (DE) / DistriNord (IT), Italian court → <b>Italian law</b> (p. 199).<br><b>CA Paris, 11 March 2021, Lorgeril v Divin Paradis</b>: abrupt termination is contractual (Granarolo); Art. L.442-6 is <b>not an overriding mandatory rule</b> (Unamar, strict reading); Rome I 4(1)(b) → <b>Québec law</b> (p. 200).</div>
+<h3>Hague Convention 1955 (p. 201-202)</h3>
+<p>Sales of tangible movables between states party (France, Belgium, Italy…), takes priority over Rome I (Art. 25). Free choice; failing that, the <b>seller's</b> law, unless the order was received in the buyer's country → buyer's law. It designates a law but creates no substantive rules; if French law applies, the CISG may apply.</p>
+<h3>Limits and vocabulary (p. 206-209)</h3>
+<ul><li><b>Public policy</b> and <b>overriding mandatory provisions</b> (lois de police) can set aside a choice that breaks fundamental principles of the forum.</li>
+<li><b>Forum shopping</b>: picking the most favourable court. <b>Lis pendens</b>: two courts do not hear the same case at once.</li></ul>
+<div class="case"><b>German seller / Brazilian buyer, silent contract (p. 207).</b> German courts (seller's domicile) or Brazilian courts (buyer, delivery); <b>CISG</b> applies (both signatories); risk of parallel proceedings. Lesson: always draft both clauses (p. 208).</div>
+<div class="trap"><b>Traps.</b> Brussels I bis = court, Rome I = law. The claimant's domicile is not a criterion. Distribution = services (Corman-Collins). P. 203 says the court applies its own law; p. 192 and 204 say the opposite: follow p. 192/204.</div>`},
+
+6:{t:"Dispute resolution",h:`
+<p class="lead">Three routes: the judge (litigation), the arbitrator (arbitration), the mediator (mediation). The choice depends on confidentiality, cost, time, enforceability and the relationship.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Feature</th><th>Litigation</th><th>Arbitration</th><th>Mediation</th></tr></thead><tbody>
+<tr><td>Forum</td><td>Public courts</td><td>Private arbitral tribunal</td><td>Facilitated discussion</td></tr>
+<tr><td>Decision-maker</td><td>Judge or jury</td><td>Arbitrator(s)</td><td>The parties</td></tr>
+<tr><td>Outcome</td><td>Binding judgment</td><td>Binding award</td><td>Non-binding until signed</td></tr>
+<tr><td>Confidentiality</td><td><b>Public</b></td><td>Confidential</td><td>Confidential</td></tr>
+<tr><td>Timeline</td><td>Years</td><td>Months to 1-2 years</td><td>Weeks to months</td></tr>
+<tr><td>Cost</td><td>High</td><td>High</td><td>Low to moderate</td></tr>
+<tr><td>Enforceability</td><td>Domestic courts</td><td>International (New York 1958)</td><td>As a contract once signed</td></tr>
+<tr><td>Relationship</td><td>Often destroyed</td><td>Somewhat adversarial</td><td>Can be preserved</td></tr>
+</tbody></table></div>
+<h3>Litigation (p. 213-215)</h3>
+<p><b>Pros</b>: enforceable judgment, precedent, discovery, appeal. <b>Cons</b>: cost and time, damaged relationships, public exposure, unpredictable (juries). Example: <b>Apple v Samsung</b>, over 50 lawsuits in more than 10 countries since 2011.</p>
+<h3>Arbitration (p. 217-229)</h3>
+<p><b>Consensual</b>: a clause is needed. Confidential, flexible procedure, expert arbitrators, awards recognised abroad. <b>New York Convention (1958)</b>: 170+ countries, few grounds for refusal.</p>
+<p><b>Court intervention</b> (p. 219): invalid agreement, lack of due process, arbitrators exceeding powers, irregular tribunal, <b>public policy</b>, non-arbitrable subject. <b>Yukos v Russia (2014)</b>: partly annulled by Dutch courts for lack of jurisdiction (Energy Charter Treaty). <b>Westacre v Jugoimport (1999)</b>: enforcement refused in England, contract tainted by bribery (public policy).</p>
+<p><b>Clause</b> (p. 221-222): scope ("any dispute arising out of or in connection with"), rules (ICC, LCIA, AAA or ad hoc), number of arbitrators (1 = faster, cheaper; 3 = complex cases), <b>seat</b>, language.</p>
+<p><b>The seat</b> (p. 223) sets the procedural law, the supervising court (setting aside) and affects enforcement. Choose a neutral, stable seat.</p>
+<div class="case"><b>Model clause (p. 5, reconstructed)</b>: "Any dispute arising out of or in connection with this contract shall be finally settled under the Rules of Arbitration of the ICC by one arbitrator… The seat of arbitration shall be Paris, France. The language of the arbitration shall be English."</div>
+<div class="case"><b>Dow v PIC</b> (ICC Paris, 2009-2012): $17.4bn K-Dow JV cancelled, Dow awarded $2.16bn. <b>BP v Rosneft</b> (LCIA London, 2012): BP in breach of a shareholders' agreement. Arbitration costs: 1-10% of the amount at stake.<br><b>Occidental v Ecuador</b> (<b>ICSID</b>, US-Ecuador BIT): concession terminated in 2006, $1.77bn awarded in 2012, later reduced to $1.06bn.<br><b>French company v Singaporean distributor</b>: ICC clause, seat Paris, one arbitrator, English, French law → 9 months instead of 3+ years, confidentiality, luxury-sector expert, enforcement in Singapore via New York (p. 228-229).</div>
+<h3>Mediation (p. 230-235)</h3>
+<p>Voluntary, focused on <b>interests</b> (not positions), facilitated by a neutral third party, <b>non-binding</b> until signed. The mediator does not decide: they reframe, clarify and help build options. <b>Pros</b>: relationship, speed, cost, creativity, confidentiality, control. <b>Cons</b>: no guaranteed outcome, needs good faith, no precedent, power imbalances, limited discovery.</p>
+<p><b>Multi-tier clause</b> (p. 235): senior-management negotiation (within 15 days) → ICC mediation in Geneva (after 30 days) → ICC arbitration, three arbitrators, seat Geneva, Swiss law (if no settlement within 60 days).</p>
+<div class="trap"><b>Quiz p. 238-239.</b> Public judgment = litigation. Main advantage of arbitration = international enforceability (New York 1958). Mediator's role = facilitate, not decide. Note: ICSID = investment disputes under a BIT.</div>`},
+
+7:{t:"Market entry and foreign business structures",h:`
+<p class="lead">The legal structure sets three things: <b>liability</b>, <b>control</b> and <b>taxation</b>. Cost, compliance and local adaptation also count (p. 242-243).</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Strategy</th><th>Control</th><th>Cost</th><th>Key risk</th><th>Examples</th></tr></thead><tbody>
+<tr><td>Exporting (direct or via agents and distributors)</td><td>Low</td><td>Low</td><td>Product liability, distributor disputes</td><td>Coca-Cola (bottlers), HP, Dell</td></tr>
+<tr><td>Licensing (IP for royalties)</td><td>Low</td><td>Low</td><td><b>IP</b> misuse, future competitors</td><td>Disney, Microsoft, Calvin Klein, Ralph Lauren</td></tr>
+<tr><td>Franchising (full system)</td><td>Medium</td><td>Medium</td><td>Franchise law compliance</td><td>McDonald's, Subway, Starbucks</td></tr>
+<tr><td>Joint venture</td><td>Shared</td><td>Medium</td><td>Governance, partner conflicts</td><td>Toyota-FAW, Danone-Wahaha, BMW-Brilliance</td></tr>
+<tr><td>FDI (branch or subsidiary)</td><td>High</td><td>High</td><td>Regulatory complexity, exposure</td><td>HSBC (branches), Toyota, Apple (subsidiaries)</td></tr>
+<tr><td>Mergers & acquisitions</td><td>High</td><td>High</td><td><b>Due diligence</b> failures, hidden liabilities</td><td>Walmart-Asda (1999), Tencent-Supercell (2016), Uber-Grab (2018)</td></tr>
+<tr><td>E-commerce</td><td>High</td><td>Low</td><td><b>Data protection</b> (GDPR, CCPA)</td><td>Shein, Netflix, Spotify</td></tr>
+</tbody></table></div>
+<h3>Franchise disclosure rules (p. 249)</h3>
+<p><b>USA</b>: FTC Franchise Rule, disclosure document with <b>23 items</b>. <b>France</b>: <b>Loi Doubin (1986)</b>, pre-contract disclosure document given at least <b>20 days</b> before signing.</p>
+<h3>Branch or subsidiary? (p. 254)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Criterion</th><th>Branch</th><th>Wholly owned subsidiary</th></tr></thead><tbody>
+<tr><td>Legal personality</td><td><b>No</b>, extension of the parent</td><td><b>Yes</b>, incorporated under local law</td></tr>
+<tr><td>Liability</td><td>Parent liable for <b>all</b> debts</td><td>Limited to the subsidiary's <b>capital</b></td></tr>
+<tr><td>Tax</td><td>With the parent (permanent establishment)</td><td>Taxed locally</td></tr>
+<tr><td>Accounts</td><td>Consolidated with the parent</td><td>Separate statements</td></tr>
+<tr><td>Profit repatriation</td><td>Direct, no dividends</td><td>Dividends and withholding tax</td></tr>
+<tr><td>Best use</td><td>Early entry, testing, low risk</td><td>Long-term investment, risk separation</td></tr>
+</tbody></table></div>
+<h3>Compliance (p. 261-263)</h3>
+<ul>
+<li><b>Foreign investment restrictions</b> in sensitive sectors (telecoms, media, defence, finance).</li>
+<li><b>Local labour law</b>, <b>territorial IP</b> (register early; many first-to-file countries).</li>
+<li><b>Tax treaties</b>: prevent double taxation, reduce withholding (dividends, interest, royalties), define permanent establishment, provide information exchange and MAP.</li>
+<li><b>Transfer pricing</b>: <i>arm's length</i> prices. <b>Data</b>: GDPR, LGPD (Brazil).</li>
+<li><b>Permanent establishment</b>: fixed place (office, factory, mine), <b>dependent agent</b> habitually concluding contracts, construction site over 6-12 months → taxable in that country.</li>
+</ul>
+<div class="case"><b>Evolutions (p. 264).</b> Starbucks in China: JV then 100% subsidiary. Netflix: pure digital, then local content. Coca-Cola: export, licences to bottlers, then acquisitions.<br><b>Legal Fit Challenge (p. 265, reconstructed answer p. 5)</b>: US fintech going to India or Brazil. JV = partner access and network; subsidiary = control of IP and operations; franchise = low capital; branch = continuity with the parent. It all depends on financial licences, foreign investment limits and the parent's liability.</div>
+<div class="trap"><b>Traps.</b> Branch = no legal personality, parent liable for everything. 23 items (FTC) ≠ 20 days (Doubin). Licensing = IP risk; e-commerce = data risk.</div>`},
+
+8:{t:"Ethics, compliance and anti-corruption",h:`
+<p class="lead">Ethics means doing what is right; compliance means doing what is required. Both protect reputation. Example: <b>Siemens (2008)</b>, $1.6bn in penalties.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Aspect</th><th>Ethics</th><th>Compliance</th></tr></thead><tbody>
+<tr><td>Nature</td><td>Voluntary values</td><td>Mandatory rules</td></tr>
+<tr><td>Motivation</td><td>Integrity, trust</td><td>Avoiding penalties</td></tr>
+<tr><td>Guided by</td><td>Corporate culture</td><td>Laws, regulations, policies</td></tr>
+<tr><td>Example</td><td>Paying a living wage</td><td>Meeting minimum wage</td></tr>
+</tbody></table></div>
+<p>Examples (p. 270-271): Patagonia, Ben & Jerry's (ethics); Google (€4.3bn EU fine, 2018), Volkswagen (Dieselgate, 2015); L'Oréal (global training).</p>
+<h3>CSR and non-financial reporting (p. 273-275)</h3>
+<p><b>Directive 2014/95/EU</b>: mandatory Non-Financial Performance Statement (NFPS). Listed companies: turnover over <b>€40M</b> and at least <b>500 employees</b>. Non-listed: over <b>€100M</b> (turnover or assets) and at least 500 employees. Content: social, environmental, societal and ethical impacts → risks, policies, <b>KPIs</b>. Risk categories: environment, social, corruption, human rights.</p>
+<h3>Forms of corruption (p. 277)</h3>
+<p>Abuse of entrusted power for private gain: <b>bribery</b>, <b>facilitation (grease) payments</b>, <b>kickbacks</b>, <b>conflicts of interest</b>.</p>
+<h3>The three laws</h3>
+<div class="scroll"><table class="stack"><thead><tr><th></th><th>FCPA (US, 1977)</th><th>UK Bribery Act (2010)</th><th>Loi Sapin II (FR, 2016)</th></tr></thead><tbody>
+<tr><td>Target</td><td>Bribery of <b>foreign public officials</b> + books and records</td><td>Public <b>and</b> private; giving, receiving, bribing a foreign official, <b>failure to prevent</b></td><td>Bribery, <b>influence peddling</b>, conflicts of interest, illicit enrichment</td></tr>
+<tr><td>Facilitation payments</td><td>Limited exception (discouraged)</td><td><b>Prohibited, no exception</b></td><td>Prohibited</td></tr>
+<tr><td>Compliance programme</td><td>Not mandatory, mitigates penalties</td><td>"<b>Adequate procedures</b>" defence</td><td><b>Mandatory, 8 pillars</b></td></tr>
+<tr><td>Enforcer</td><td><b>DOJ</b> (criminal) + <b>SEC</b> (civil)</td><td><b>SFO</b></td><td><b>AFA</b> (sanctions up to €1M)</td></tr>
+<tr><td>Reach</td><td>US persons, subsidiaries, US-listed issuers, foreigners on US soil</td><td>Any business operating in or from the UK</td><td>French companies, foreign subsidiaries, foreign companies in France</td></tr>
+</tbody></table></div>
+<p><b>Sapin II's 8 pillars</b> (p. 284): code of conduct, whistleblowing system, risk mapping, third-party due diligence, accounting controls, training, disciplinary regime, monitoring and evaluation.</p>
+<h3>Landmark cases</h3>
+<ul>
+<li><b>Walmart Mexico</b>: bribes for construction permits (FCPA).</li>
+<li><b>Alstom (2014)</b>: fake "consultants", record <b>$772M</b> fine; Frédéric Pierucci and <i>The American Trap</i> → debate on extraterritoriality that led to Sapin II.</li>
+<li><b>Rolls-Royce (2017)</b>: <b>DPA</b> with the SFO, <b>£671M</b>.</li>
+<li><b>Airbus (2020)</b>: <b>CJIP</b> (French DPA), <b>€3.6bn</b> combined across France, the UK and the US, 3 years of AFA monitoring.</li>
+</ul>
+<h3>The 4 case studies (p. 287-294)</h3>
+<div class="case"><b>€50 "small gift" at customs</b>: banned under the UKBA and Sapin II, risky under the FCPA → <b>refuse and escalate</b>.<br><b>Business development agent</b> who used part of his commission for bribes: <b>both are responsible</b> if due diligence was inadequate → background checks, anti-bribery clauses, payment monitoring.<br><b>Luxury Paris trip</b> for a government official before a bid: almost certainly a bribe. Hospitality must be proportionate, recorded and pre-approved.<br><b>Sidelined whistleblower</b>: retaliation is prohibited → protect identity, investigate impartially, restore the role.</div>
+<h3>International frameworks and effective programmes (p. 296-297)</h3>
+<p><b>OECD Convention (1997)</b>: 44 countries, bribery of foreign officials, peer review. <b>UNCAC (2003)</b>: 188 countries, public and private, asset recovery. Effective programme: tone from the top, risk assessment, code, training, whistleblowing, monitoring, continuous improvement.</p>
+<div class="trap"><b>Slide quiz (p. 4).</b> Ethics = applying moral principles to decisions. The FCPA mainly targets bribes to foreign public officials. Pairs to remember: DPA/SFO = Rolls-Royce; CJIP/AFA = Airbus; DOJ/SEC = FCPA.</div>`},
+
+9:{t:"Competition law and trade restrictions",h:`
+<p class="lead">What is at stake: EU fines up to <b>10% of global turnover</b>, prison for executives in the US, blocked deals, supply chains frozen by sanctions (p. 302).</p>
+<h3>Four core rules (p. 304)</h3>
+<ul>
+<li><b>Cartels</b>: price fixing, bid rigging, market or customer allocation. <b>Per se illegal.</b></li>
+<li><b>Abuse of dominance</b>: predatory or excessive pricing, exclusion, refusal to deal.</li>
+<li><b>Anticompetitive agreements</b>, vertical and horizontal: resale price maintenance, territorial restrictions, exclusive dealing.</li>
+<li><b>Merger control</b>: mandatory notification above turnover thresholds.</li>
+</ul>
+<div class="scroll"><table class="stack"><thead><tr><th></th><th>European Union</th><th>United States</th></tr></thead><tbody>
+<tr><td>Law</td><td><b>Arts 101-102 TFEU</b></td><td>Sherman Act, Clayton Act, FTC Act</td></tr>
+<tr><td>Analysis</td><td>Anticompetitive object or effect; intent matters little</td><td>Intent and effects; rule of reason for many vertical restraints</td></tr>
+<tr><td>Dominance</td><td>Stricter, no intent to harm needed</td><td>Monopoly power + exclusionary conduct + intent</td></tr>
+<tr><td>Enforcement</td><td>Administrative fines (10%), leniency programme</td><td>DOJ criminal cases (jail), FTC civil, private actions with <b>treble damages</b></td></tr>
+</tbody></table></div>
+<div class="case"><b>Air cargo cartel (1999-2006)</b>: fuel and security surcharges coordinated <b>without a written agreement</b> → over $1.8bn in fines. Informal coordination is as illegal as a contract (p. 306).</div>
+<h3>Red flags (p. 307)</h3>
+<p>Discussing prices, margins or costs with competitors, even casually at a trade show; gentlemen's agreements; sharing future plans; trade meetings with no agenda or minutes. Golden rule: say nothing you would not want on a newspaper's front page.</p>
+<h3>Abuse of dominance (p. 308)</h3>
+<p><b>Predatory pricing</b> (below cost to eliminate rivals, then raise prices); <b>margin squeeze</b> (insufficient margin left for downstream rivals); <b>refusal to supply</b> an essential input without justification; <b>loyalty rebates</b>; <b>exclusivity requirements</b>.</p>
+<h3>Vertical agreements and mergers (p. 309-311)</h3>
+<ul>
+<li><b>Resale price maintenance (minimum or fixed)</b> = hardcore restriction; maximum or recommended prices may be allowed with safeguards.</li>
+<li>Absolute territorial protection is prohibited; selective distribution must be justified and applied uniformly; MFN clauses and online restrictions are scrutinised.</li>
+<li><b>Standstill obligation</b>: no closing before clearance (gun-jumping risk). Remedies: divestitures, behavioural commitments, prohibition.</li>
+</ul>
+<div class="case"><b>Ryanair / Aer Lingus (2013)</b>: third attempt, <b>prohibited</b> by the Commission (near-monopoly on Irish routes, insufficient remedies). IAG later acquired Aer Lingus.</div>
+<h3>Export controls (p. 313-316)</h3>
+<p><b>Dual-use items</b> (civil and military). Regimes: EU Dual-Use Regulation, <b>EAR</b> (US commercial items), <b>ITAR</b> (defence). Controls cover electronic transfers and know-how (<b>deemed export</b>: disclosure to a foreign national in your own country). <b>Controls travel with the product</b>, re-exports included.</p>
+<ol class="steps"><li>Classify the item (ECCN or EU list)</li><li>Check the destination</li><li>Screen end-user and end-use</li><li>Licence or exception</li></ol>
+<div class="case"><b>Pressure sensors → Turkey → Russian refinery (p. 315-316)</b>: classify the sensors, screen every party (EU, US, UN), verify end-use, add no re-export clauses, end-use certificates and audit rights. With sanctions on the Russian energy sector since 2022, the deal likely needs authorisation or is prohibited.</div>
+<h3>Sanctions (p. 317-319)</h3>
+<p><b>Types</b>: comprehensive (Iran, North Korea, Syria, Cuba), targeted (persons, entities, vessels), sectoral (Russian energy, defence, finance). <b>Authorities</b>: <b>OFAC</b> (US), EU Council, <b>OFSI</b> (UK), UN Security Council.</p>
+<ul><li><b>50% rule</b> (US): an entity 50% or more owned by a sanctioned person is itself sanctioned.</li>
+<li><b>Strict liability</b> (US): "I didn't know" is not a defence.</li>
+<li>A <b>sanctioned bank</b> in the payment chain can make the whole transaction prohibited.</li>
+<li>Russia since 2022: banks removed from SWIFT, technology bans, oil price cap, secondary sanctions risk.</li></ul>
+<p><b>Other barriers</b> (p. 320): tariffs, <b>quotas</b> (volume), technical barriers (standards), <b>embargoes</b>. <b>Useful clauses</b> (p. 323): information firewalls in JVs, export and sanctions warranties, <b>change-of-law clause</b>.</p>
+<div class="trap"><b>Slide quiz (p. 4).</b> A cartel practice = sharing future prices with competitors (mergers fall under merger control; RPM is vertical). <b>Not</b> an abuse: contributing to industry standards.</div>`}
+};
+
 {
 const SN={1:"S1 · Sources & systèmes",2:"S2 · Contrats",3:"S3 · CISG",4:"S4 · Incoterms",5:"S5 · Compétence & loi",6:"S6 · Litiges",7:"S7 · Implantation",8:"S8 · Éthique & corruption",9:"S9 · Concurrence & sanctions"};
 const SRC={s:"Corrigé du support",d:"Réponse reconstituée (dossier)",w:"Rédigée d'après le cours"};
@@ -339,7 +1016,7 @@ function show(){const it=run.list[run.at],q=Q[it.i],ex=run.mode==="exam",done=it
  $("card").innerHTML=`<div class="meta"><span class="tag r">${SN[q[0]]}</span><span class="tag">${q[1]==="c"?"Cas pratique":"Connaissance"}</span><span>Question ${run.at+1} / ${n}</span>${ex?`<span style="margin-left:auto">⏱ <span class="timer" id="tm"></span></span>`:""}</div>
  <div class="bar"><i style="width:${(run.at+1)/n*100}%"></i></div>
  <p class="q">${esc(q[4])}</p><div class="opts">${opts}</div>
- <div class="fb ${done?"on":""}">${done?`<h3 class="${good?"y":"n"}">${good?"Juste.":"Pas tout à fait. La bonne réponse est "+cl+"."}</h3><p>${esc(q[6])}</p><p class="src">Page ${q[3]} du PDF · ${SRC[q[2]]}</p>`:""}</div>
+ <div class="fb ${done?"on":""}">${done?`<h3 class="${good?"y":"n"}">${good?"Juste.":"Pas tout à fait. La bonne réponse est "+cl+"."}</h3><p>${esc(q[6])}</p><p class="src">Page ${q[3]} du PDF · ${SRC[q[2]]} · <a href="#cours-s${q[0]}">Revoir la fiche ${SN[q[0]].split(" · ")[0]}</a></p>`:""}</div>
  <div class="nav"><button class="btn" id="prev" ${run.at?"":"disabled"}>← Précédente</button>
  ${ex?`<button class="btn" id="fin">Terminer et corriger</button>`:""}
  <button class="btn p" id="next">${run.at===n-1?"Voir le bilan":"Suivante →"}</button></div>`;
@@ -368,9 +1045,24 @@ function stats(){$("stats").innerHTML=Object.keys(SN).map(s=>{const ix=Q.map((q,
  return `<div class="sr"><span>${SN[s]}</span><span class="m"><i style="width:${ok/ix.length*100}%"></i></span><span>${ok}/${ix.length}</span></div>`}).join("")}
 $("reset").onclick=()=>{if($("reset").dataset.c){mem={};save();stats();info();$("reset").textContent="Effacer ma progression";delete $("reset").dataset.c}else{$("reset").dataset.c=1;$("reset").textContent="Confirmer l'effacement"}};
 
-document.addEventListener("keydown",e=>{if(!run||run.mode==="done"||/INPUT|TEXTAREA/.test(e.target.tagName))return;const k="1234".indexOf(e.key)>=0?"1234".indexOf(e.key):"abcd".indexOf(e.key.toLowerCase());
+document.addEventListener("keydown",e=>{if(!run||run.mode==="done"||!$("vc").hidden||/INPUT|TEXTAREA/.test(e.target.tagName))return;const k="1234".indexOf(e.key)>=0?"1234".indexOf(e.key):"abcd".indexOf(e.key.toLowerCase());
  if(k>=0&&e.key.length===1)pick(k);else if(e.key==="ArrowRight"){const b=$("next");b&&b.click()}else if(e.key==="ArrowLeft"){const b=$("prev");b&&!b.disabled&&b.click()}});
-stats();info();
+let lang="fr";try{lang=localStorage.getItem("lib-lang")||"fr"}catch(e){}
+document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem("lib-lang",lang)}catch(e){}route()});
+function fiche(s){const en=lang==="en",c=en?Object.assign({p:C[s].p},CE[s]):C[s];
+ document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));$("fiche").lang=en?"en":"fr";
+ $("cs").innerHTML=Object.keys(C).map(k=>`<button data-c="${k}" aria-pressed="${k==s}">${SN[k].split(" · ")[0]}</button>`).join("");
+ $("cs").querySelectorAll("button").forEach(b=>b.onclick=()=>{location.hash="cours-s"+b.dataset.c});
+ const pv=s>1?`<a class="btn" href="#cours-s${s-1}">← S${s-1}</a>`:"<span></span>",nx=s<9?`<a class="btn" href="#cours-s${+s+1}">S${+s+1} →</a>`:"<span></span>";
+ $("fiche").innerHTML=`<h2>${en?"Session":"Séance"} ${s} · ${c.t}</h2><p class="pg">${en?"PDF file":"Dossier PDF"} ${c.p}</p>${c.h}<div class="cnav">${pv}<button class="btn p" id="drill">${en?"Practise session "+s:"S'entraîner sur la séance "+s}</button>${nx}</div>`;
+ $("drill").onclick=()=>{sel=new Set([+s]);mode="train";document.querySelectorAll("[data-s]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.s==s));document.querySelectorAll("[data-mode]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.mode==="train"));info();location.hash="qcm";$("start").click()}}
+function route(){const h=location.hash.slice(1),m=/^cours(?:-s([1-9]))?$/.exec(h),isC=!!m;
+ $("vc").hidden=!isC;$("vq").hidden=isC;$("qset").hidden=isC;
+ $("tC").toggleAttribute("aria-current",isC);$("tQ").toggleAttribute("aria-current",!isC);
+ if(isC){$("tC").setAttribute("aria-current","page");fiche(m[1]||1);if(m[1])$("vc").scrollIntoView({block:"start"})}else $("tQ").setAttribute("aria-current","page")}
+addEventListener("hashchange",route);
+if(!location.hash)history.replaceState(null,"","#cours");
+route();stats();info();
 }
 </script>
 </body>

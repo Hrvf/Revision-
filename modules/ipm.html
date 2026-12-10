@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IPM entraînement final</title>
-<meta name="claude:search" content="Interactive revision trainer for an International Project Management final exam. The learner practises two-blank fill-in sentences, multiple-choice questions with explanations, randomly generated earned value, critical path, PERT and risk calculations, flashcards and a timed 60-minute mock exam. Deep blue header, white cards and a magenta accent, like a study workbook or quiz app.">
+<meta name="claude:search" content="Interactive revision trainer for an International Project Management final exam. The learner reads chapter-by-chapter course notes in French, English or both, practises fill-in sentences, multiple-choice questions with explanations, randomly generated earned value, critical path, PERT and risk calculations, flashcards and a timed 60-minute mock exam. Deep blue header, white cards and a magenta accent, like a study workbook or quiz app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -55,6 +55,7 @@ button{cursor:pointer}
 </header>
 <nav class="tabs" aria-label="Modules">
   <div class="wrap" role="tablist">
+    <button class="tab" role="tab" data-t="cours">Cours</button>
     <button class="tab" role="tab" data-t="completer">Phrases à trous</button>
     <button class="tab" role="tab" data-t="qcm">QCM</button>
     <button class="tab" role="tab" data-t="calculs">Calculs</button>
@@ -100,6 +101,680 @@ main{padding:20px 0 60px}
 .empty{color:var(--mute);text-align:center;padding:30px 10px}
 </style>
 <main class="wrap">
+
+<style>
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.toc a{border:1px solid var(--line);background:var(--panel);border-radius:22px;padding:8px 14px;font-size:14px;color:inherit;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.ch{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}
+.ch>summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:56px}
+.ch>summary::-webkit-details-marker{display:none}
+.ch>summary h2{font-size:20px}
+.ch>summary small{display:block;color:var(--mute);font-size:13px;font-family:"Red Hat Text";font-weight:400;margin-top:3px}
+.ch>summary::after{content:"+";font:700 24px "Red Hat Display";color:var(--acc);flex:none}
+.ch[open]>summary::after{content:"−"}
+.ch .in2{padding:0 18px 18px}
+.ch h3{font-size:17px;margin:18px 0 6px}
+.ch p,.ch li{font-size:16px}
+.ch ul{padding-left:1.2em;margin:6px 0}
+.ch li{margin:4px 0}
+.kw{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.kw span{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px 9px;font-size:14px}
+.trap{border-left:4px solid var(--acc);background:var(--bg);border-radius:0 10px 10px 0;padding:10px 14px;margin:12px 0;font-size:15px}
+.trap b{color:var(--acc)}
+.box{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}
+.go{margin-top:14px}
+.node{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(260px,100%);border:2px solid var(--ink);border-radius:6px;overflow:hidden;font-size:13px;text-align:center;margin:8px 0}
+.node span{border:1px solid var(--line);padding:6px 2px}
+.node .x{font-weight:700;color:var(--acc);font-size:16px}
+.gantt{display:grid;grid-template-columns:2.2em repeat(20,minmax(0,1fr));gap:2px;font-size:11px;margin:8px 0}
+.gantt i{height:14px;border-radius:3px;background:var(--acc)}
+.gantt b{font-weight:700}
+.gantt .o{background:transparent}
+#p-cours[data-l=fr] [lang=en],#p-cours[data-l=en] [lang=fr]{display:none}
+#p-cours[data-l=both] .in2>[lang]::before,#p-cours[data-l=both] .card>[lang]::before{display:inline-block;margin:14px 0 2px;font:700 12px "Red Hat Text";color:#fff;background:var(--blue);border-radius:6px;padding:2px 8px}
+#p-cours[data-l=both] .in2>[lang=fr]::before,#p-cours[data-l=both] .card>[lang=fr]::before{content:"Français"}
+#p-cours[data-l=both] .in2>[lang=en]::before,#p-cours[data-l=both] .card>[lang=en]::before{content:"English";background:var(--acc)}
+#p-cours[data-l=both] .in2>[lang=en],#p-cours[data-l=both] .card>[lang=en]{border-top:2px dashed var(--line);margin-top:18px}
+#p-cours[data-l=both] summary span[lang=en]{display:block;font-size:15px;color:var(--mute);margin-top:2px}
+</style>
+<section class="pane" id="p-cours" data-l="both">
+  <div class="chips" id="lang"><button class="chip" data-v="both" aria-pressed="true">Français + English</button><button class="chip" data-v="fr" aria-pressed="false">Français</button><button class="chip" data-v="en" aria-pressed="false">English</button></div>
+  <article class="card" style="margin-bottom:14px">
+    <div lang="fr"><h2 style="font-size:22px;margin-bottom:8px">L’examen en bref</h2>
+    <ul class="rules">
+      <li>Lundi 14 décembre, 14 h 30 (groupe I–Z), salle 1613. Durée 60 min, sur les ordinateurs de l’école.</li>
+      <li>QCM et réponses courtes, sans pénalité ni point partiel.</li>
+      <li>À apporter : pièce d’identité avec photo, identifiants KEDGE, calculatrice simple (sinon, en demander une au student center), stylos, crayon, règle et feuilles blanches.</li>
+      <li>D’après un camarade : des phrases à trous <b>à un seul mot</b>, pas d’Earned Value, et des questions de PERT comme « quelle est la marge totale ici ? ». Ce n’est pas une annonce officielle.</li>
+    </ul></div><div lang="en"><h2 style="font-size:22px;margin-bottom:8px">The exam at a glance</h2>
+    <ul class="rules">
+      <li>Monday 14 December, 2:30 pm (surnames I–Z), room 1613. 60 minutes on school computers.</li>
+      <li>MCQs and short answers. No negative marking, no partial credit.</li>
+      <li>Bring: photo ID, KEDGE login, a simple calculator (or borrow one from the student center), pens, pencil, ruler and blank sheets.</li>
+      <li>According to a classmate: <b>one-word</b> fill-in-the-blanks, no Earned Value, and PERT questions such as “what is the total margin here?”. This is not an official announcement.</li>
+    </ul></div>
+  </article>
+  <nav class="toc" aria-label="Chapitres">
+    <a href="#c1">1. Introduction</a><a href="#c2">2. Planning et scope</a><a href="#c3">3. Temps et Gantt</a><a href="#c4">4. PERT-MPM</a><a href="#c5">5. TRAL2</a><a href="#c6">6. Coûts</a><a href="#c7">7. Risque et contrats</a><a href="#c8">8. Communication</a><a href="#c9">9. Leadership et équipe</a><a href="#c10">10. Agile (facultatif)</a>
+  </nav>
+
+  <details class="ch" id="c1" open><summary><div><h2><span lang="fr">1. Introduction au project management</span><span lang="en">1. Introduction to project management</span></h2><small>Cours 1a · quiz 1a</small></div></summary><div class="in2">
+    <div lang="fr">
+    <h3>Qu’est-ce qu’un projet ?</h3>
+    <p>Un <b>project</b> est une entreprise <b>temporary</b> (temporaire) menée pour créer un produit, un service ou un résultat <b>unique</b>. Il a un début et une fin clairs, des livrables mesurables et consomme des ressources (temps, argent, matériel, personnes, machines). Les trois critères à retenir sont un objectif clair, quelque chose de nouveau, et un début et une fin.</p>
+    <p>Dans toute organisation, il n’existe que deux sortes de travail : les <b>projects</b> et les <b>ongoing operations</b> (opérations courantes et répétitives, comme la comptabilité ou la production).</p>
+    <h3>Projet, programme et portefeuille</h3>
+    <ul>
+      <li><b>Program</b> : plusieurs projets réunis, <b>open-ended</b> (sans fin définie). Exemple : le programme spatial de la NASA, avec Gemini et Apollo.</li>
+      <li><b>Portfolio</b> : au-dessus des programmes et des projets. Il se gère <b>globally</b> et a toujours une portée stratégique.</li>
+    </ul>
+    <h3>Les trois types d’organisation</h3>
+    <ul>
+      <li><b>Functional</b> : basée sur les opérations, hiérarchie forte, un seul supérieur par salarié, personnel groupé par spécialité. Très courante.</li>
+      <li><b>Projectized</b> : basée sur les projets, structure plate. Courante.</li>
+      <li><b>Matrix</b> : projets et opérations, avec un double lien vertical et horizontal. Rare.</li>
+    </ul>
+    <h3>Management et rôle du PM</h3>
+    <p>Le management se résume à <b>POLC</b> : Planning, Organizing, Leading, Controlling. Le PM porte la <b>full project accountability</b> (la responsabilité totale du projet).</p>
+    <ul>
+      <li><b>Hard skills</b> : estimating, scheduling, controlling, contracting.</li>
+      <li><b>Soft skills</b> : communicating, negotiating, leading, mentoring.</li>
+    </ul>
+    <p>Une <b>stakeholder</b> (partie prenante) est toute personne affectée <b>negatively or positively</b> par le projet : l’équipe, les clients, l’État, les riverains, l’environnement… Un projet réussi atteint ou dépasse leurs attentes.</p>
+    <h3>Cycle de vie du projet</h3>
+    <p>Dans sa version simple, c’est <b>Plan, Do, Review</b>. En détail :</p>
+    <ul>
+      <li><b>Conception</b> (l’idée) et <b>Definition</b> (le plan) forment le PLAN.</li>
+      <li><b>Initiation</b> (l’équipe) et <b>Implementation</b> (le travail) forment le DO.</li>
+      <li><b>Evaluation</b> (le bilan) forme le REVIEW.</li>
+    </ul>
+    <p>En conception, deux questions se posent : <i>Should you do it?</i> (les bénéfices dépassent-ils les coûts ?) et <i>Can you do it?</i> (est-ce faisable techniquement, avec assez de ressources ?).</p>
+    <p>Un projet se lance pour l’une de ces raisons : market demand, customer request, business need, technological advance ou legal requirements.</p>
+    <div class="trap"><b>Pièges.</b> Le cycle de vie du <i>produit</i> (exploitation, durée de vie) n’est pas celui du <i>projet</i>. La maintenance continue n’est pas une phase du projet. Le corrigé du 122 MCQ cite « concept, definition, development, handover and closure » : retiens les deux versions.</div>
+    <div class="kw"><span>temporary</span><span>unique</span><span>ongoing operations</span><span>open-ended</span><span>globally</span><span>stakeholder</span><span>accountability</span><span>cross-functional team</span></div>
+  </div>
+    <div lang="en"><h3>What is a project?</h3>
+    <p>A <b>project</b> is a <b>temporary</b> venture undertaken to create a <b>unique</b> product, service or result. It is a one-time event with a clear start and finish, measurable deliverables, and it uses resources (time, money, materials, people, machines). Remember: 1) clear objective, 2) new, 3) beginning and end.</p>
+    <p>In any organization, only two kinds of work exist: <b>projects</b> and <b>ongoing operations</b> (repetitive activities such as accounting or production).</p>
+    <h3>Project, program and portfolio</h3>
+    <ul>
+      <li><b>Program</b>: more than one project, and <b>open-ended</b>. Example: the NASA space program, with Gemini and Apollo.</li>
+      <li><b>Portfolio</b>: sits above programs and projects, is managed <b>globally</b> and always has strategic implications.</li>
+    </ul>
+    <h3>The three types of organization</h3>
+    <ul>
+      <li><b>Functional</b>: based on operations, strong hierarchy, one clear superior per employee, staff grouped by specialization. Very common.</li>
+      <li><b>Projectized</b>: based on projects, flat power structure. Common.</li>
+      <li><b>Matrix</b>: projects and operations, with vertical and horizontal lines. Rare.</li>
+    </ul>
+    <h3>Management and the PM’s role</h3>
+    <p>Management is <b>POLC</b>: Planning, Organizing, Leading, Controlling. The PM has <b>full project accountability</b>.</p>
+    <ul>
+      <li><b>Hard skills</b>: estimating, scheduling, controlling, contracting.</li>
+      <li><b>Soft skills</b>: communicating, negotiating, leading, mentoring.</li>
+    </ul>
+    <p>A <b>stakeholder</b> is anyone who will be <b>negatively or positively</b> affected by the project: team, customers, government, residents, environment… A successful project meets or exceeds their expectations.</p>
+    <h3>Project life cycle</h3>
+    <p>At its simplest: <b>Plan, Do, Review</b>. In detail:</p>
+    <ul>
+      <li><b>Conception</b> (the idea) and <b>Definition</b> (the plan) form PLAN.</li>
+      <li><b>Initiation</b> (the team) and <b>Implementation</b> (the work) form DO.</li>
+      <li><b>Evaluation</b> (the wrap-up) forms REVIEW.</li>
+    </ul>
+    <p>At conception, ask <i>Should you do it?</i> (do benefits outweigh costs?) and <i>Can you do it?</i> (is it technically feasible, with enough resources?).</p>
+    <p>Projects are initiated because of market demand, a customer request, a business need, a technological advance or legal requirements.</p>
+    <div class="trap"><b>Traps.</b> The <i>product</i> life cycle (operating cost, useful life) is not the <i>project</i> life cycle. Ongoing maintenance is not a project phase. The 122 MCQ key lists “concept, definition, development, handover and closure”: know both versions.</div></div>
+    
+  </div></details>
+
+  <details class="ch" id="c2"><summary><div><h2><span lang="fr">2. Planning et scope</span><span lang="en">2. Planning and scope</span></h2><small>Cours 1b · quiz 1b · Scope and Cost Exercises</small></div></summary><div class="in2">
+    <div lang="fr">
+    <h3>Pourquoi planifier</h3>
+    <p>Planifier permet de travailler seulement sur les <b>activities</b> nécessaires et de les faire <b>correctly</b> du premier coup, d’anticiper les <b>problems</b> avec une <b>preventative action</b>, et de faire les choses dans le bon ordre. À l’inverse, on tombe dans le cycle Plan, Do, Re-Do, Re-Plan… <i>Failing to plan is planning to fail.</i></p>
+    <h3>Le triangle de fer</h3>
+    <p>Il s’appelle aussi <b>triple constraint</b> ou <b>triangular trade-off</b>, avec scope, time et cost (et la qualité au centre). On peut avoir fast + good, good + cheap ou cheap + fast, mais jamais les trois à la fois.</p>
+    <h3>Les quatre quadrants</h3>
+    <ul>
+      <li><b>Traditional</b> : objectif et solution clairs.</li>
+      <li><b>Agile</b> : objectif clair, solution floue.</li>
+      <li><b>New Tech</b> : solution connue, objectif flou.</li>
+      <li><b>Extreme</b> : les deux flous.</li>
+    </ul>
+    <h3>Project charter</h3>
+    <p>C’est le document formel qui <b>brings the project into existence</b>. Il est court mais essentiel. Il nomme le PM et contient un bref business case. Le PM le rédige, et la personne habilitée à créer et financer le projet le signe : c’est le <b>sponsor</b>.</p>
+    <h3>Le scope</h3>
+    <p>Le scope est toujours le point de départ, jamais le coût. La raison la plus courante d’échec est une <b>poor scope definition</b> (l’histoire des aveugles et de l’éléphant). Il y a quatre problèmes classiques :</p>
+    <ul>
+      <li>des objectifs flous ;</li>
+      <li>des demandes implicites ;</li>
+      <li>un scope qui change en cours de projet ;</li>
+      <li>des objectifs impossibles.</li>
+    </ul>
+    <p>On liste les exigences, en précisant ce qui est inclus <i>et</i> exclu, puis on convertit les résultats tangibles en <b>deliverables</b>. Ils doivent être clear, concise, tangible et <b>measurable</b>.</p>
+    <h3>La WBS</h3>
+    <p>La <b>Work Breakdown Structure</b> convertit les livrables en morceaux de travail. Elle est l’élément le plus central du plan, car les coûts et les délais en dépendent. On décompose en sous-projets jusqu’au <b>work package</b>, le plus bas niveau de management que le PM doit gérer, selon le principe <i>divide and conquer</i>. Chaque work package est confié à une seule personne. Il existe d’autres structures (OBS, RBS, CBS, PBS), mais la WBS est la plus essentielle.</p>
+    <p>En résumé : le client a des exigences, le PM en tire les livrables, puis organise le travail avec la WBS.</p>
+    <div class="trap"><b>Pièges.</b> La WBS montre le <i>scope</i>, pas l’ordre des tâches. Faire construire la WBS par l’équipe crée l’adhésion (<b>buy-in</b>). Le business case appartient au sponsor, le plan de management est fait par le PM et l’équipe. Une projection faite à partir de tests pilotes est une <b>assumption</b>.</div>
+    <h3>Processus du scope (exercice 2)</h3>
+    <ul>
+      <li><b>Plan Scope Management</b> : définir comment le scope sera défini, validé et contrôlé.</li>
+      <li><b>Collect Requirements</b> : documenter les besoins des parties prenantes.</li>
+      <li><b>Define Scope</b> : décrire en détail les livrables.</li>
+      <li><b>Create WBS</b> : subdiviser sans montrer l’ordre.</li>
+      <li><b>Validate Scope</b> : formaliser l’acceptation des livrables.</li>
+      <li><b>Control Scope</b> : suivre le scope et gérer ses changements.</li>
+    </ul>
+    <div class="kw"><span>charter</span><span>deliverables</span><span>measurable</span><span>work package</span><span>breakdown</span><span>trade-off</span><span>scope creep</span><span>change control board</span></div>
+  </div>
+    <div lang="en"><h3>Why plan</h3>
+    <p>Planning ensures people only work on needed <b>activities</b> and do them <b>correctly</b> the first time, anticipate <b>problems</b> and take preventative <b>action</b>, and do things in the right order. Otherwise: Plan, Do, Re-Do, Re-Plan… <i>Failing to plan is planning to fail.</i></p>
+    <h3>The iron triangle</h3>
+    <p>Also called the <b>triple constraint</b> or <b>triangular trade-off</b>: scope, time and cost, with quality in the middle. You can have fast + good, good + cheap or cheap + fast, but never all three.</p>
+    <h3>The four quadrants</h3>
+    <ul>
+      <li><b>Traditional</b>: clear goal and clear solution.</li>
+      <li><b>Agile</b>: clear goal, unclear solution.</li>
+      <li><b>New Tech</b>: clear solution, unclear goal.</li>
+      <li><b>Extreme</b>: both unclear.</li>
+    </ul>
+    <h3>Project charter</h3>
+    <p>The formal document that <b>brings the project into existence</b>. Small but essential. It names the PM and contains a brief business case. Written by the PM, signed by the person authorized to create and fund the project: the <b>sponsor</b>.</p>
+    <h3>Scope</h3>
+    <p>Scope is always the starting point, never cost. The most common reason projects fail is <b>poor scope definition</b> (the blind men and the elephant). Four common problems:</p>
+    <ul>
+      <li>unclear objectives;</li>
+      <li>unstated or implicit demands;</li>
+      <li>scope changes during the project;</li>
+      <li>impossible goals.</li>
+    </ul>
+    <p>List requirements, stating what is included <i>and</i> excluded, then turn tangible results into <b>deliverables</b>. They must be clear, concise, tangible and <b>measurable</b>.</p>
+    <h3>The WBS</h3>
+    <p>The <b>Work Breakdown Structure</b> converts deliverables into pieces of work. It is the most central item of the plan, since cost and timing depend on it. Break the project down into subprojects until the <b>work package</b>, the lowest level of management the PM needs to manage: <i>divide and conquer</i>. Each work package is assigned to one person. Other structures exist (OBS, RBS, CBS, PBS), but the WBS is the most essential.</p>
+    <p>In short: the customer has requirements, the PM derives deliverables, then organizes the work with the WBS.</p>
+    <div class="trap"><b>Traps.</b> The WBS shows <i>scope</i>, not task order. Having the team build the WBS creates <b>buy-in</b>. The sponsor owns the business case; the PM and team create the management plan. A projection from pilot tests is an <b>assumption</b>.</div>
+    <h3>Scope processes (exercise 2)</h3>
+    <ul>
+      <li><b>Plan Scope Management</b>: how scope will be defined, validated and controlled.</li>
+      <li><b>Collect Requirements</b>: document stakeholder needs.</li>
+      <li><b>Define Scope</b>: describe deliverables in detail.</li>
+      <li><b>Create WBS</b>: subdivide without showing sequence.</li>
+      <li><b>Validate Scope</b>: formalize acceptance of deliverables.</li>
+      <li><b>Control Scope</b>: monitor scope and manage changes.</li>
+    </ul></div>
+    
+  </div></details>
+
+  <details class="ch" id="c3"><summary><div><h2><span lang="fr">3. Gestion du temps et Gantt</span><span lang="en">3. Time management and Gantt</span></h2><small>Cours 2a · quiz 2a</small></div></summary><div class="in2">
+    <div lang="fr">
+    <p>On passe du QUOI (les livrables) au COMMENT (le planning). Le <b>scheduling</b> fixe le <b>timing</b> des activités nécessaires pour exécuter le <b>plan</b>. La gestion du temps comprend activity <b>sequencing</b>, duration estimating, schedule <b>development</b> et control.</p>
+    <h3>Les dépendances</h3>
+    <ul>
+      <li><b>Mandatory</b> (ou hard) : imposées par la nature du travail. Les murs avant le toit.</li>
+      <li><b>Discretionary</b> : choix de management, par habitude ou pour optimiser.</li>
+      <li><b>External</b> : viennent de l’extérieur du projet, comme une préférence du client.</li>
+    </ul>
+    <p>La relation la plus courante est <b>finish-to-start</b> : l’activité indépendante finit, puis la <b>dependent</b> commence. Il existe aussi start-to-start, finish-to-finish et start-to-finish.</p>
+    <h3>Lead et lag</h3>
+    <ul>
+      <li><b>Lead</b> : la 2<sup>e</sup> activité démarre alors que la 1<sup>re</sup> tourne encore, c’est un chevauchement. Exemple : peindre le rez-de-chaussée pendant que l’électricité de l’étage continue. On le note −.</li>
+      <li><b>Lag</b> : une attente entre la fin de la 1<sup>re</sup> et le début de la 2<sup>e</sup>. Exemple : laisser sécher la sous-couche. On le note +, comme dans FF+3.</li>
+    </ul>
+    <h3>Le Gantt</h3>
+    <p>Henry L. Gantt a créé ce <b>bar chart</b> dans les années 1910 pour illustrer les <b>schedules</b>. Chaque <b>rectangular</b> bar représente une <b>activity</b>, et sa <b>length</b> correspond au <b>time</b> estimé. On aligne les barres sur une échelle de temps horizontale, ce qui donne un escalier descendant.</p>
+    <ul>
+      <li><b>Avantages</b> : un <b>summary</b> clair de l’<b>analysis</b>, facile à suivre pour les subordonnés et pratique pour suivre l’avancement.</li>
+      <li><b>Limites</b> : erreurs difficiles à détecter, tâches critiques peu visibles et modifications pénibles.</li>
+    </ul>
+    <h3>Les concepts clés</h3>
+    <ul>
+      <li><b>Margin / float</b> : l’écart entre la date au plus tôt et la date au plus tard (au début comme à la fin, c’est le même).</li>
+      <li><b>Total margin</b> : le retard maximal du <b>start</b> d’une activité sans décaler la fin du projet.</li>
+      <li><b>Critical path</b> : le plus long chemin du réseau. Ses activités ne peuvent pas prendre de retard. Il y en a toujours au moins un.</li>
+    </ul>
+    <p>Les logiciels : MS Project, Primavera, ProjectLibre…</p>
+    <div class="kw"><span>timing/plan</span><span>sequencing</span><span>finish-to-start</span><span>lead</span><span>lag</span><span>bar chart</span><span>milestone</span><span>network path</span></div>
+  </div>
+    <div lang="en"><p>We move from WHAT (deliverables) to HOW (schedule). <b>Scheduling</b> determines the <b>timing</b> of the activities needed to execute the <b>plan</b>. Time management includes activity <b>sequencing</b>, duration estimating, schedule <b>development</b> and control.</p>
+    <h3>Dependencies</h3>
+    <ul>
+      <li><b>Mandatory</b> (hard): due to the nature of the work. Walls before the roof.</li>
+      <li><b>Discretionary</b>: management preference, habit or optimization.</li>
+      <li><b>External</b>: from outside the project, such as a client’s preference.</li>
+    </ul>
+    <p>The most common link is <b>finish-to-start</b>: the independent activity finishes, then the <b>dependent</b> one starts. Others: start-to-start, finish-to-finish, start-to-finish.</p>
+    <h3>Lead and lag</h3>
+    <ul>
+      <li><b>Lead</b>: the second activity starts while the first is still running, an overlap. Example: painting the ground floor while first-floor wiring continues. Written −.</li>
+      <li><b>Lag</b>: a wait between the end of the first and the start of the second. Example: letting the primer dry. Written +, as in FF+3.</li>
+    </ul>
+    <h3>The Gantt chart</h3>
+    <p>Henry L. Gantt developed this <b>bar chart</b> in the 1910s to illustrate project <b>schedules</b>. Each <b>rectangular</b> bar is one <b>activity</b>; its <b>length</b> is the estimated <b>time</b>. Bars sit on a horizontal time scale, forming a descending stair-step.</p>
+    <ul>
+      <li><b>Benefits</b>: a clear <b>summary</b> of the project <b>analysis</b>, easy for subordinates to use, convenient for monitoring progress.</li>
+      <li><b>Limits</b>: errors are hard to detect, critical tasks are hard to see, changes are painful.</li>
+    </ul>
+    <h3>Key concepts</h3>
+    <ul>
+      <li><b>Margin / float</b>: the gap between the earliest and latest date (start or finish, both are the same).</li>
+      <li><b>Total margin</b>: the maximum delay of an activity’s <b>start</b> without affecting project duration.</li>
+      <li><b>Critical path</b>: the longest path through the network. Its activities cannot be delayed. There is always at least one.</li>
+    </ul>
+    <p>Software: MS Project, Primavera, ProjectLibre…</p></div>
+    
+  </div></details>
+
+  <details class="ch" id="c4"><summary><div><h2><span lang="fr">4. PERT-MPM, chemin critique et marges</span><span lang="en">4. PERT-MPM, critical path and margins</span></h2><small>Exemple Projet Ω (O. Marty) · problème PERT-MPM · priorité examen</small></div></summary><div class="in2">
+    <div lang="fr">
+    <h3>Histoire</h3>
+    <p>Le <b>PERT</b> a été créé par l’US Navy en 1957 pour le projet Polaris, qu’il a fait passer de 7 à 5 ans. La <b>MPM</b> (méthode des potentiels Métra) a été créée par Bernard Roy en 1958, pour le paquebot France et la première centrale nucléaire française.</p>
+    <ul>
+      <li><b>MPM = activity-on-the-node (AoN)</b> : l’activité est dans un nœud, les flèches donnent l’ordre. C’est le format de MS Project et de Primavera, et celui du cours.</li>
+      <li><b>PERT = activity-on-the-arc (AoA)</b> : l’activité est sur la flèche. Le mot « PERT » est devenu générique.</li>
+    </ul>
+    <h3>Le nœud 3 × 3</h3>
+    <div class="node"><span>ES</span><span>durée</span><span>EF</span><span>marge libre</span><span class="x">X</span><span>marge totale</span><span>LS</span><span>drag</span><span>LF</span></div>
+    <p class="hint">Ligne du haut : early start, duration, early finish. Ligne du bas : late start, critical path drag, late finish.</p>
+    
+    <h3>La méthode en 7 étapes</h3>
+    <ul>
+      <li><b>1. Dessiner le réseau</b> à partir des prédécesseurs, puis ajouter les durées.</li>
+      <li><b>2. Aller (forward pass)</b> : ES = 0 au départ, EF = ES + durée. Avec plusieurs prédécesseurs, ES = le <b>plus grand</b> EF. Le plus grand EF de tous donne la durée du projet.</li>
+      <li><b>3. Retour (backward pass)</b> : LF de la fin = durée du projet. LS = LF − durée. Avec plusieurs successeurs, LF = le <b>plus petit</b> LS.</li>
+      <li><b>4. Marge totale</b> : TM = LF − EF = LS − ES.</li>
+      <li><b>5. Chemin critique</b> : on suit les activités où TM = 0.</li>
+      <li><b>6. Marge libre</b> : le plus petit ES des successeurs − EF. Elle vaut presque toujours 0 ou la marge totale.</li>
+      <li><b>7. Drag</b> : pour une activité critique, le plus petit entre sa durée et la plus petite marge totale du chemin parallèle.</li>
+    </ul>
+    <h3>Exemple corrigé : le Projet Ω</h3>
+    <div class="scroll"><table class="data"><thead><tr><th>Task</th><th class="r">Dur.</th><th>Pred.</th><th class="r">ES</th><th class="r">EF</th><th class="r">LS</th><th class="r">LF</th><th class="r">TM</th><th class="r">FM</th></tr></thead><tbody>
+      <tr><td>A</td><td class="r">6</td><td>Start</td><td class="r">0</td><td class="r">6</td><td class="r">4</td><td class="r">10</td><td class="r">4</td><td class="r">0</td></tr>
+      <tr><td>B</td><td class="r">4</td><td>Start</td><td class="r">0</td><td class="r">4</td><td class="r">6</td><td class="r">10</td><td class="r">6</td><td class="r">6</td></tr>
+      <tr class="crit"><td>C</td><td class="r">10</td><td>Start</td><td class="r">0</td><td class="r">10</td><td class="r">0</td><td class="r">10</td><td class="r">0</td><td class="r">0</td></tr>
+      <tr><td>D</td><td class="r">3</td><td>A</td><td class="r">6</td><td class="r">9</td><td class="r">32</td><td class="r">35</td><td class="r">26</td><td class="r">0</td></tr>
+      <tr><td>E</td><td class="r">33</td><td>A</td><td class="r">6</td><td class="r">39</td><td class="r">10</td><td class="r">43</td><td class="r">4</td><td class="r">0</td></tr>
+      <tr><td>F</td><td class="r">20</td><td>B, C</td><td class="r">10</td><td class="r">30</td><td class="r">23</td><td class="r">43</td><td class="r">13</td><td class="r">9</td></tr>
+      <tr class="crit"><td>G</td><td class="r">19</td><td>B, C</td><td class="r">10</td><td class="r">29</td><td class="r">10</td><td class="r">29</td><td class="r">0</td><td class="r">0</td></tr>
+      <tr><td>H</td><td class="r">15</td><td>D</td><td class="r">9</td><td class="r">24</td><td class="r">35</td><td class="r">50</td><td class="r">26</td><td class="r">26</td></tr>
+      <tr><td>I</td><td class="r">7</td><td>E, F</td><td class="r">39</td><td class="r">46</td><td class="r">43</td><td class="r">50</td><td class="r">4</td><td class="r">4</td></tr>
+      <tr class="crit"><td>J</td><td class="r">21</td><td>G</td><td class="r">29</td><td class="r">50</td><td class="r">29</td><td class="r">50</td><td class="r">0</td><td class="r">0</td></tr>
+    </tbody></table></div>
+    
+    <ul>
+      <li>Le projet dure <b>50 jours</b>, avec le chemin critique <b>C–G–J</b>.</li>
+      <li>F commence à 10 et non à 4, car il attend le plus grand EF de B et C.</li>
+      <li>B a un LF de 10 et non de 23, car c’est le plus petit LS de ses successeurs (G à 10).</li>
+      <li>F est la seule activité dont la marge libre (9 = 39 − 30) diffère de 0 et de sa marge totale.</li>
+      <li><b>Drag</b> : le chemin parallèle le plus serré est A–E–I, avec une marge de 4. Le drag de C, G et J vaut donc 4, et on ne peut pas raccourcir le projet de plus de 4 jours sans toucher A, E ou I.</li>
+    </ul>
+    <h3>Réduire la durée d’un projet</h3>
+    <ul>
+      <li><b>Crashing</b> : raccourcir des activités critiques en ajoutant des ressources, en visant d’abord les plus gros drags. Dans le problème PERT-MPM, ce sont O (7) et B (6).</li>
+      <li><b>Fast tracking</b> : faire plus d’activités en parallèle. C’est peu adapté quand il y a beaucoup de dépendances avec des durées courtes, comme dans ce même problème.</li>
+    </ul>
+    <h3>Quand une activité prend du retard</h3>
+    <p>Si le retard est inférieur ou égal à sa marge totale, la durée du projet ne bouge pas. S’il la dépasse, le projet s’allonge de la différence, et le chemin critique peut changer. Dans le problème PERT-MPM, la spécification I prend 6 mois de retard : le projet passe de 30 à 31 mois. Le chemin critique change : il passait par A–B–D–F–G–H–L–N–O, il passe désormais par A–B–E–I–J–K–M–O.</p>
+    <h3>PERT à trois estimations</h3>
+    <p>Durée attendue = (O + 4M + P) / 6 · Écart-type = (P − O) / 6 · Variance = écart-type². Par exemple, avec O = 2, M = 5 et P = 8, on obtient une durée de 5 et une variance de 1.</p>
+    <div class="trap"><b>Pièges.</b> À l’aller, on prend le <b>max</b> des EF ; au retour, le <b>min</b> des LS. Ne confonds pas marge totale (le projet) et marge libre (la tâche suivante). Le chemin critique est le plus <i>long</i>, pas le plus court.</div></div>
+    <div lang="en"><h3>History</h3>
+    <p><b>PERT</b> was designed by the US Navy in 1957 for the Polaris project, cutting it from 7 to 5 years. <b>MPM</b> (Metra Potential Method) was developed by Bernard Roy in 1958 for the ocean liner France and France’s first nuclear plant.</p>
+    <ul>
+      <li><b>MPM = activity-on-the-node (AoN)</b>: activities in nodes, arrows give precedence. Default in MS Project and Primavera, and the format used in class.</li>
+      <li><b>PERT = activity-on-the-arc (AoA)</b>: activities on arrows. “PERT” has become the generic name.</li>
+    </ul>
+    <h3>The 3 × 3 node</h3>
+    <div class="node"><span>ES</span><span>duration</span><span>EF</span><span>free float</span><span class="x">X</span><span>total float</span><span>LS</span><span>drag</span><span>LF</span></div>
+    
+    <p>Top row: early start, duration, early finish. Middle: free float, task ID, total float. Bottom row: late start, critical path drag, late finish.</p>
+    <h3>The 7-step method</h3>
+    <ul>
+      <li><b>1. Draw the network</b> from the predecessors, then add durations.</li>
+      <li><b>2. Forward pass</b>: ES = 0 at the start, EF = ES + duration. With several predecessors, ES = the <b>largest</b> EF. The largest EF overall is the project duration.</li>
+      <li><b>3. Backward pass</b>: LF of the finish = project duration. LS = LF − duration. With several successors, LF = the <b>smallest</b> LS.</li>
+      <li><b>4. Total margin</b>: TM = LF − EF = LS − ES.</li>
+      <li><b>5. Critical path</b>: follow the activities with TM = 0.</li>
+      <li><b>6. Free margin</b>: smallest ES of the successors − EF. Usually 0 or equal to the total margin.</li>
+      <li><b>7. Drag</b>: for a critical activity, the smaller of its duration and the smallest total margin on the parallel path.</li>
+    </ul>
+    <h3>Worked example: Project Ω</h3>
+    
+    <div class="scroll"><table class="data"><thead><tr><th>Task</th><th class="r">Dur.</th><th>Pred.</th><th class="r">ES</th><th class="r">EF</th><th class="r">LS</th><th class="r">LF</th><th class="r">TM</th><th class="r">FM</th></tr></thead><tbody>
+      <tr><td>A</td><td class="r">6</td><td>Start</td><td class="r">0</td><td class="r">6</td><td class="r">4</td><td class="r">10</td><td class="r">4</td><td class="r">0</td></tr>
+      <tr><td>B</td><td class="r">4</td><td>Start</td><td class="r">0</td><td class="r">4</td><td class="r">6</td><td class="r">10</td><td class="r">6</td><td class="r">6</td></tr>
+      <tr class="crit"><td>C</td><td class="r">10</td><td>Start</td><td class="r">0</td><td class="r">10</td><td class="r">0</td><td class="r">10</td><td class="r">0</td><td class="r">0</td></tr>
+      <tr><td>D</td><td class="r">3</td><td>A</td><td class="r">6</td><td class="r">9</td><td class="r">32</td><td class="r">35</td><td class="r">26</td><td class="r">0</td></tr>
+      <tr><td>E</td><td class="r">33</td><td>A</td><td class="r">6</td><td class="r">39</td><td class="r">10</td><td class="r">43</td><td class="r">4</td><td class="r">0</td></tr>
+      <tr><td>F</td><td class="r">20</td><td>B, C</td><td class="r">10</td><td class="r">30</td><td class="r">23</td><td class="r">43</td><td class="r">13</td><td class="r">9</td></tr>
+      <tr class="crit"><td>G</td><td class="r">19</td><td>B, C</td><td class="r">10</td><td class="r">29</td><td class="r">10</td><td class="r">29</td><td class="r">0</td><td class="r">0</td></tr>
+      <tr><td>H</td><td class="r">15</td><td>D</td><td class="r">9</td><td class="r">24</td><td class="r">35</td><td class="r">50</td><td class="r">26</td><td class="r">26</td></tr>
+      <tr><td>I</td><td class="r">7</td><td>E, F</td><td class="r">39</td><td class="r">46</td><td class="r">43</td><td class="r">50</td><td class="r">4</td><td class="r">4</td></tr>
+      <tr class="crit"><td>J</td><td class="r">21</td><td>G</td><td class="r">29</td><td class="r">50</td><td class="r">29</td><td class="r">50</td><td class="r">0</td><td class="r">0</td></tr>
+    </tbody></table></div>
+    <p>The project lasts <b>50 days</b>; critical path <b>C–G–J</b>.</p>
+    <ul>
+      <li>F starts at 10, not 4: it waits for the largest EF of B and C.</li>
+      <li>B’s LF is 10, not 23: it is the smallest LS of its successors (G at 10).</li>
+      <li>F is the only task whose free margin (9 = 39 − 30) differs from both 0 and its total margin.</li>
+      <li><b>Drag</b>: the tightest parallel path is A–E–I, with a margin of 4. So C, G and J each have a drag of 4: the project cannot be cut by more than 4 days without touching A, E or I.</li>
+    </ul>
+    <h3>Shortening a project</h3>
+    <ul>
+      <li><b>Crashing</b>: shorten critical activities by adding resources, targeting the largest drags first. In the PERT-MPM problem, those are O (7) and B (6).</li>
+      <li><b>Fast tracking</b>: performing more activities in parallel. Not a good idea when there are many dependent activities with short durations, as in that problem.</li>
+    </ul>
+    <h3>When an activity is late</h3>
+    <p>If the delay is less than or equal to its total margin, the project duration does not change. If it exceeds it, the project grows by the difference, and the critical path may change. In the PERT-MPM problem, specification I is 6 months late: the project goes from 30 to 31 months, and the critical path moves from A–B–D–F–G–H–L–N–O to A–B–E–I–J–K–M–O.</p>
+    <h3>Three-point PERT</h3>
+    <p>Expected duration = (O + 4M + P) / 6 · Standard deviation = (P − O) / 6 · Variance = SD². For example, O = 2, M = 5 and P = 8 give a duration of 5 and a variance of 1.</p>
+    <div class="trap"><b>Traps.</b> Forward pass: take the <b>max</b> of the EFs. Backward pass: the <b>min</b> of the LSs. Do not mix up total margin (the project) and free margin (the next task). The critical path is the <i>longest</i> path, not the shortest.</div></div>
+    
+    <div class="go"><button class="b1" data-goto="calculs">S’entraîner sur les marges</button></div>
+  
+  </div></details>
+
+  <details class="ch" id="c5"><summary><div><h2><span lang="fr">5. Le cas TRAL2 (Gantt avec contraintes)</span><span lang="en">5. The TRAL2 case (Gantt with constraints)</span></h2><small>Semaine 2 · TRAL2 Case et grilles de solution</small></div></summary><div class="in2">
+    <div lang="fr">
+    <p>Une nouvelle ligne d’assemblage de camions à Itaborai, au Brésil : 175 M$ d’investissement (bâtiment 35 %, peinture 30 %, tôlerie et assemblage 25 %, autres 10 %). Quatre bâtiments, 15 tâches de A à O.</p>
+    <h3>Les contraintes</h3>
+    <ul>
+      <li>A puis B se font en premier et seules. N puis O se font en dernier et seules.</li>
+      <li>Une seule modification de bâtiment (C, D, E ou F) à la fois, dans n’importe quel ordre.</li>
+      <li>Dans un bâtiment, on fait d’abord les modifications, puis les installations, puis les tests. Pour la peinture, K vient avant L.</li>
+      <li>Une tâche commencée doit être finie, sans interruption.</li>
+    </ul>
+    <h3>La clé de la solution</h3>
+    <p>Les modifications sont faites l’une après l’autre, donc il faut commencer par le bâtiment qui a la <b>plus longue suite</b> après sa modification. Pour la peinture, K + L = 4 mois. Pour l’assemblage, G + I = 3 mois. Pour le stock, H + J = 2 mois. Pour la tôlerie, M = 2 mois.</p>
+    <p>Le corrigé optimal suit l’ordre <b>F, C, D, E</b> et dure <b>20 mois</b>, d’octobre à mai :</p>
+    <div class="gantt" aria-label="Gantt TRAL2 optimal">
+      <b style="grid-column:1">A</b><i style="grid-column:2/5"></i>
+      <b style="grid-column:1">B</b><i style="grid-column:5/7"></i>
+      <b style="grid-column:1">F</b><i style="grid-column:7/10"></i>
+      <b style="grid-column:1">K</b><i style="grid-column:10/12"></i>
+      <b style="grid-column:1">L</b><i style="grid-column:12/14"></i>
+      <b style="grid-column:1">C</b><i style="grid-column:10/13"></i>
+      <b style="grid-column:1">G</b><i style="grid-column:13/14"></i>
+      <b style="grid-column:1">I</b><i style="grid-column:14/16"></i>
+      <b style="grid-column:1">D</b><i style="grid-column:13/15"></i>
+      <b style="grid-column:1">H</b><i style="grid-column:15/16"></i>
+      <b style="grid-column:1">J</b><i style="grid-column:16/17"></i>
+      <b style="grid-column:1">E</b><i style="grid-column:15/16"></i>
+      <b style="grid-column:1">M</b><i style="grid-column:16/18"></i>
+      <b style="grid-column:1">N</b><i style="grid-column:18/20"></i>
+      <b style="grid-column:1">O</b><i style="grid-column:20/22"></i>
+    </div>
+    <p class="hint">Une colonne = un mois, d’octobre à mai. C’est une lecture des couleurs de la grille Excel.</p>
+    
+    <p>En commençant par l’assemblage (ordre C, D, E, F), le projet dure 22 mois. Avec les ressources (personne ne doit dépasser 100 %), le corrigé garde 20 mois, en étalant la charge du PM entre 0,5 et 1.</p>
+  </div>
+    <div lang="en"><p>A new truck assembly line in Itaborai, Brazil: a $175M investment (building 35%, paint line 30%, metal work and assembly 25%, other 10%). Four buildings, 15 tasks from A to O.</p>
+    <h3>Constraints</h3>
+    <ul>
+      <li>A then B come first, alone. N then O come last, alone.</li>
+      <li>Only one building modification (C, D, E or F) at a time, in any order.</li>
+      <li>In a building: modifications, then installations, then tests. In the paint building, K before L.</li>
+      <li>A started task must be finished: no splitting.</li>
+    </ul>
+    <h3>The key to the solution</h3>
+    <p>Since modifications run one after another, start with the building with the <b>longest tail</b> after its modification: Paint K + L = 4 months, Assembly G + I = 3, Stock H + J = 2, Metal M = 2.</p>
+    <p>The optimal answer uses the order <b>F, C, D, E</b> and lasts <b>20 months</b>, October to May:</p>
+    <div class="gantt" aria-label="Gantt TRAL2 optimal">
+      <b style="grid-column:1">A</b><i style="grid-column:2/5"></i>
+      <b style="grid-column:1">B</b><i style="grid-column:5/7"></i>
+      <b style="grid-column:1">F</b><i style="grid-column:7/10"></i>
+      <b style="grid-column:1">K</b><i style="grid-column:10/12"></i>
+      <b style="grid-column:1">L</b><i style="grid-column:12/14"></i>
+      <b style="grid-column:1">C</b><i style="grid-column:10/13"></i>
+      <b style="grid-column:1">G</b><i style="grid-column:13/14"></i>
+      <b style="grid-column:1">I</b><i style="grid-column:14/16"></i>
+      <b style="grid-column:1">D</b><i style="grid-column:13/15"></i>
+      <b style="grid-column:1">H</b><i style="grid-column:15/16"></i>
+      <b style="grid-column:1">J</b><i style="grid-column:16/17"></i>
+      <b style="grid-column:1">E</b><i style="grid-column:15/16"></i>
+      <b style="grid-column:1">M</b><i style="grid-column:16/18"></i>
+      <b style="grid-column:1">N</b><i style="grid-column:18/20"></i>
+      <b style="grid-column:1">O</b><i style="grid-column:20/22"></i>
+    </div>
+    <p class="hint">One column = one month, October to May. Read from the colours of the Excel answer grid.</p>
+    <p> Starting with Assembly (C, D, E, F) gives 22 months. With resources (nobody above 100%), the key still gives 20 months, with the PM’s load between 0.5 and 1.</p></div>
+    
+  </div></details>
+
+  <details class="ch" id="c6"><summary><div><h2><span lang="fr">6. Coûts : estimer et contrôler</span><span lang="en">6. Costs: estimating and controlling</span></h2><small>Cours 3b · Scope and Cost Exercises</small></div></summary><div class="in2">
+    <div lang="fr">
+    <p>Le <b>cost management</b> complète le triangle scope, schedule et cost. Une <b>cost estimate</b> prédit le coût probable des ressources du projet.</p>
+    <h3>Types d’estimation</h3>
+    <ul>
+      <li><b>Top-down</b> : se fait tôt, avec peu d’info. Rapide, mais peu précise.</li>
+      <li><b>Analogous</b> : une forme de top-down qui utilise le coût réel de projets similaires passés. C’est l’estimation comparative.</li>
+      <li><b>Bottom-up</b> : on estime chaque détail (via la WBS) puis on additionne. Précise, mais longue et coûteuse.</li>
+      <li><b>Definitive</b> : bottom-up, fondée sur le théorème central limite, car les surestimations et les sous-estimations se compensent.</li>
+    </ul>
+    <p>La précision d’une estimation augmente au fil du projet.</p>
+    <h3>Earned Value, hors examen d’après l’info du 9 décembre</h3>
+    <p>L’EVM mesure objectivement la performance en combinant scope, délai et coût. PV = ce qui était prévu, EV = la valeur du travail fait, AC = ce qui a été dépensé. Les formules sont dans l’onglet Formules.</p>
+  </div>
+    <div lang="en"><p><b>Cost management</b> completes the triple constraint of scope, schedule and cost. A <b>cost estimate</b> predicts the likely cost of the resources required.</p>
+    <h3>Types of estimate</h3>
+    <ul>
+      <li><b>Top-down</b>: early, with little information. Quick but not very accurate.</li>
+      <li><b>Analogous</b>: a top-down estimate using the actual cost of similar past projects (comparative estimating).</li>
+      <li><b>Bottom-up</b>: estimate each detail (via the WBS), then roll up. Accurate but long and costly.</li>
+      <li><b>Definitive</b>: bottom-up, based on the central limit theorem: overestimates and underestimates cancel out.</li>
+    </ul>
+    <p>The accuracy of an estimate increases as the project progresses.</p>
+    <h3>Earned Value, out of the exam according to the 9 December info</h3>
+    <p>EVM measures performance objectively by combining scope, schedule and cost. PV = planned work, EV = value of work done, AC = money spent. Formulas are in the Formules tab.</p></div>
+    
+  </div></details>
+
+  <details class="ch" id="c7"><summary><div><h2><span lang="fr">7. Risque et contrats</span><span lang="en">7. Risk and contracts</span></h2><small>Cours 4 · quiz Risk</small></div></summary><div class="in2">
+    <div lang="fr">
+    <h3>Définition</h3>
+    <p>Un <b>risk</b> est un événement ou une condition incertain qui, s’il survient, a un <b>effect</b> positif ou négatif sur le projet. Les <b>known risks</b> peuvent être identifiés, les <b>unknown risks</b> non. Le risk <b>management</b> dure toute la <b>life</b> du projet.</p>
+    <p>On se pose trois questions : qu’est-ce qui peut mal tourner, avec quelle probabilité, et avec quelle gravité ?</p>
+    <h3>Qui implique ?</h3>
+    <p>La direction, les parties prenantes clés, les actuaires (assureurs), les sous-traitants et les fournisseurs. La <b>communication</b> entre parties prenantes est de la plus haute <b>importance</b>. Le risque doit être porté par celui qui peut le supporter au moindre coût et qui le maîtrise le mieux.</p>
+    <h3>Identifier</h3>
+    <p>Historique et documents, brainstorming, Nominal Group Technique (des listes privées, centralisées puis discutées), SWOT, entretiens d’experts, checklists.</p>
+    <h3>Classer</h3>
+    <ul>
+      <li>Par nature : financier, développement et exécution, organisationnel, social et politique.</li>
+      <li>Par origine : <b>internal</b> (accident sur le chantier) ou <b>external</b> (défaillance d’un fournisseur).</li>
+    </ul>
+    <h3>Mesurer</h3>
+    <ul>
+      <li><b>Severity matrix</b> : probabilité × impact, en quatre cases.</li>
+      <li><b>Risk planning table</b> : impact (1-5) × probabilité (1-5) = sévérité sur 25, les risques classés par sévérité décroissante.</li>
+      <li><b>EMV</b> (Expected Monetary Value) = probabilité × montant du gain ou de la perte. On peut affiner avec P = Pe × Pi (intensité) ou P = Pe × Pnd (probabilité de non-détection).</li>
+    </ul>
+    <h3>Les quatre réponses</h3>
+    <ul>
+      <li><b>Avoidance</b> : changer le plan pour éviter le risque. Ne pas aller dans la ville dangereuse.</li>
+      <li><b>Transference</b> : sous-traiter ou s’assurer. Envoyer quelqu’un d’autre, ou prendre une assurance.</li>
+      <li><b>Mitigation</b> : réduire l’<b>impact</b> ou la <b>probability</b>. Aller dans un quartier sûr, avec un gilet pare-balles.</li>
+      <li><b>Acceptance</b> : prendre le risque avec un plan B.</li>
+    </ul>
+    <p>Un <b>secondary risk</b> naît directement de la mise en œuvre d’une réponse.</p>
+    <h3>Réserves</h3>
+    <ul>
+      <li><b>Contingency reserves</b> : pour les risques identifiés, les known unknowns.</li>
+      <li><b>Management reserves</b> : pour les unknown unknowns, les <b>events</b> que personne n’a vus venir. Elles vont de 5 % du budget pour un projet prévisible à 30 % pour le logiciel. Il faut les poser de façon constante, projet après projet.</li>
+    </ul>
+    <h3>Pourquoi les projets échouent (PMI 2015)</h3>
+    <p>Changing <b>priorities</b> 40 %, exigences inexactes 38 %, objectifs modifiés 35 %, puis risques non définis, mauvaise communication et objectifs flous (30 % chacun).</p>
+    <h3>Contrats</h3>
+    <p>Un <b>contract</b> est un échange de <b>promises</b> entre deux parties ou plus. Il peut être écrit, verbal ou implicite. Le contract <b>type</b> dépend surtout de la définition du <b>scope</b> et du risque.</p>
+    <ul>
+      <li><b>Fixed price</b> (FFP, FPI) : un montant <b>fixed</b>, et le risque de dépassement pèse sur le vendeur. C’est le moins risqué pour l’acheteur.</li>
+      <li><b>Cost reimbursable</b> (Cost + FF) : le vendeur est remboursé et touche un fee. On l’utilise quand l’incertitude est forte, comme dans la défense.</li>
+    </ul>
+    <div class="trap"><b>Pièges.</b> Un <b>issue</b> est un problème déjà là, un <b>risk</b> est incertain. S’assurer, c’est une <b>transference</b>, pas une mitigation. Le corrigé du 122 MCQ attribue la responsabilité ultime du risque au <b>sponsor</b>.</div></div>
+    <div lang="en"><h3>Definition</h3>
+    <p>A <b>risk</b> is an uncertain event or condition that, if it occurs, has a positive or negative <b>effect</b> on the project. <b>Known risks</b> can be identified, <b>unknown risks</b> cannot. Risk <b>management</b> lasts the whole <b>life</b> of the project.</p>
+    <p>Three questions: what can go wrong, how likely is it, and how severe will it be?</p>
+    <h3>Who is involved?</h3>
+    <p>Senior management, key stakeholders, actuaries (insurance), subcontractors and suppliers. <b>Communication</b> between stakeholders is of the highest <b>importance</b>. The risk should be borne by the party that can bear it at the lowest cost and best control it.</p>
+    <h3>Identify</h3>
+    <p>Historical information and documents, brainstorming, Nominal Group Technique (private lists, centralized then discussed), SWOT, expert interviews, checklists.</p>
+    <h3>Classify</h3>
+    <ul>
+      <li>By nature: financial, development and execution, organizational, social and political.</li>
+      <li>By origin: <b>internal</b> (site accident) or <b>external</b> (supplier default).</li>
+    </ul>
+    <h3>Measure</h3>
+    <ul>
+      <li><b>Severity matrix</b>: probability × impact, four boxes.</li>
+      <li><b>Risk planning table</b>: impact (1-5) × probability (1-5) = severity out of 25, risks ranked by decreasing severity.</li>
+      <li><b>EMV</b> (Expected Monetary Value) = probability × amount of gain or loss. Refine with P = Pe × Pi (intensity) or P = Pe × Pnd (probability of non-detection).</li>
+    </ul>
+    <h3>The four responses</h3>
+    <ul>
+      <li><b>Avoidance</b>: change the plan to avoid the problem. Don’t go to the dangerous city.</li>
+      <li><b>Transference</b>: contract out the risk or insure it. Send someone else, or buy insurance.</li>
+      <li><b>Mitigation</b>: reduce the <b>impact</b> or <b>probability</b>. Go to a safe area, with a bullet-proof vest.</li>
+      <li><b>Acceptance</b>: take the risk, with a plan B ready.</li>
+    </ul>
+    <p>A <b>secondary risk</b> arises directly from implementing a risk response.</p>
+    <h3>Reserves</h3>
+    <ul>
+      <li><b>Contingency reserves</b>: for identified risks, the known unknowns.</li>
+      <li><b>Management reserves</b>: for the unknown unknowns, the <b>events</b> nobody saw coming. From about 5% of the budget (predictable projects) to 30% (software). Set them consistently, project after project.</li>
+    </ul>
+    <h3>Why projects fail (PMI 2015)</h3>
+    <p>Changing <b>priorities</b> 40%, inaccurate requirements 38%, changed objectives 35%, then undefined risks, poor communication and undefined goals (30% each).</p>
+    <h3>Contracts</h3>
+    <p>A <b>contract</b> is an exchange of <b>promises</b> between two or more parties: written, verbal or implied. Contract <b>type</b> depends mainly on <b>scope</b> definition and risk.</p>
+    <ul>
+      <li><b>Fixed price</b> (FFP, FPI): a <b>fixed</b> amount; the overrun risk is on the seller. Least risky for the buyer.</li>
+      <li><b>Cost reimbursable</b> (Cost + FF): the seller is reimbursed and paid a fee. Used with high uncertainty, as in defense.</li>
+    </ul>
+    <div class="trap"><b>Traps.</b> An <b>issue</b> is a problem that already exists; a <b>risk</b> is uncertain. Buying insurance is <b>transference</b>, not mitigation. The 122 MCQ key gives ultimate responsibility for risk to the <b>sponsor</b>.</div></div>
+    
+    <div class="go"><button class="b1" data-goto="qcm">S’entraîner en QCM</button></div>
+  
+  </div></details>
+
+  <details class="ch" id="c8"><summary><div><h2><span lang="fr">8. Communication de projet</span><span lang="en">8. Project communication</span></h2><small>Cours 5 · cas RECRE-COM</small></div></summary><div class="in2">
+    <div lang="fr">
+    <p>Le cas : la rénovation d’une crèche près de Paris (250 k€, 6 mois, capacité de 45 à 60 enfants). Le quartier est difficile, la population variée parle souvent mal le français, la date d’inauguration est imposée pour des raisons électorales, et le budget est contestable par l’opposition.</p>
+    <h3>La méthode du plan de communication</h3>
+    <ul>
+      <li><b>Identifier chaque partie prenante</b> : élus, parents, riverains, opposition… Pour chacune, ses besoins et envies, l’impact sur elle, et si elle en souffre ou en profite.</li>
+      <li><b>Fixer un objectif et un message clé</b> par public.</li>
+      <li><b>Choisir le média</b> adapté à chaque message.</li>
+      <li><b>Prévoir le timing</b> : quand et à quelle fréquence communiquer, et comment le message évolue.</li>
+    </ul>
+    <p>Le tableau type a ces colonnes : Stakeholder, Needs/Wants, Impact, Suffer/Benefit, Key message, Mediums, Timing.</p>
+    <h3>Le pitch de 3 minutes</h3>
+    <p>Il résume le projet pour toutes les parties prenantes. Il est positif, anticipe les critiques, et vise les émotions (le « cerveau droit ») avec des visuels forts.</p>
+    <p>Le <b>communication management plan</b> dit quoi partager, à qui, pourquoi, quand et comment. Chaque partie prenante a des besoins différents. La communication directe entre pairs est dite <b>horizontal</b>.</p>
+  </div>
+    <div lang="en"><p>The case: renovating a nursery near Paris (€250k, 6 months, capacity from 45 to 60 children). A difficult neighbourhood, a diverse population often with poor French, an inauguration date imposed for electoral reasons, and a budget the opposition may contest.</p>
+    <h3>Building the communication plan</h3>
+    <ul>
+      <li><b>Identify each stakeholder</b>: councillors, parents, residents, opposition… For each: needs and wants, impact, who suffers or benefits.</li>
+      <li><b>Set an objective and a key message</b> per audience.</li>
+      <li><b>Choose the medium</b> suited to each message.</li>
+      <li><b>Plan the timing</b>: when and how often, and how the message evolves.</li>
+    </ul>
+    <p>Table columns: Stakeholder, Needs/Wants, Impact, Suffer/Benefit, Key message, Mediums, Timing.</p>
+    <h3>The 3-minute pitch</h3>
+    <p>It summarizes the project for all stakeholders. Positive in tone, anticipates criticism, and targets emotions (the “right side” of the brain) with strong visuals.</p>
+    <p>The <b>communication management plan</b> says what to share, with whom, why, when and how. Different stakeholders have different needs. Direct communication with peers is <b>horizontal</b>.</p></div>
+    
+  </div></details>
+
+  <details class="ch" id="c9"><summary><div><h2><span lang="fr">9. Leadership, équipe et guide de projet</span><span lang="en">9. Leadership, team and planning guide</span></h2><small>Quiz Leadership 1 et 2 · Project Planification Guide · 122 MCQ</small></div></summary><div class="in2">
+    <div lang="fr">
+    <h3>Le style de leadership qui évolue</h3>
+    <p>On dirige, puis on coache, on facilite et on soutient (<b>directing → coaching → facilitation → support</b>).</p>
+    <h3>Ce que récompensent les quiz Leadership</h3>
+    <ul>
+      <li><b>Équipe compétente et motivée</b> : ne pas intervenir. Laisser faire (situations 10, 16 et 19), encourager sans résoudre à sa place (3).</li>
+      <li><b>Problème avec une personne</b> : en parler en privé et chercher la cause avec elle (Bob), reconnaître sa charge de travail tout en exigeant la qualité (George).</li>
+      <li><b>Crise ou enjeu fort</b> : prendre un rôle de leader actif (retard du prototype, risque d’annulation, rapport final).</li>
+      <li><b>Décision qui touche l’équipe</b> : consulter l’équipe tout en gardant la responsabilité (Carol, évaluation du personnel).</li>
+      <li><b>Kick-off</b> : motiver en montrant les bénéfices pour chacun, avec peu de technique.</li>
+    </ul>
+    <h3>Les stades de l’équipe</h3>
+    <p><b>Forming</b> (kick-off, découverte, attribution des rôles), puis <b>Storming</b> (luttes de leadership), <b>Norming</b> (règles communes), <b>Performing</b> et <b>Adjourning</b>.</p>
+    <h3>Le guide de planification de Ruiz (projet de groupe)</h3>
+    <ul>
+      <li>1. L’objectif principal, avec un brainstorming si besoin.</li>
+      <li>2. Les parties prenantes : impliquées, bénéficiaires, et celles qui souffrent.</li>
+      <li>3. La mesure du succès.</li>
+      <li>4. Les livrables.</li>
+      <li>5. La WBS.</li>
+      <li>6. Le planning (PERT et Gantt).</li>
+      <li>7. Les ressources et le coût.</li>
+      <li>8. Les risques.</li>
+    </ul></div>
+    <div lang="en"><h3>An evolving leadership style</h3>
+    <p><b>Directing → coaching → facilitation → support</b>.</p>
+    <h3>What the Leadership quizzes reward</h3>
+    <ul>
+      <li><b>Competent, motivated team</b>: don’t intervene. Leave well enough alone (situations 10, 16 and 19), encourage without solving for them (3).</li>
+      <li><b>Problem with one person</b>: talk privately and find the cause together (Bob); acknowledge workload while demanding quality (George).</li>
+      <li><b>Crisis or high stakes</b>: take an active leadership role (prototype delay, cancellation risk, final report).</li>
+      <li><b>Decision affecting the team</b>: seek team input while keeping responsibility (Carol, staff evaluation).</li>
+      <li><b>Kickoff</b>: motivate by showing the benefits for each member, with little technical detail.</li>
+    </ul>
+    <h3>Team development stages</h3>
+    <p><b>Forming</b> (kickoff, getting to know each other, assigning roles), then <b>Storming</b> (leadership struggles), <b>Norming</b> (ground rules), <b>Performing</b> and <b>Adjourning</b>.</p>
+    <h3>Ruiz’s Project Planification Guide (group project)</h3>
+    <ul>
+      <li>1. Main goal, with brainstorming if needed.</li>
+      <li>2. Stakeholders: involved, benefiting, and suffering.</li>
+      <li>3. Measures of success.</li>
+      <li>4. Deliverables.</li>
+      <li>5. WBS.</li>
+      <li>6. Schedule (PERT and Gantt).</li>
+      <li>7. Resources and cost estimate.</li>
+      <li>8. Risks.</li>
+    </ul></div>
+    
+    <div class="go"><button class="b1" data-goto="fiches">Revoir les situations</button></div>
+  
+  </div></details>
+
+  <details class="ch" id="c10"><summary><div><h2><span lang="fr">10. Agile (facultatif)</span><span lang="en">10. Agile (optional)</span></h2><small>Semaine 7 · hors périmètre traditionnel selon le prof</small></div></summary><div class="in2">
+    <div lang="fr">
+    <p>L’<b>Agile Manifesto</b> date de 2001 et repose sur quatre valeurs :</p>
+    <ul>
+      <li>individuals and interactions over processes and tools ;</li>
+      <li>working software over comprehensive documentation ;</li>
+      <li>customer collaboration over contract negotiation ;</li>
+      <li>responding to change over following a plan.</li>
+    </ul>
+    <p>Les méthodes : Scrum, Kanban et Lean, toutes itératives.</p>
+    <h3>Scrum</h3>
+    <ul>
+      <li>Les rôles : le <b>Scrum Master</b> facilite, le <b>Product Owner</b> fixe la vision et le backlog, la <b>Development Team</b> exécute les sprints.</li>
+      <li>Les cérémonies : Sprint Planning, Daily Stand-up, Sprint Review.</li>
+      <li>Le <b>product backlog</b> liste les fonctionnalités, priorisées.</li>
+    </ul>
+    <h3>Kanban et passage à l’échelle</h3>
+    <p>Kanban s’appuie sur un tableau visuel, des limites de travail en cours (WIP), un système tiré et un flux continu. Pour passer à l’échelle, il existe SAFe et LeSS.</p>
+  </div>
+    <div lang="en"><p>The <b>Agile Manifesto</b> (2001) rests on four values:</p>
+    <ul>
+      <li>individuals and interactions over processes and tools;</li>
+      <li>working software over comprehensive documentation;</li>
+      <li>customer collaboration over contract negotiation;</li>
+      <li>responding to change over following a plan.</li>
+    </ul>
+    <p>Methods: Scrum, Kanban and Lean, all iterative.</p>
+    <h3>Scrum</h3>
+    <ul>
+      <li>Roles: the <b>Scrum Master</b> facilitates, the <b>Product Owner</b> sets the vision and the backlog, the <b>Development Team</b> executes the sprints.</li>
+      <li>Ceremonies: Sprint Planning, Daily Stand-up, Sprint Review.</li>
+      <li>The <b>product backlog</b> lists features, prioritized.</li>
+    </ul>
+    <h3>Kanban and scaling</h3>
+    <p>Kanban uses a visual board, work-in-progress (WIP) limits, a pull system and continuous flow. Scaling frameworks: SAFe and LeSS.</p></div>
+    
+  </div></details>
+</section>
 
 <section class="pane" id="p-completer">
   <p class="lead">Les 40 phrases des quiz Learn 1a, 1b, 2a et Risk. À l’examen, il n’y aura <b>qu’un seul mot</b> à écrire, et pas forcément le même que sur Learn. Le mode « 1 mot » est donc celui par défaut. Le mode « 2 mots » reprend le format Learn (mot/mot).</p>
@@ -662,15 +1337,20 @@ function examStart(){
 let lastS="";try{lastS=localStorage.getItem(K+"-last")||""}catch(e){}
 examIntro(lastS);
 
+const lg=document.getElementById("lang"),pc=document.getElementById("p-cours");
+function setL(v){pc.dataset.l=v;lg.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===v));try{localStorage.setItem(K+"-lang",v)}catch(e){}}
+lg.querySelectorAll(".chip").forEach(c=>c.onclick=()=>setL(c.dataset.v));
+try{const v=localStorage.getItem(K+"-lang");if(v)setL(v)}catch(e){}
 /* ---------- tabs, countdown ---------- */
 const tabs=[...document.querySelectorAll(".tab")];
-function go(t){if(!document.getElementById("p-"+t))t="completer";
+function go(t){if(!document.getElementById("p-"+t))t="cours";
   tabs.forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));
   document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id==="p-"+t));
   if(t==="erreurs")errDeck.refresh()}
 tabs.forEach(b=>b.onclick=()=>{location.hash=b.dataset.t;go(b.dataset.t)});
 window.addEventListener("hashchange",()=>go(location.hash.slice(1)));
-go(location.hash.slice(1)||"completer");
+go(location.hash.slice(1)||"cours");
+document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>{location.hash=b.dataset.goto;go(b.dataset.goto);scrollTo(0,0)});
 const now=new Date(),d0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),dd=Math.round((new Date(2026,11,14)-d0)/864e5);
 document.getElementById("jx").textContent=dd>1?"J−"+dd:dd===1?"c’est demain":dd===0?"c’est aujourd’hui":"examen passé";
 document.getElementById("errn").textContent=Object.keys(S.err).length;

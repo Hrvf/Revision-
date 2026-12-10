@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Entraînement International Entrepreneurship</title>
-<meta name="claude:search" content="Révision interactive du cours International Entrepreneurship (KEDGE, KB3) : QCM corrigés sur toutes les sessions, flashcards de concepts et cas pratiques façon examen avec corrigés types et grille d'auto-correction. Style copie d'examen, encre bleue et stylo rouge de correction.">
+<meta name="claude:search" content="Révision interactive du cours International Entrepreneurship (KEDGE, KB3) : fiches de cours par session, QCM corrigés sur toutes les sessions, flashcards de concepts et cas pratiques façon examen avec corrigés types et grille d'auto-correction. Style copie d'examen, encre bleue et stylo rouge de correction.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -42,7 +42,7 @@ nav a.on{color:var(--ink);border-color:var(--red)}
 <header><div class="wrap">
   <div class="top"><h1>International Entrepreneurship</h1><span class="sub">Entraînement examen · KEDGE KB3</span></div>
   <nav id="nav">
-    <a href="#qcm">QCM</a><a href="#cartes">Flashcards</a><a href="#cas">Cas pratiques</a><a href="#methode">Méthode</a>
+    <a href="#cours">Cours</a><a href="#qcm">QCM</a><a href="#cartes">Flashcards</a><a href="#cas">Cas pratiques</a><a href="#methode">Méthode</a>
   </nav>
 </div></header>
 
@@ -79,6 +79,454 @@ select{border:1px solid var(--line);background:var(--paper);border-radius:10px;p
 .hist{font-size:14px;color:var(--mute);margin-top:12px}
 </style>
 <main class="wrap">
+
+<style>
+.toc{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;margin-bottom:6px}
+.toc a{flex:none;text-decoration:none;color:var(--blue);background:var(--soft);border-radius:999px;padding:9px 14px;font-weight:600;font-size:14px;min-height:40px}
+@media(min-width:900px){.toc{position:sticky;top:0;background:var(--bg);z-index:2;padding-top:10px}}
+.ses{margin-bottom:18px;scroll-margin-top:70px}
+.ses h2{font-size:clamp(22px,3.4vw,28px);line-height:1.12;margin:6px 0 4px;text-wrap:balance}
+.ses .qq{color:var(--mute);margin:0 0 14px}
+.ses h3{font-size:17px;margin:20px 0 8px}
+.ses p{margin:0 0 10px}.ses ul{margin:0 0 10px;padding-left:20px}.ses li{margin-bottom:5px}
+.def{background:var(--soft);border-left:4px solid var(--blue);border-radius:8px;padding:12px 14px;margin:0 0 12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin:0 0 12px}
+.grid2>div{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.grid2 b{display:block;margin-bottom:3px}
+.exam{background:var(--redsoft);border-radius:12px;padding:12px 16px;margin-top:16px}
+.exam .hand{color:var(--red);font-size:20px;display:block;margin-bottom:4px}
+.exam ul{margin:0}
+.ses table{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:12px}
+.ses th,.ses td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.ses th{font-size:13px;color:var(--mute);font-weight:600}
+.lsw{flex:none;display:flex;border:1.5px solid var(--blue);border-radius:999px;overflow:hidden}
+.lsw button{border:0;background:transparent;color:var(--blue);font-weight:700;padding:8px 14px;min-height:40px;min-width:48px}
+.lsw button.on{background:var(--blue);color:#fff}
+.lng{display:none}.lng.on{display:block}
+</style>
+<section class="view" id="v-cours">
+  <div class="toc"><span class="lsw" role="group" aria-label="Langue"><button data-lang="fr">FR</button><button data-lang="en">EN</button></span><a href="#cours" data-go="c1">S1 · Intro</a><a href="#cours" data-go="c2">S2 · Trends</a><a href="#cours" data-go="c3">S3 · Opportunities</a><a href="#cours" data-go="c5">S5 · Research & STP</a><a href="#cours" data-go="c6">S6 · Entry & 4Ps</a></div>
+  <div class="lng" data-l="fr">
+
+  <article class="card margin ses" id="c1">
+    <span class="tag">Session 1</span>
+    <h2>Introduction à l'entrepreneuriat international</h2>
+    <p class="qq">Qu'est-ce qui rend un projet « international », pourquoi y aller, quand, et pourquoi c'est difficile.</p>
+    <h3>Définitions</h3>
+    <p class="def"><b>Entrepreneurship</b> : “the pursuit of opportunity beyond the resources you currently control” (Stevenson, 2013).<br><b>International entrepreneurship</b> : “the discovery, enactment, evaluation and exploitation of opportunities across national borders to create future goods and services” (Oviatt & McDougall, 2005).</p>
+    <p>L'entrepreneuriat international ne se limite pas à l'export : la dimension internationale peut venir des clients, des marchés, des fournisseurs, des talents, du capital ou des partenaires.</p>
+    <h3>International business vs international entrepreneurship</h3>
+    <table class="stack"><thead><tr><th>International business</th><th>International entrepreneurship</th></tr></thead><tbody>
+      <tr><td>Entreprises établies</td><td>Entreprises jeunes et nouvelles</td></tr>
+      <tr><td>Ressources disponibles</td><td>Ressources limitées</td></tr>
+      <tr><td>Organisation existante</td><td>Organisation en construction</td></tr>
+      <tr><td>Expansion internationale</td><td>Poursuite d'une opportunité</td></tr>
+      <tr><td>Risque estimable, décision managériale</td><td>Forte incertitude, décision entrepreneuriale</td></tr>
+    </tbody></table>
+    <h3>Pourquoi aller à l'international : 4 motifs</h3>
+    <div class="grid2">
+      <div><b>Market-seeking</b>Il y a des clients à l'étranger : marchés plus grands, niches, suivre ses clients.</div>
+      <div><b>Resource-seeking</b>Il y a des ressources dont on a besoin : talents, technologie, savoir, fournisseurs, capital.</div>
+      <div><b>Strategic asset / network-seeking</b>Être sur place apporte ce qu'on ne peut pas construire seul : partenaires, réseaux de distribution, écosystèmes, légitimité, alliances.</div>
+      <div><b>Efficiency-seeking</b>Mieux s'organiser à l'international : coûts de production, compétences spécialisées, supply chain, échelle.</div>
+    </div>
+    <h3>Push ou pull</h3>
+    <div class="grid2">
+      <div><b>Pull : quelque chose attire à l'étranger</b>Marché en croissance, demande, partenaire, technologie, talents, investisseur, réseau.</div>
+      <div><b>Push : quelque chose pousse à partir</b>Petit marché domestique, croissance lente, forte concurrence, contraintes réglementaires, ressources limitées, conjoncture.</div>
+    </div>
+    <p>Pour certaines entreprises, l'international n'est pas une étape de croissance : il fait partie du business model dès le départ (ex. Plug'Heur, startup de Kedgers à Bordeaux).</p>
+    <h3>Quand : Uppsala vs Born Global</h3>
+    <table class="stack"><thead><tr><th></th><th>Uppsala</th><th>Born global / INV</th></tr></thead><tbody>
+      <tr><td>Quand</td><td>Progressivement</td><td>Dès (ou presque) la création</td></tr>
+      <tr><td>Point de départ</td><td>Marché domestique</td><td>Une opportunité internationale</td></tr>
+      <tr><td>Marchés</td><td>Proches d'abord</td><td>Plusieurs marchés tôt</td></tr>
+      <tr><td>Mécanisme</td><td>Apprentissage par l'expérience</td><td>Savoir, compétences, réseaux</td></tr>
+      <tr><td>Engagement</td><td>Augmente pas à pas</td><td>Engagement international précoce</td></tr>
+      <tr><td>Logique</td><td>Learn, then commit</td><td>International from the outset</td></tr>
+    </tbody></table>
+    <p>Les 5 étapes d'Uppsala : pas d'export régulier → exports irréguliers → filiale commerciale ou agent → filiale de production → opérations globales intégrées. Chaque étape augmente la connaissance du marché et l'engagement de ressources. On ne va pas partout d'un coup à cause du manque de connaissance, de l'incertitude et de la volonté de commencer petit.</p>
+    <h3>Pourquoi c'est difficile : liability of foreignness</h3>
+    <p>Une entreprise étrangère supporte des coûts et désavantages supplémentaires simplement parce qu'elle est étrangère. Le concurrent local connaît déjà les clients, les règles, les distributeurs et les règles non écrites.</p>
+    <div class="grid2">
+      <div><b>Unfamiliarity</b>« We don't know them » : clients, réglementation, pratiques.</div>
+      <div><b>Relational disadvantage</b>« We don't know anyone » : réseaux limités, accès difficile aux partenaires, distributeurs, institutions.</div>
+      <div><b>Lack of legitimacy</b>« They don't know us » : marque inconnue, manque de confiance, discrimination possible.</div>
+    </div>
+    <p><b>Coûts visibles</b> : transport, traduction, conformité légale, voyages, bureaux. <b>Coûts cachés</b> : apprendre le marché, trouver des partenaires fiables, construire la confiance, comprendre l'informel, adapter l'offre, faire des erreurs, coordonner.</p>
+    <div class="exam"><span class="hand">À retenir pour l'exam</span><ul>
+      <li>Cite la définition d'Oviatt & McDougall quand on te demande ce qu'est l'IE.</li>
+      <li>Pour tout entrant tardif ou étranger (BoltFood), nomme le type de liability of foreignness et la parade (partenaires locaux = social capital).</li>
+      <li>Relie le rythme d'expansion à Uppsala (commencer par une ville, puis s'étendre).</li>
+    </ul></div>
+  </article>
+
+  <article class="card margin ses" id="c2">
+    <span class="tag">Session 2</span>
+    <h2>Les tendances qui transforment l'entrepreneuriat international</h2>
+    <p class="qq">Peut-on vendre partout ? Une petite équipe peut-elle opérer mondialement ? Le monde est-il un seul marché ? Qui change les règles ?</p>
+    <h3>Quatre familles de tendances</h3>
+    <div class="grid2">
+      <div><b>Infrastructure technologique</b>Environ 67 % de la population mondiale en ligne en 2025, cloud, app stores : distribuer une app devient facile.</div>
+      <div><b>Démographie</b>Population jeune en Afrique, Asie, Amérique latine ; générations digital natives ; culture globale du partage.</div>
+      <div><b>Économie et marchés</b>Modèle freemium, boom de la publicité sur les réseaux, creator economy comme canal international à bas coût.</div>
+      <div><b>Réglementation et institutions</b>Ouverture aux apps étrangères au début, puis régulation des données ; stratégies de localisation.</div>
+    </div>
+    <h3>1. Peut-on vendre partout ?</h3>
+    <p>Le « starter pack » : boutique (Shopify), audience (TikTok, Instagram), paiement (Stripe, PayPal), livraison (DHL), création (Canva), traduction (IA, DeepL), communication (WhatsApp, Zoom), hébergement (cloud).</p>
+    <p class="def">Le changement clé : s'internationaliser demande l'<b>accès</b> à des infrastructures, pas leur <b>possession</b>.</p>
+    <p><b>Cas Gymshark</b> : lancé en 2012 par Ben Francis (19 ans) sans financement ; les créateurs fitness partagent les produits ; aujourd'hui des clients dans plus de 200 pays. Une communauté digitale peut devenir internationale avant les structures formelles.</p>
+    <h3>2. Une petite équipe peut-elle opérer mondialement ?</h3>
+    <p>Avec 5 000 € et l'IA, on peut comprendre un marché (concurrents, avis, prix), localiser le site, prospecter et gérer le support. Mais les outils réduisent le coût du test ; ils ne créent pas automatiquement la confiance, le product-market fit ni les relations locales.</p>
+    <h3>3. Le monde est-il un seul marché ?</h3>
+    <p>Un produit traverse les frontières en digital, mais ses coûts restent exposés aux chocs réels (ex. un droit de douane de 30 % sur une sneaker conçue en France, fabriquée au Vietnam, vendue aux États-Unis). Shein et Temu dépendent en partie du traitement douanier des petits colis : quand l'UE le durcit, l'économie unitaire change du jour au lendemain.</p>
+    <div class="grid2">
+      <div><b>Offshoring</b>Plus loin, pour le coût ou les compétences.</div>
+      <div><b>Nearshoring</b>Plus près, pour la vitesse et la résilience.</div>
+      <div><b>Reshoring</b>Rapatrier l'activité.</div>
+      <div><b>Friendshoring</b>Pays politiquement alignés.</div>
+    </div>
+    <h3>4. Qui change les règles ?</h3>
+    <p>Une réglementation peut créer une opportunité : problème (déchets plastiques) → nouvelle règle (directive européenne sur les plastiques à usage unique) → nouveau besoin → opportunité. <b>Notpla</b> développe des emballages à base d'algues.</p>
+    <p class="def">Technologie = <b>comment</b> on atteint le monde. IA = <b>ce que</b> peut faire une petite équipe. Géopolitique = <b>où</b> on opère. Société et réglementation = <b>ce dont</b> les clients ont besoin.</p>
+    <div class="exam"><span class="hand">À retenir pour l'exam</span><ul>
+      <li>Ces tendances alimentent la partie T (technologique), L (légale) et P (politique) d'un PESTEL.</li>
+      <li>Au Kenya : smartphones, M-Pesa et population jeune = tendances favorables pour BoltFood.</li>
+    </ul></div>
+  </article>
+
+  <article class="card margin ses" id="c3">
+    <span class="tag">Session 3</span>
+    <h2>Les opportunités internationales et les modes d'entrée</h2>
+    <p class="qq">Un grand marché n'est pas forcément une bonne opportunité.</p>
+    <p>La taille du marché (ex. la Chine et ses 1,4 milliard d'habitants) dit où regarder, pas si les clients ont besoin de ta solution ni si tu peux capter de la valeur (Ghemawat, 2001 ; Cavusgil, Kiyak & Yeniyurt, 2004).</p>
+    <h3>Qu'est-ce qu'une opportunité ?</h3>
+    <p><b>Discover</b> (repérer un problème ou un manque) → <b>Evaluate</b> (attractif et faisable ?) → <b>Exploit</b> (mobiliser des ressources et agir). Shane & Venkataraman (2000).</p>
+    <p><b>Anatomie</b> : Problem/need · Customers · Value · Gap · Access. S'il en manque un, on a une tendance ou une idée, pas une opportunité.</p>
+    <p><b>Contexte</b> : client, institutionnel, concurrentiel, ressources, technologique. Même idée + contexte différent = opportunité différente.</p>
+    <h3>L'opportunité voyage-t-elle ?</h3>
+    <ul><li>Le <b>problème</b> existe-t-il là-bas ?</li><li>La <b>solution</b> fonctionne-t-elle ?</li><li>Le <b>business model</b> tient-il (prix, canaux, économie) ?</li><li>L'<b>entreprise</b> a-t-elle les ressources, le réseau, la légitimité ?</li></ul>
+    <p>Souvent le problème voyage mais la solution ou le business model doit changer (Johanson & Vahlne, 2009).</p>
+    <h3>Le meilleur marché ≠ le meilleur marché pour nous</h3>
+    <p class="def">Priorité de l'opportunité = <b>attractivité du marché × capacité à capter la valeur</b>.</p>
+    <div class="grid2">
+      <div><b>Attractivité</b>Taille et croissance, intensité du besoin, consentement à payer, intensité concurrentielle, économie du secteur.</div>
+      <div><b>Capacité à capter</b>Accès aux clients, réglementation et distance, réseaux et partenaires, ressources nécessaires, adéquation avec nos compétences.</div>
+    </div>
+    <table class="stack"><thead><tr><th>Matrice</th><th>Capacité faible</th><th>Capacité forte</th></tr></thead><tbody>
+      <tr><td>Attractivité forte</td><td>Investigate</td><td>Priority</td></tr>
+      <tr><td>Attractivité faible</td><td>Low priority</td><td>Opportunistic</td></tr>
+    </tbody></table>
+    <p>Les données de marché disent où regarder ; les preuves clients disent si l'opportunité existe. L'attractivité macro est un générateur d'hypothèses, pas une preuve de demande.</p>
+    <h3>Modes d'entrée</h3>
+    <p>Du moins engageant au plus engageant : export → licence / franchise → joint venture → FDI (filiale détenue à 100 %). La FDI est une prise de participation dans une entreprise ou un projet étranger. Le cas Gojek oppose filiale à 100 % (contrôle total, tout le risque) et joint venture (savoir local, risque partagé, conflits possibles). Détail des avantages et inconvénients en session 6.</p>
+    <p class="def">Spot → Compare → Test → Decide. Teste tes hypothèses avant d'engager des ressources.</p>
+    <div class="exam"><span class="hand">À retenir pour l'exam</span><ul>
+      <li>La formule « attractiveness × ability to capture value » se place dans presque toutes les analyses de marché.</li>
+      <li>« Does the business model travel? » justifie l'adaptation (BoltFood : carte → M-Pesa).</li>
+    </ul></div>
+  </article>
+
+  <article class="card margin ses" id="c5">
+    <span class="tag">Session 5</span>
+    <h2>Recherche de marché, concurrence et STP</h2>
+    <p class="qq">Le marché est-il vraiment attractif pour CETTE entreprise ? Contre qui ? Pour qui ?</p>
+    <h3>Commencer par l'entreprise</h3>
+    <p>Snapshot : offre et valeur, client et positionnement, business model, ressources et compétences, expérience internationale. Forces et faiblesses = interne ; opportunités et menaces = externe.</p>
+    <p class="def">Un fait n'est pas encore une force. « 70 % de nos ventes sont en ligne » n'est une force que si les clients du marché visé achètent en ligne.</p>
+    <h3>Recherche orientée décision</h3>
+    <p>Question → Search → Verify → Analyse → Implication. On part d'une question business, pas d'une recherche Google. Exemple NOVA : « Can NOVA compete in South Korea with €35–60 premium natural skincare, mainly online, within €1M and 18 months? »</p>
+    <p><b>Une preuve solide est</b> : pertinente, spécifique, fiable, comparable, récente, triangulée (au moins 2 sources indépendantes).</p>
+    <div class="grid2">
+      <div><b>Recherche primaire</b>Nouvelles données : entretiens, sondages, observations, experts.</div>
+      <div><b>Recherche secondaire</b>Données existantes : rapports, statistiques, concurrents, avis.</div>
+    </div>
+    <p>Niveaux de sources : 1. données officielles (INSEE, Eurostat, Banque mondiale, OCDE) · 2. données sectorielles (Statista, Nielsen, associations) · 3. données entreprises et concurrents · 4. signaux de marché (Google Trends, avis, réseaux). L'IA n'est pas une source : vérifie l'original.</p>
+    <h3>Market attractiveness et PESTEL</h3>
+    <p>Quatre filtres : <b>Market</b> (potentiel), <b>Customers</b> (fit), <b>Competition</b> (espace pour gagner), <b>Access</b> (peut-on entrer et opérer ?). Le PESTEL est un outil qui fournit des preuves sur l'environnement externe.</p>
+    <p class="def">Un bon PESTEL identifie les facteurs qui pourraient changer la décision. Faible : « Le secteur est réglementé. » Utile : « Un ingrédient clé exige une autorisation : coût, délai, adaptation. »</p>
+    <p>Verdict : <b>strong fit</b>, <b>conditional fit</b> (attractif si certaines conditions sont réglées) ou <b>weak fit</b>.</p>
+    <h3>Analyse concurrentielle</h3>
+    <div class="grid2">
+      <div><b>Direct</b>Offre similaire, même besoin.</div>
+      <div><b>Indirect</b>Offre différente, même besoin.</div>
+      <div><b>Substitut</b>Autre façon de résoudre le besoin.</div>
+    </div>
+    <p><b>Porter</b> : rivalité, nouveaux entrants, pouvoir des acheteurs, pouvoir des fournisseurs, substituts. On choisit les 2 forces prioritaires et on dit pourquoi elles comptent. <b>Mini benchmark</b> : 2 concurrents directs, 3 à 5 critères qui comptent pour les clients, notes de 1 à 10 justifiées, « ? » si la preuve manque.</p>
+    <h3>STP</h3>
+    <ul>
+      <li><b>Segmentation</b> : 3 segments qui combinent besoins et comportements d'achat, pas seulement l'âge ou la ville.</li>
+      <li><b>Targeting</b> : 4 critères : market potential, accessibility, competitive opportunity, company fit. Puis un persona fondé sur des preuves.</li>
+      <li><b>Positioning</b> : “For [target], [brand] is the [category] that [value proposition] because [reason to believe].”</li>
+    </ul>
+    <div class="exam"><span class="hand">À retenir pour l'exam</span><ul>
+      <li>Q1 de l'exam 2025/26 = PESTEL ciblé + opportunités et menaces + verdict.</li>
+      <li>Q5 = STP complet avec la phrase de positionnement et la différence avec chaque concurrent.</li>
+    </ul></div>
+  </article>
+
+  <article class="card margin ses" id="c6">
+    <span class="tag">Session 6</span>
+    <h2>De l'analyse de marché à l'entrée sur le marché</h2>
+    <p class="qq">Où lancer ? Sommes-nous prêts ? Comment entrer ? Comment vendre ? Comment mesurer ?</p>
+    <h3>Où : choisir la ville</h3>
+    <p>La meilleure ville n'est pas forcément la plus grande : on suit la cible, on regarde la concurrence, les canaux et la faisabilité.</p>
+    <table class="stack"><thead><tr><th>Critère</th><th>Poids</th></tr></thead><tbody>
+      <tr><td>Potentiel client cible</td><td>30 %</td></tr><tr><td>Opportunité concurrentielle</td><td>25 %</td></tr><tr><td>Accès aux canaux</td><td>25 %</td></tr><tr><td>Faisabilité du lancement</td><td>20 %</td></tr>
+    </tbody></table>
+    <p><b>Concentration vs dispersion</b> : 1 segment + 1 pays = concentration ; plusieurs segments et/ou plusieurs pays = dispersion.</p>
+    <h3>Sommes-nous prêts : diagnostic export</h3>
+    <div class="grid2">
+      <div><b>4 dimensions structurelles</b>Production & supply · Finance · Logistique · Organisation & RH.</div>
+      <div><b>4 dimensions marketing</b>Produit & service · Distribution · Prix · Communication.</div>
+    </div>
+    <p>Beaucoup d'internationalisations échouent par manque de préparation interne, pas par mauvais choix de marché. Le <b>SWOT</b> relie tout : S&W viennent du diagnostic interne, O&T de l'analyse externe.</p>
+    <h3>Comment entrer : 5 modes</h3>
+    <table class="stack"><thead><tr><th>Mode</th><th>Avantage</th><th>Limite</th><th>Exemple</th></tr></thead><tbody>
+      <tr><td>Export</td><td>Simple, peu coûteux</td><td>Moins de contrôle</td><td>Vin français en Chine</td></tr>
+      <tr><td>Licence / franchise</td><td>Expansion rapide</td><td>Contrôle qualité</td><td>McDonald's</td></tr>
+      <tr><td>Partenariat / JV</td><td>Savoir local</td><td>Conflits possibles</td><td>IKEA en Inde</td></tr>
+      <tr><td>FDI</td><td>Contrôle total</td><td>Cher, risqué</td><td>Usines Toyota en Europe</td></tr>
+      <tr><td>Digital</td><td>Rapide, peu d'investissement</td><td>Dépend d'internet</td><td>Netflix</td></tr>
+    </tbody></table>
+    <h3>Comment vendre : glocalisation et 4P</h3>
+    <p class="def"><b>Glocalisation</b> : think global, act local. On garde une identité de marque cohérente et on adapte produit, prix, distribution et promotion.</p>
+    <ul>
+      <li><b>Produit</b> : standardisation pour la tech et le luxe (iPhone, Rolex) ; adaptation pour l'alimentaire et les secteurs régulés (McDonald's en Inde, volant à droite au Royaume-Uni). Facteurs : religion, climat, revenus, goûts, mode de vie.</li>
+      <li><b>Prix</b> : standardisé / ethnocentrique (Apple, Louis Vuitton) ou adapté / polycentrique (Netflix, Spotify moins chers selon les pays). Facteurs : transport, taux de change, économie locale, droits de douane, revenus. Les <b>7C</b> : Costs, Competitors, Currency, Customers, Channels, Cultural differences, Control by government.</li>
+      <li><b>Place</b> : directe (marque → client) ou indirecte (marque → partenaire → client). Intensive (beaucoup de points de vente, produits bon marché), sélective (quelques points de vente), exclusive (un seul, produit cher). L'omnicanal intègre tous les canaux pour une expérience fluide (Amazon).</li>
+      <li><b>Promotion</b> : message global (Coca-Cola, Nike « Just Do It ») ou adapté (Japon : communauté et harmonie ; États-Unis : réussite individuelle). Langue, religion, symboles, politique, histoire.</li>
+    </ul>
+    <h3>Hofstede : 6 dimensions culturelles</h3>
+    <div class="grid2">
+      <div><b>Power distance</b>Acceptation de la hiérarchie.</div>
+      <div><b>Individualism vs collectivism</b>Culture du « I » ou du « We ».</div>
+      <div><b>Masculinity vs femininity</b>Compétition et réussite vs coopération et qualité de vie.</div>
+      <div><b>Uncertainty avoidance</b>Besoin de règles et de planification vs flexibilité.</div>
+      <div><b>Long-term orientation</b>Planification long terme vs court terme.</div>
+      <div><b>Indulgence vs restraint</b>Liberté de profiter vs contrôle plus strict.</div>
+    </div>
+    <h3>Comment mesurer : SMART</h3>
+    <p><b>S</b>pecific (« 1 000 clients payants à Paris ») · <b>M</b>easurable (« 50 000 abonnés Instagram ») · <b>A</b>ttainable (réaliste pour tes ressources) · <b>R</b>elevant (cohérent avec la stratégie) · <b>T</b>imely (« d'ici 12 mois »).</p>
+    <p class="def">Phrase de synthèse : “We recommend launching [company] in [city], targeting [segment], through [entry mode] with a coherent [4Ps] strategy — because [evidence].”</p>
+    <div class="exam"><span class="hand">À retenir pour l'exam</span><ul>
+      <li>Q4 « standardiser ou adapter » = glocalisation + 4P avec un indice du cas par argument.</li>
+      <li>Q6 « mode d'entrée » = arbitrage contrôle / risque / ressources / savoir local, puis une alternative.</li>
+      <li>Infrastructure → Place ; pouvoir d'achat → Price ; culture → Promotion (Hofstede).</li>
+    </ul></div>
+  </article>
+  </div>
+
+  <div class="lng" data-l="en">
+  <article class="card margin ses" id="e1">
+    <span class="tag">Session 1</span>
+    <h2>Introduction to international entrepreneurship</h2>
+    <p class="qq">What makes a venture “international”, why go, when, and why it is difficult.</p>
+    <h3>Definitions</h3>
+    <p class="def"><b>Entrepreneurship</b>: “the pursuit of opportunity beyond the resources you currently control” (Stevenson, 2013).<br><b>International entrepreneurship</b>: “the discovery, enactment, evaluation and exploitation of opportunities across national borders to create future goods and services” (Oviatt & McDougall, 2005).</p>
+    <p>International entrepreneurship is not just exporting: the international dimension can come from customers, markets, suppliers, talent, capital or partners.</p>
+    <h3>International business vs international entrepreneurship</h3>
+    <table class="stack"><thead><tr><th>International business</th><th>International entrepreneurship</th></tr></thead><tbody>
+      <tr><td>Established firms</td><td>New and young ventures</td></tr>
+      <tr><td>Resources available</td><td>Resource constraints</td></tr>
+      <tr><td>Existing organization</td><td>Organization being built</td></tr>
+      <tr><td>International expansion</td><td>Opportunity pursuit</td></tr>
+      <tr><td>Risk can be estimated, managerial decision</td><td>High uncertainty, entrepreneurial decision</td></tr>
+    </tbody></table>
+    <h3>Why go international: four reasons</h3>
+    <div class="grid2">
+      <div><b>Market-seeking</b>There are customers abroad: larger or faster-growing markets, niches, following existing customers.</div>
+      <div><b>Resource-seeking</b>There are resources abroad we need: talent, technology, knowledge, suppliers, capital.</div>
+      <div><b>Strategic asset / network-seeking</b>Being there gives us something we cannot easily build alone: partners, distribution networks, ecosystems, legitimacy, alliances.</div>
+      <div><b>Efficiency-seeking</b>We can organize activities better internationally: production costs, specialized capabilities, supply chains, scale.</div>
+    </div>
+    <h3>Push or pull</h3>
+    <div class="grid2">
+      <div><b>Pull: something abroad attracts us</b>Growing market, customer demand, partner opportunity, technology, talent, investor, network.</div>
+      <div><b>Push: something at home pushes us out</b>Small domestic market, slow growth, strong competition, regulatory constraints, limited resources, economic conditions.</div>
+    </div>
+    <p>For some ventures, internationalization is not a later growth strategy: it is part of the original business model (e.g. Plug'Heur, a startup launched by Kedgers in Bordeaux).</p>
+    <h3>When: Uppsala vs Born Global</h3>
+    <table class="stack"><thead><tr><th></th><th>Uppsala</th><th>Born global / INV</th></tr></thead><tbody>
+      <tr><td>When</td><td>Gradually</td><td>From or near inception</td></tr>
+      <tr><td>Starting point</td><td>Domestic market</td><td>An international opportunity</td></tr>
+      <tr><td>Markets</td><td>Closer ones first</td><td>Multiple markets early</td></tr>
+      <tr><td>Mechanism</td><td>Experiential learning</td><td>Knowledge, capabilities, networks</td></tr>
+      <tr><td>Commitment</td><td>Increases progressively</td><td>Early international commitment</td></tr>
+      <tr><td>Logic</td><td>Learn, then commit</td><td>International from the outset</td></tr>
+    </tbody></table>
+    <p>Uppsala's five stages: no regular exports → irregular exports → sales subsidiary or agent → manufacturing subsidiary → fully integrated global operations. Each step raises market knowledge and resource commitment. Firms do not enter everywhere at once because of lack of knowledge, uncertainty and the wish to start small.</p>
+    <h3>Why it is difficult: liability of foreignness</h3>
+    <p>Foreign firms face additional costs and disadvantages simply because they are foreign. The local competitor already knows the customers, rules, distributors and unwritten rules.</p>
+    <div class="grid2">
+      <div><b>Unfamiliarity</b>“We don't know them”: customers, regulation, business practices.</div>
+      <div><b>Relational disadvantage</b>“We don't know anyone”: limited networks, harder access to partners, distributors, institutions.</div>
+      <div><b>Lack of legitimacy</b>“They don't know us”: unknown brand, lack of trust, potential discrimination.</div>
+    </div>
+    <p><b>Visible costs</b>: transport, translation, legal compliance, travel, local offices. <b>Hidden costs</b>: learning the market, finding reliable partners, building trust, understanding informal practices, adapting the offer, making mistakes, coordinating across borders.</p>
+    <div class="exam"><span class="hand">Key points for the exam</span><ul>
+      <li>Quote Oviatt & McDougall when asked what IE is.</li>
+      <li>For any late or foreign entrant (BoltFood), name the type of liability of foreignness and the remedy (local partners = social capital).</li>
+      <li>Link the expansion pace to Uppsala (start with one city, then expand).</li>
+    </ul></div>
+  </article>
+
+  <article class="card margin ses" id="e2">
+    <span class="tag">Session 2</span>
+    <h2>Global trends reshaping international entrepreneurship</h2>
+    <p class="qq">Can anyone sell anywhere? Can a small team operate globally? Is the world one big market? Who changes the rules?</p>
+    <h3>Four families of trends</h3>
+    <div class="grid2">
+      <div><b>Technological infrastructure</b>About 67% of the world online by 2025, cloud computing, app stores: distributing an app is easy.</div>
+      <div><b>Demographics</b>Youth bulge in Africa, Asia, Latin America; digital-native generations; global culture of sharing.</div>
+      <div><b>Economic & market trends</b>Freemium model, social media advertising boom, creator economy as a low-cost international channel.</div>
+      <div><b>Regulatory & institutional</b>Early openness to foreign apps, then data regulation; localization strategies.</div>
+    </div>
+    <h3>1. Can anyone sell anywhere?</h3>
+    <p>The “starter pack”: store (Shopify), reach (TikTok, Instagram), pay (Stripe, PayPal), ship (DHL), create (Canva), translate (AI, DeepL), connect (WhatsApp, Zoom), host (cloud).</p>
+    <p class="def">The key shift: internationalization increasingly requires <b>access to</b> infrastructure, not <b>ownership of</b> infrastructure.</p>
+    <p><b>Gymshark case</b>: started in 2012 by Ben Francis (19) with no funding; fitness creators shared the products; today customers in 200+ countries. Digital communities can become international before formal international structures do.</p>
+    <h3>2. Can a small team operate globally?</h3>
+    <p>With €5,000 and AI, a founder can understand a market (competitors, reviews, prices), localize the website, prospect and handle support. But tools reduce the cost of testing; they do not automatically create trust, product–market fit or local relationships.</p>
+    <h3>3. Is the world one big market?</h3>
+    <p>A product can cross borders digitally, but its costs stay exposed to real-world shocks (e.g. a 30% tariff on a sneaker designed in France, made in Vietnam, sold in the US). Shein and Temu depend partly on how low-value parcels are treated at customs: when the EU tightens the rules, unit economics change overnight.</p>
+    <div class="grid2">
+      <div><b>Offshoring</b>Farther away, for cost or capabilities.</div>
+      <div><b>Nearshoring</b>Closer, for speed and resilience.</div>
+      <div><b>Reshoring</b>Bring the activity back home.</div>
+      <div><b>Friendshoring</b>Politically aligned countries.</div>
+    </div>
+    <h3>4. Who changes the rules?</h3>
+    <p>Regulation can create an opportunity: problem (plastic waste) → rule change (EU Single-Use Plastics Directive) → new need → opportunity. <b>Notpla</b> develops seaweed-based packaging.</p>
+    <p class="def">Technology changes <b>how</b> we reach the world. AI changes <b>what</b> a small team can do. Geopolitics changes <b>where</b> we operate. Society and regulation change <b>what</b> customers and markets need.</p>
+    <div class="exam"><span class="hand">Key points for the exam</span><ul>
+      <li>These trends feed the T (technological), L (legal) and P (political) parts of a PESTEL.</li>
+      <li>In Kenya: smartphones, M-Pesa and a young population are favourable trends for BoltFood.</li>
+    </ul></div>
+  </article>
+
+  <article class="card margin ses" id="e3">
+    <span class="tag">Session 3</span>
+    <h2>International business opportunities and entry modes</h2>
+    <p class="qq">A big market is not necessarily a good opportunity.</p>
+    <p>Market size (e.g. China's 1.4 billion people) tells you where to look, not whether customers need your solution or whether you can capture value (Ghemawat, 2001; Cavusgil, Kiyak & Yeniyurt, 2004).</p>
+    <h3>What is an opportunity?</h3>
+    <p><b>Discover</b> (notice a problem, change or gap) → <b>Evaluate</b> (attractive and feasible?) → <b>Exploit</b> (mobilize resources and act). Shane & Venkataraman (2000).</p>
+    <p><b>Anatomy</b>: Problem/need · Customers · Value · Gap · Access. If one is missing, you have a trend or an idea, not yet an opportunity.</p>
+    <p><b>Context</b>: customer, institutional, competitive, resource, technological. Same idea + different context = different opportunity.</p>
+    <h3>Does the opportunity travel?</h3>
+    <ul><li>Does the <b>problem</b> exist there?</li><li>Does the <b>solution</b> work?</li><li>Does the <b>business model</b> hold (pricing, channels, economics)?</li><li>Does the <b>venture</b> fit (resources, network, legitimacy)?</li></ul>
+    <p>Often the problem travels but the solution or business model must change (Johanson & Vahlne, 2009).</p>
+    <h3>The best market ≠ the best market for us</h3>
+    <p class="def">Opportunity priority = <b>market attractiveness × ability to capture value</b>.</p>
+    <div class="grid2">
+      <div><b>Market attractiveness</b>Size and growth, strength of need, willingness to pay, competitive intensity, industry economics.</div>
+      <div><b>Ability to capture it</b>Access to customers, regulation and distance, networks and partners, resources required, fit with capabilities.</div>
+    </div>
+    <table class="stack"><thead><tr><th>Matrix</th><th>Low ability</th><th>High ability</th></tr></thead><tbody>
+      <tr><td>High attractiveness</td><td>Investigate</td><td>Priority</td></tr>
+      <tr><td>Low attractiveness</td><td>Low priority</td><td>Opportunistic</td></tr>
+    </tbody></table>
+    <p>Market data tells you where to look; customer evidence tells you whether an opportunity exists. Macro attractiveness is a hypothesis generator, not proof of demand.</p>
+    <h3>Entry modes</h3>
+    <p>From least to most commitment: exporting → licensing / franchising → joint venture → FDI (wholly-owned subsidiary). FDI is an ownership stake in a foreign company or project. The Gojek case contrasts a wholly-owned subsidiary (full control, all the risk) with a joint venture (local knowledge, shared risk, possible conflicts). Pros and cons in detail in Session 6.</p>
+    <p class="def">Spot → Compare → Test → Decide. Test your assumptions before committing resources.</p>
+    <div class="exam"><span class="hand">Key points for the exam</span><ul>
+      <li>“Attractiveness × ability to capture value” fits almost every market analysis question.</li>
+      <li>“Does the business model travel?” justifies adaptation (BoltFood: cards → M-Pesa).</li>
+    </ul></div>
+  </article>
+
+  <article class="card margin ses" id="e5">
+    <span class="tag">Session 5</span>
+    <h2>Market research, competition and STP</h2>
+    <p class="qq">Is the market really attractive for THIS company? Against whom? For whom?</p>
+    <h3>Start with the company</h3>
+    <p>Snapshot: offer and value, customer and positioning, business model, resources and capabilities, international experience. Strengths and weaknesses = internal; opportunities and threats = external.</p>
+    <p class="def">A fact is not yet a strength. “70% of our sales are online” is a strength only if customers in the target market buy online.</p>
+    <h3>Decision-first market research</h3>
+    <p>Question → Search → Verify → Analyse → Implication. Start with a business question, not a Google search. NOVA example: “Can NOVA compete in South Korea with €35–60 premium natural skincare, mainly online, within €1M and 18 months?”</p>
+    <p><b>Strong evidence is</b>: relevant, specific, reliable, comparable, recent, triangulated (at least 2 independent sources).</p>
+    <div class="grid2">
+      <div><b>Primary research</b>New evidence you collect: interviews, surveys, observations, experts.</div>
+      <div><b>Secondary research</b>Existing information: reports, statistics, competitors, reviews.</div>
+    </div>
+    <p>Source levels: 1. authoritative data (INSEE, Eurostat, World Bank, OECD) · 2. industry data (Statista, Nielsen, trade associations) · 3. company and competitor data · 4. market signals (Google Trends, reviews, social media). AI is not a source: verify the original.</p>
+    <h3>Market attractiveness and PESTEL</h3>
+    <p>Four filters: <b>Market</b> (potential), <b>Customers</b> (fit), <b>Competition</b> (space to win), <b>Access</b> (can we enter and operate?). PESTEL is one tool that generates evidence about the external environment.</p>
+    <p class="def">A good PESTEL identifies the factors that could change the decision. Weak: “The industry is regulated.” Useful: “A key ingredient needs extra approval: cost, time-to-market, adaptation.”</p>
+    <p>Verdict: <b>strong fit</b>, <b>conditional fit</b> (attractive only if specific conditions are solved) or <b>weak fit</b>.</p>
+    <h3>Competition analysis</h3>
+    <div class="grid2">
+      <div><b>Direct</b>Similar offer, same need.</div>
+      <div><b>Indirect</b>Different offer, same need.</div>
+      <div><b>Substitute</b>Another way to solve the need.</div>
+    </div>
+    <p><b>Porter's Five Forces</b>: rivalry, new entrants, buyer power, supplier power, substitutes. Pick the two priority forces and explain why they matter. <b>Mini benchmark</b>: 2 direct competitors, 3 to 5 criteria that matter to customers, scores from 1 to 10 backed by evidence, “?” when evidence is missing.</p>
+    <h3>STP</h3>
+    <ul>
+      <li><b>Segmentation</b>: 3 segments combining needs and buying behaviours, not just age or city.</li>
+      <li><b>Targeting</b>: 4 criteria: market potential, accessibility, competitive opportunity, company fit. Then an evidence-based persona.</li>
+      <li><b>Positioning</b>: “For [target], [brand] is the [category] that [value proposition] because [reason to believe].”</li>
+    </ul>
+    <div class="exam"><span class="hand">Key points for the exam</span><ul>
+      <li>Q1 of the 2025/26 exam = targeted PESTEL + opportunities and threats + verdict.</li>
+      <li>Q5 = full STP with the positioning statement and the difference from each competitor.</li>
+    </ul></div>
+  </article>
+
+  <article class="card margin ses" id="e6">
+    <span class="tag">Session 6</span>
+    <h2>From market analysis to market entry</h2>
+    <p class="qq">Where to launch? Are we ready? How do we enter? How do we sell? How do we measure?</p>
+    <h3>Where: choosing the city</h3>
+    <p>The strongest market is not always the largest city: follow the target, and consider competition, channels and feasibility.</p>
+    <table class="stack"><thead><tr><th>Criterion</th><th>Weight</th></tr></thead><tbody>
+      <tr><td>Target customer potential</td><td>30%</td></tr><tr><td>Competitive opportunity</td><td>25%</td></tr><tr><td>Access to channels</td><td>25%</td></tr><tr><td>Launch feasibility</td><td>20%</td></tr>
+    </tbody></table>
+    <p><b>Concentration vs dispersion</b>: 1 segment + 1 country = concentration; several segments and/or several countries = dispersion.</p>
+    <h3>Are we ready: export diagnostic</h3>
+    <div class="grid2">
+      <div><b>4 structural dimensions</b>Production & supply · Finance · Logistics · Organization & HR.</div>
+      <div><b>4 marketing dimensions</b>Product & service · Distribution · Price · Communication.</div>
+    </div>
+    <p>Internationalization often fails because of internal unpreparedness, not market choice. <b>SWOT</b> connects the dots: S&W come from the internal diagnostic, O&T from the external analysis.</p>
+    <h3>How to enter: five modes</h3>
+    <table class="stack"><thead><tr><th>Mode</th><th>Advantage</th><th>Limit</th><th>Example</th></tr></thead><tbody>
+      <tr><td>Exporting</td><td>Simple, low cost</td><td>Less control</td><td>French wine in China</td></tr>
+      <tr><td>Licensing / franchising</td><td>Fast expansion</td><td>Quality control issues</td><td>McDonald's</td></tr>
+      <tr><td>Partnership / JV</td><td>Local knowledge</td><td>Possible conflicts</td><td>IKEA in India</td></tr>
+      <tr><td>FDI</td><td>Full control</td><td>Expensive, risky</td><td>Toyota plants in Europe</td></tr>
+      <tr><td>Digital entry</td><td>Fast, low investment</td><td>Depends on internet use</td><td>Netflix</td></tr>
+    </tbody></table>
+    <h3>How to sell: glocalization and the 4Ps</h3>
+    <p class="def"><b>Glocalization</b>: think global, act local. Keep a consistent global brand identity and adapt product, price, place and promotion.</p>
+    <ul>
+      <li><b>Product</b>: standardization for technology and luxury (iPhone, Rolex); adaptation for food and regulated industries (McDonald's in India, steering wheel on the right in the UK). Factors: religion, climate, income, taste, lifestyle.</li>
+      <li><b>Price</b>: standardized / ethnocentric (Apple, Louis Vuitton) or adapted / polycentric (Netflix, Spotify cheaper in some countries). Factors: transport, exchange rates, local economy, tariffs, income. The <b>7Cs</b>: Costs, Competitors, Currency, Customers, Channels, Cultural differences, Control by government.</li>
+      <li><b>Place</b>: direct (brand → customer) or indirect (brand → partner → customer). Intensive (many outlets, low-priced products), selective (a few outlets), exclusive (a single outlet, high-priced product). Omnichannel integrates all channels for a seamless experience (Amazon).</li>
+      <li><b>Promotion</b>: one global message (Coca-Cola, Nike “Just Do It”) or adapted (Japan: community and harmony; US: individual success). Language, religion, symbols, politics, history.</li>
+    </ul>
+    <h3>Hofstede's six cultural dimensions</h3>
+    <div class="grid2">
+      <div><b>Power distance</b>Acceptance of hierarchy.</div>
+      <div><b>Individualism vs collectivism</b>“I” culture vs “We” culture.</div>
+      <div><b>Masculinity vs femininity</b>Success and competition vs cooperation and quality of life.</div>
+      <div><b>Uncertainty avoidance</b>Need for rules and planning vs flexibility.</div>
+      <div><b>Long-term orientation</b>Future planning vs short-term focus.</div>
+      <div><b>Indulgence vs restraint</b>Freedom to enjoy life vs stricter control.</div>
+    </div>
+    <h3>How to measure: SMART</h3>
+    <p><b>S</b>pecific (“1,000 paying customers in Paris”) · <b>M</b>easurable (“50,000 Instagram followers”) · <b>A</b>ttainable (realistic for your resources) · <b>R</b>elevant (fits the strategy) · <b>T</b>imely (“within 12 months”).</p>
+    <p class="def">Summary sentence: “We recommend launching [company] in [city], targeting [segment], through [entry mode] with a coherent [4Ps] strategy — because [evidence].”</p>
+    <div class="exam"><span class="hand">Key points for the exam</span><ul>
+      <li>Q4 “standardize or adapt” = glocalization + 4Ps, with one case clue per argument.</li>
+      <li>Q6 “entry mode” = trade-off between control, risk, resources and local knowledge, then one alternative.</li>
+      <li>Infrastructure → Place; purchasing power → Price; culture → Promotion (Hofstede).</li>
+    </ul></div>
+  </article>
+  </div>
+</section>
 
 <section class="view" id="v-qcm">
   <div class="bar">
@@ -420,8 +868,15 @@ caseBox.addEventListener('input',e=>{if(e.target.tagName!=='TEXTAREA')return;con
 caseBox.addEventListener('change',e=>{if(e.target.type!=='checkbox')return;const t=LS.get('tk_'+cur,{});t[e.target.dataset.q+'_'+e.target.dataset.j]=e.target.checked;LS.set('tk_'+cur,t);calc()});
 
 /* ---------- ROUTING ---------- */
-const views=['qcm','cartes','cas','methode'];
-function route(){const h=location.hash.slice(1),v=views.includes(h)?h:'qcm';views.forEach(x=>document.getElementById('v-'+x).classList.toggle('on',x===v));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v))}
+const views=['cours','qcm','cartes','cas','methode'];
+let lang=LS.get('lang','fr');
+function setLang(l){lang=l;LS.set('lang',l);document.querySelectorAll('.lng').forEach(d=>d.classList.toggle('on',d.dataset.l===l));document.querySelectorAll('[data-lang]').forEach(b=>{b.classList.toggle('on',b.dataset.lang===l);b.setAttribute('aria-pressed',b.dataset.lang===l)})}
+setLang(lang);
+document.querySelector('.toc').addEventListener('click',e=>{
+  const lb=e.target.closest('[data-lang]');if(lb){setLang(lb.dataset.lang);return}
+  const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();
+  const id=(lang==='en'?'e':'c')+a.dataset.go.slice(1);document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'})});
+function route(){const h=location.hash.slice(1),v=views.includes(h)?h:'cours';views.forEach(x=>document.getElementById('v-'+x).classList.toggle('on',x===v));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v))}
 window.addEventListener('hashchange',route);
 route();startQ();hist();filtF(false);renderCases();
 }
