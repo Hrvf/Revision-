@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3634a3">
+<title>L'essentiel IPM</title>
+<link rel="stylesheet" href="apple.css">
+<style>
+/* VOICE: coach direct, phrases courtes, mots-clés en anglais
+   IDEA: une story Instagram de révision, un écran = une idée
+   PICTURE: le nœud MPM 3 × 3 dessiné en grand
+   COLOUR and TYPE: dégradé indigo de la matière, cartes blanches ; police système
+   LAYOUT: barres de progression en haut, carte centrale, touche à gauche ou à droite */
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:linear-gradient(160deg,#5e5ce6,#3634a3 60%,#1f1d6b);color:#000;min-height:100vh;font:17px/1.45 -apple-system,system-ui,sans-serif;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.st{position:fixed;inset:calc(env(safe-area-inset-top) + 58px) 0 0;display:flex;flex-direction:column;padding:10px max(14px,env(safe-area-inset-left)) calc(14px + env(safe-area-inset-bottom))}
+.bars{display:flex;gap:4px;max-width:640px;width:100%;margin:0 auto}
+.bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}
+.bars i b{display:block;height:100%;background:#fff;width:0}
+.bars i.on b{width:100%}
+.top{display:flex;justify-content:space-between;color:rgba(255,255,255,.85);font-size:13px;font-weight:600;max-width:640px;width:100%;margin:8px auto 10px}
+.card{flex:1;max-width:640px;width:100%;margin:0 auto;background:#fff;border-radius:26px;padding:24px 22px;overflow:auto;box-shadow:0 20px 50px -20px rgba(0,0,0,.5);animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
+.k{display:inline-block;font-size:12px;font-weight:700;color:#5856d6;background:#ecebff;border-radius:99px;padding:3px 10px;margin-bottom:10px}
+h1{font-size:30px;line-height:1.1;letter-spacing:-.025em;margin:0 0 12px}
+h2{font-size:24px;line-height:1.15;letter-spacing:-.02em;margin:0 0 12px}
+p{margin:8px 0}ul{margin:8px 0;padding-left:20px}li{margin:7px 0}
+.f{background:#f2f2f7;border-radius:14px;padding:12px 14px;margin:10px 0;font-weight:600;font-variant-numeric:tabular-nums}
+.f small{display:block;font-weight:400;color:#6e6e73;font-size:14px;margin-top:2px}
+.en{color:#5856d6;font-weight:600}
+.trap{background:#fff1f0;border-radius:14px;padding:12px 14px;margin:12px 0;font-size:16px}
+.trap b{color:#d70015}
+.ok{background:#e9f9ee;border-radius:14px;padding:12px 14px;margin:12px 0;font-size:16px}
+.node{display:grid;grid-template-columns:repeat(3,1fr);border:2.5px solid #1c1c1e;border-radius:14px;overflow:hidden;max-width:330px;margin:14px auto;text-align:center;font-weight:700}
+.node div{padding:12px 4px;border:1px solid #c7c7cc}.node small{display:block;font-weight:500;font-size:12px;color:#6e6e73}
+.node .mid{grid-column:1/4;background:#ecebff;font-size:18px}
+.big{font-size:46px;font-weight:800;letter-spacing:-.03em;line-height:1;margin:6px 0}
+.tap{position:fixed;top:44px;bottom:0;width:30%;z-index:2;background:none;border:0;cursor:pointer}
+.tap.l{left:0}.tap.r{right:0;width:70%}
+.nav{display:flex;gap:10px;max-width:640px;width:100%;margin:12px auto 0;position:relative;z-index:3}
+.nav button,.nav a{flex:1;min-height:48px;border:0;border-radius:14px;font:600 16px -apple-system,system-ui,sans-serif;background:rgba(255,255,255,.18);color:#fff;text-decoration:none;display:grid;place-items:center;cursor:pointer}
+.nav .w{background:#fff;color:#3634a3}
+.links{display:grid;gap:10px;margin-top:14px;position:relative;z-index:3}
+.links a{display:block;background:#5856d6;color:#fff;text-decoration:none;border-radius:14px;padding:14px 16px;font-weight:600;text-align:center}
+.links a.s{background:#f2f2f7;color:#3634a3}
+</style></head>
+<body data-mod="ipm">
+<nav class="hubbar" aria-label="Retour"><a href="../index.html#subjects"><svg viewBox="0 0 13 21" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2 2.5 10.5 11 19"/></svg>Matières</a><b>L'essentiel IPM</b></nav>
+<div class="st">
+  <div class="bars" id="bars"></div>
+  <div class="top"><span id="ttl"></span><span id="num"></span></div>
+  <article class="card" id="card" aria-live="polite"></article>
+  <div class="nav"><button id="prev">‹ Précédent</button><button class="w" id="next">Suivant ›</button></div>
+</div>
+<script>
+{
+const S=[
+["Avant de commencer",`<h1>L'essentiel IPM en 17 écrans</h1>
+<div class="f">Lundi 14 décembre · 14 h 30 · salle 1613<small>Groupe I à Z · 60 min sur les ordinateurs de l'école</small></div>
+<ul><li>QCM et réponses courtes, <b>sans pénalité ni point partiel</b>.</li><li>Calculatrice simple, stylos, règle, feuilles blanches, carte d'identité.</li><li><b>Earned Value : hors examen</b> (info du 9 décembre).</li></ul>
+<p>Touche à droite pour avancer, à gauche pour revenir.</p>`],
+["1 · Les bases",`<h2>Projet, programme, portefeuille</h2>
+<div class="f"><span class="en">Project</span> = temporaire, unique, un début et une fin<small>Objectif clair · quelque chose de nouveau · livrables mesurables</small></div>
+<div class="f"><span class="en">Program</span> = plusieurs projets liés, sans fin définie</div>
+<div class="f"><span class="en">Portfolio</span> = au-dessus, géré globalement, stratégique</div>
+<p>Tout le reste du travail = <span class="en">ongoing operations</span>.</p>`],
+["1 · Les bases",`<h2>Cycle de vie, triangle, organisations</h2>
+<ul><li><b>Cycle de vie</b> : Conception → Definition (<span class="en">PLAN</span>) → Initiation → Implementation (<span class="en">DO</span>) → Evaluation (<span class="en">REVIEW</span>).</li>
+<li><b>Triangle</b> : fast + good, good + cheap ou cheap + fast. <b>Jamais les trois.</b></li>
+<li><b>Organisations</b> : fonctionnelle (très courante), projetisée (courante), matricielle (rare).</li></ul>`],
+["2 · Scope",`<h2>Le périmètre (<span class="en">scope</span>)</h2>
+<p><b>4 problèmes de scope</b> : objectifs flous, demandes implicites, changements en cours (<span class="en">scope creep</span>), objectifs impossibles.</p>
+<p><b>4 quadrants</b> : Traditional (objectif et solution clairs) · Agile (solution floue) · New Tech (objectif flou) · Extreme (les deux flous).</p>
+<p><b>Dépendances</b> : <span class="en">mandatory</span> (hard) · <span class="en">discretionary</span> · <span class="en">external</span>.</p>`],
+["4 · PERT-MPM",`<h2>Le nœud 3 × 3 (MPM, <span class="en">activity-on-node</span>)</h2>
+<div class="node"><div>ES<small>early start</small></div><div>Durée</div><div>EF<small>early finish</small></div>
+<div class="mid">Tâche X<small>marge libre</small></div>
+<div>LS<small>late start</small></div><div>Marge totale<small>+ drag</small></div><div>LF<small>late finish</small></div></div>
+<p>Ligne du haut = au plus tôt. Ligne du bas = au plus tard. Le cours utilise ce format (celui de MS Project).</p>`],
+["4 · PERT-MPM",`<h2>Aller : de gauche à droite</h2>
+<div class="f">ES = le <b>plus grand</b> EF des prédécesseurs</div>
+<div class="f">EF = ES + durée</div>
+<p>La première tâche commence à 0. Le EF de la dernière tâche = la durée du projet.</p>
+<div class="trap"><b>Piège</b> : quand deux flèches arrivent sur une tâche, prends le <b>max</b>, pas la somme.</div>`],
+["4 · PERT-MPM",`<h2>Retour : de droite à gauche</h2>
+<div class="f">LF = le <b>plus petit</b> LS des successeurs</div>
+<div class="f">LS = LF − durée</div>
+<p>La dernière tâche : LF = EF (la durée du projet).</p>
+<div class="trap"><b>Piège</b> : au retour, c'est le <b>min</b>. Aller = max, retour = min.</div>`],
+["4 · PERT-MPM",`<h2>Les marges et le chemin critique</h2>
+<div class="f">Marge totale = LS − ES = LF − EF<small>Retard possible sans décaler la fin du projet</small></div>
+<div class="f">Marge libre = plus petit ES des successeurs − EF<small>Retard possible sans décaler la tâche suivante</small></div>
+<div class="ok"><b>Chemin critique</b> = le plus long chemin = les tâches à <b>marge totale nulle</b>. Il en existe toujours au moins un.</div>
+<p>Une tâche qui prend plus de retard que sa marge totale décale tout le projet de la différence.</p>`],
+["4 · PERT-MPM",`<h2>Drag, crashing, fast tracking</h2>
+<ul><li><b>Drag</b> (seulement sur le chemin critique) : sans tâche en parallèle, drag = durée. Sinon, le plus petit entre la durée et la plus petite marge totale du chemin parallèle.</li>
+<li><span class="en">Crashing</span> : raccourcir des tâches critiques en ajoutant des ressources. Vise d'abord les plus gros drags.</li>
+<li><span class="en">Fast tracking</span> : faire des tâches en parallèle.</li>
+<li><span class="en">Lead</span> = chevauchement (−) · <span class="en">Lag</span> = attente (+), ex. FF+3.</li></ul>`],
+["4 · Le Projet Ω",`<h2>Le Projet Ω à connaître par cœur</h2>
+<div class="big">50 jours</div>
+<div class="f">Chemin critique : C – G – J</div>
+<div class="f">Chemin parallèle A – E – I : marge de 4<small>Donc drag = 4 pour C, G et J</small></div>
+<p>Refais-le sur papier sans regarder, puis compare avec le tableau du chapitre 4.</p>`],
+["4 · PERT à 3 estimations",`<h2>O, M, P</h2>
+<div class="f">Durée attendue = (O + 4M + P) / 6</div>
+<div class="f">Écart-type = (P − O) / 6 · Variance = écart-type²</div>
+<p><b>Exemple</b> : O = 2, M = 4, P = 12</p>
+<div class="ok">(2 + 16 + 12) / 6 = <b>5 jours</b> · écart-type = 10 / 6 = <b>1,67</b> · variance ≈ <b>2,78</b></div>
+<div class="trap"><b>Piège</b> : le M compte 4 fois. N'oublie pas de multiplier.</div>`],
+["5 · TRAL2",`<h2>Le cas TRAL2 (Gantt avec contraintes)</h2>
+<p>Ligne de camions à Itaborai (Brésil), 175 M$, 15 tâches de A à O. Une seule modification de bâtiment à la fois.</p>
+<div class="ok"><b>La clé</b> : commence par le bâtiment qui a la plus longue suite après sa modification. Peinture K + L = 4 mois, donc <b>peinture d'abord</b>.</div>
+<div class="f">Ordre F, C, D, E = 20 mois<small>Ordre C, D, E, F (assemblage d'abord) = 22 mois</small></div>`],
+["7 · Risque",`<h2>Mesurer un risque</h2>
+<p>Risque = événement incertain, à effet <b>positif ou négatif</b>.</p>
+<div class="f">EMV = probabilité × montant<small>Ex. 30 % × −50 000 € = −15 000 €</small></div>
+<div class="f">Sévérité = impact (1-5) × probabilité (1-5), sur 25<small>Risques numérotés par sévérité décroissante</small></div>
+<p>Affinage : P = Pe × Pi (intensité) ou P = Pe × Pnd (non-détection).</p>`],
+["7 · Risque",`<h2>Répondre au risque</h2>
+<ul><li><span class="en">Avoidance</span> : changer le plan.</li><li><span class="en">Transference</span> : sous-traiter, assurer.</li><li><span class="en">Mitigation</span> : réduire l'impact ou la probabilité.</li><li><span class="en">Acceptance</span> : avoir un plan B prêt.</li></ul>
+<div class="f"><span class="en">Contingency reserve</span> = risques identifiés (<span class="en">known unknowns</span>)</div>
+<div class="f"><span class="en">Management reserve</span> = <span class="en">unknown unknowns</span><small>De 5 % (prévisible) à 30 % (logiciel)</small></div>`],
+["7 · Contrats et échecs",`<h2>Contrats, et pourquoi les projets échouent</h2>
+<div class="f">Prix fixe (FFP, FPI) → risque côté <b>vendeur</b></div>
+<div class="f">Cost reimbursable (Cost + FF) → risque côté <b>acheteur</b></div>
+<p><b>Échecs (PMI 2015)</b> : priorités changeantes 40 %, exigences inexactes 38 %, objectifs modifiés 35 %.</p>
+<p>Identifier les risques : historique, brainstorming, Nominal Group Technique, SWOT, experts, checklists.</p>`],
+["9 · Leadership",`<h2>Ce que récompensent les quiz Leadership</h2>
+<div class="f">directing → coaching → facilitation → support</div>
+<ul><li>Équipe compétente et motivée : <b>ne pas intervenir</b>, encourager.</li>
+<li>Problème avec une personne : en parler <b>en privé</b>, chercher la cause avec elle.</li>
+<li>Crise ou enjeu fort : <b>leader actif</b>.</li>
+<li>Décision qui touche l'équipe : <b>consulter</b>, mais garder la responsabilité.</li></ul>`],
+["Le jour J",`<h2>Les 5 réflexes du jour J</h2>
+<ul><li><b>Réponds à tout</b> : il n'y a pas de pénalité.</li>
+<li>Bloqué plus de <b>3 min</b> sur un calcul ? Passe, et reviens-y à la fin.</li>
+<li>Dessine les nœuds vite : aller = max, retour = min.</li>
+<li>Vérifie qu'il y a au moins une tâche avec une marge nulle.</li>
+<li>Pas d'Earned Value à l'examen.</li></ul>
+<div class="links"><a href="ipm.html#calculs">S'entraîner aux calculs</a><a href="ipm.html#examen">Examen blanc 60 min</a><a class="s" href="ipm.html#formules">Fiche Formules</a></div>`]
+];
+const K="ipm_essentiel_pos";let i=0;try{i=Math.min(S.length-1,+localStorage.getItem(K)||0)}catch(e){}
+const bars=document.getElementById("bars");bars.innerHTML=S.map(()=>"<i><b></b></i>").join("");
+function show(){const c=document.getElementById("card");c.style.animation="none";c.offsetHeight;c.style.animation="";
+  c.innerHTML=`<span class="k">${S[i][0]}</span>`+S[i][1];c.scrollTop=0;
+  bars.querySelectorAll("i").forEach((b,k)=>b.classList.toggle("on",k<=i));
+  document.getElementById("ttl").textContent="L'essentiel IPM";document.getElementById("num").textContent=(i+1)+" / "+S.length;
+  document.getElementById("prev").disabled=i===0;document.getElementById("prev").style.opacity=i===0?.4:1;
+  document.getElementById("next").textContent=i===S.length-1?"Recommencer":"Suivant ›";
+  try{localStorage.setItem(K,i)}catch(e){}}
+const go=d=>{i=d>0?(i===S.length-1?0:i+1):Math.max(0,i-1);show()};
+document.getElementById("next").onclick=()=>go(1);document.getElementById("prev").onclick=()=>go(-1);
+document.getElementById("card").addEventListener("click",e=>{if(e.target.closest("a"))return;const r=e.currentTarget.getBoundingClientRect();go(e.clientX-r.left<r.width*.3?-1:1)});
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1)});
+let x0=null;document.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});
+document.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)go(dx<0?1:-1)});
+show();
+}
+</script></body></html>
