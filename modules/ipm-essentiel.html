@@ -19,7 +19,9 @@ body{margin:0;background:linear-gradient(160deg,#5e5ce6,#3634a3 60%,#1f1d6b);col
 .bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}
 .bars i b{display:block;height:100%;background:#fff;width:0}
 .bars i.on b{width:100%}
-.top{display:flex;justify-content:space-between;color:rgba(255,255,255,.85);font-size:13px;font-weight:600;max-width:640px;width:100%;margin:8px auto 10px}
+.seg{display:flex;gap:4px}.seg button{border:0;border-radius:99px;padding:5px 11px;font:600 13px -apple-system,system-ui,sans-serif;background:rgba(255,255,255,.18);color:#fff;cursor:pointer}.seg button[aria-pressed=true]{background:#fff;color:#3634a3}
+.enb{border-top:1px solid #e5e5ea;margin-top:18px;padding-top:14px}.enb::before{content:"English";display:inline-block;font-size:12px;font-weight:700;color:#fff;background:#5856d6;border-radius:99px;padding:3px 10px;margin-bottom:8px}
+.top{display:flex;justify-content:space-between;align-items:center;color:rgba(255,255,255,.85);font-size:13px;font-weight:600;max-width:640px;width:100%;margin:8px auto 10px}
 .card{flex:1;max-width:640px;width:100%;margin:0 auto;background:#fff;border-radius:26px;padding:24px 22px;overflow:auto;box-shadow:0 20px 50px -20px rgba(0,0,0,.5);animation:in .25s ease}
 @keyframes in{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
 .k{display:inline-block;font-size:12px;font-weight:700;color:#5856d6;background:#ecebff;border-radius:99px;padding:3px 10px;margin-bottom:10px}
@@ -49,7 +51,7 @@ p{margin:8px 0}ul{margin:8px 0;padding-left:20px}li{margin:7px 0}
 <nav class="hubbar" aria-label="Retour"><a href="../index.html#subjects"><svg viewBox="0 0 13 21" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2 2.5 10.5 11 19"/></svg>Matières</a><b>L'essentiel IPM</b></nav>
 <div class="st">
   <div class="bars" id="bars"></div>
-  <div class="top"><span id="ttl"></span><span id="num"></span></div>
+  <div class="top"><span class="seg" id="lang"><button data-l="both">FR + EN</button><button data-l="fr">FR</button><button data-l="en">EN</button></span><span id="num"></span></div>
   <article class="card" id="card" aria-live="polite"></article>
   <div class="nav"><button id="prev">‹ Précédent</button><button class="w" id="next">Suivant ›</button></div>
 </div>
@@ -141,12 +143,31 @@ const S=[
 <li>Pas d'Earned Value à l'examen.</li></ul>
 <div class="links"><a href="ipm.html#calculs">S'entraîner aux calculs</a><a href="ipm.html#examen">Examen blanc 60 min</a><a class="s" href="ipm.html#formules">Fiche Formules</a></div>`]
 ];
-const K="ipm_essentiel_pos";let i=0;try{i=Math.min(S.length-1,+localStorage.getItem(K)||0)}catch(e){}
+const EN=[
+`<h1>IPM essentials in 17 screens</h1><div class="f">Monday 14 December · 2:30 pm · room 1613<small>Group I to Z · 60 min on school computers</small></div><ul><li>MCQs and short answers, <b>no penalty, no partial credit</b>.</li><li>Basic calculator, pens, ruler, blank sheets, ID card.</li><li><b>Earned Value: not in the exam</b> (9 December update).</li></ul>`,
+`<h2>Project, program, portfolio</h2><div class="f">Project = temporary, unique, clear start and end<small>Clear objective · something new · measurable deliverables</small></div><div class="f">Program = several related projects, no set end</div><div class="f">Portfolio = above, managed as a whole, strategic</div><p>All other work = ongoing operations.</p>`,
+`<h2>Life cycle, triangle, organisations</h2><ul><li><b>Life cycle</b>: Conception → Definition (PLAN) → Initiation → Implementation (DO) → Evaluation (REVIEW).</li><li><b>Triangle</b>: fast + good, good + cheap or cheap + fast. <b>Never all three.</b></li><li><b>Organisations</b>: functional (very common), projectized (common), matrix (rare).</li></ul>`,
+`<h2>Scope</h2><p><b>4 scope problems</b>: unclear objectives, implicit requests, changes along the way (scope creep), impossible objectives.</p><p><b>4 quadrants</b>: Traditional (clear goal and solution) · Agile (unclear solution) · New Tech (unclear goal) · Extreme (both unclear).</p><p><b>Dependencies</b>: mandatory (hard) · discretionary · external.</p>`,
+`<h2>The 3 × 3 node (activity-on-node)</h2><p>Top row: early start, duration, early finish. Middle: task and free float. Bottom row: late start, total float (+ drag), late finish.</p><p>Top row = earliest. Bottom row = latest. This is the course format (MS Project).</p>`,
+`<h2>Forward pass: left to right</h2><div class="f">ES = the <b>largest</b> EF of the predecessors</div><div class="f">EF = ES + duration</div><p>The first task starts at 0. The last EF = project duration.</p><div class="trap"><b>Trap</b>: when two arrows meet, take the <b>max</b>, not the sum.</div>`,
+`<h2>Backward pass: right to left</h2><div class="f">LF = the <b>smallest</b> LS of the successors</div><div class="f">LS = LF − duration</div><p>Last task: LF = EF (project duration).</p><div class="trap"><b>Trap</b>: backward is <b>min</b>. Forward = max, backward = min.</div>`,
+`<h2>Floats and the critical path</h2><div class="f">Total float = LS − ES = LF − EF<small>Delay allowed without moving the project end</small></div><div class="f">Free float = smallest ES of successors − EF<small>Delay allowed without moving the next task</small></div><div class="ok"><b>Critical path</b> = longest path = tasks with <b>zero total float</b>. There is always at least one.</div>`,
+`<h2>Drag, crashing, fast tracking</h2><ul><li><b>Drag</b> (critical path only): no parallel task → drag = duration. Otherwise, the smaller of the duration and the smallest total float of the parallel path.</li><li>Crashing: shorten critical tasks by adding resources. Target the biggest drags first.</li><li>Fast tracking: run tasks in parallel.</li><li>Lead = overlap (−) · Lag = wait (+), e.g. FF+3.</li></ul>`,
+`<h2>Project Ω, learn it by heart</h2><div class="big">50 days</div><div class="f">Critical path: C – G – J</div><div class="f">Parallel path A – E – I: float of 4<small>So drag = 4 for C, G and J</small></div>`,
+`<h2>Three-point estimate</h2><div class="f">Expected duration = (O + 4M + P) / 6</div><div class="f">Standard deviation = (P − O) / 6 · Variance = SD²</div><div class="ok">O = 2, M = 4, P = 12 → (2 + 16 + 12) / 6 = <b>5 days</b> · SD = <b>1.67</b> · variance ≈ <b>2.78</b></div><div class="trap"><b>Trap</b>: M counts four times.</div>`,
+`<h2>The TRAL2 case (Gantt with constraints)</h2><p>Truck line in Itaborai (Brazil), $175M, 15 tasks A to O. Only one building modification at a time.</p><div class="ok"><b>Key</b>: start with the building that has the longest sequence after its modification. Paint K + L = 4 months, so <b>paint first</b>.</div><div class="f">Order F, C, D, E = 20 months<small>Order C, D, E, F = 22 months</small></div>`,
+`<h2>Measuring a risk</h2><p>Risk = uncertain event, with a <b>positive or negative</b> effect.</p><div class="f">EMV = probability × amount<small>e.g. 30% × −€50,000 = −€15,000</small></div><div class="f">Severity = impact (1-5) × probability (1-5), out of 25</div>`,
+`<h2>Responding to risk</h2><ul><li>Avoidance: change the plan.</li><li>Transference: subcontract, insure.</li><li>Mitigation: reduce impact or probability.</li><li>Acceptance: keep a plan B ready.</li></ul><div class="f">Contingency reserve = identified risks (known unknowns)</div><div class="f">Management reserve = unknown unknowns<small>5% (predictable) to 30% (software)</small></div>`,
+`<h2>Contracts, and why projects fail</h2><div class="f">Fixed price (FFP, FPI) → risk on the <b>seller</b></div><div class="f">Cost reimbursable (Cost + FF) → risk on the <b>buyer</b></div><p><b>Failures (PMI 2015)</b>: changing priorities 40%, inaccurate requirements 38%, changed objectives 35%.</p>`,
+`<h2>What the leadership quizzes reward</h2><div class="f">directing → coaching → facilitation → support</div><ul><li>Skilled, motivated team: <b>do not intervene</b>, encourage.</li><li>Problem with one person: talk <b>in private</b>, find the cause together.</li><li>Crisis or high stakes: <b>active leader</b>.</li><li>Decision affecting the team: <b>consult</b>, keep the responsibility.</li></ul>`,
+`<h2>Exam-day reflexes</h2><ul><li><b>Answer everything</b>: no penalty.</li><li>Stuck over <b>3 min</b> on a calculation? Skip and come back.</li><li>Forward = max, backward = min.</li><li>Check at least one task has zero float.</li><li>No Earned Value in the exam.</li></ul>`];
+const K="ipm_essentiel_pos";let L="both";try{L=localStorage.getItem("ipm_essentiel_lang")||"both"}catch(e){}
+let i=0;try{i=Math.min(S.length-1,+localStorage.getItem(K)||0)}catch(e){}
 const bars=document.getElementById("bars");bars.innerHTML=S.map(()=>"<i><b></b></i>").join("");
 function show(){const c=document.getElementById("card");c.style.animation="none";c.offsetHeight;c.style.animation="";
-  c.innerHTML=`<span class="k">${S[i][0]}</span>`+S[i][1];c.scrollTop=0;
+  const fr=S[i][1],en=EN[i],links=fr.match(/<div class="links">[\s\S]*$/);const enx=en+(L==="en"&&links?links[0]:"");c.innerHTML=`<span class="k">${S[i][0]}</span>`+(L==="en"?enx:L==="fr"?fr:fr+`<div class="enb">${en}</div>`);document.querySelectorAll("#lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));c.scrollTop=0;
   bars.querySelectorAll("i").forEach((b,k)=>b.classList.toggle("on",k<=i));
-  document.getElementById("ttl").textContent="L'essentiel IPM";document.getElementById("num").textContent=(i+1)+" / "+S.length;
+  document.getElementById("num").textContent=(i+1)+" / "+S.length;
   document.getElementById("prev").disabled=i===0;document.getElementById("prev").style.opacity=i===0?.4:1;
   document.getElementById("next").textContent=i===S.length-1?"Recommencer":"Suivant ›";
   try{localStorage.setItem(K,i)}catch(e){}}
@@ -156,6 +177,7 @@ document.getElementById("card").addEventListener("click",e=>{if(e.target.closest
 document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1)});
 let x0=null;document.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});
 document.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)go(dx<0?1:-1)});
+document.getElementById("lang").onclick=e=>{const b=e.target.closest("button");if(!b)return;e.stopPropagation();L=b.dataset.l;try{localStorage.setItem("ipm_essentiel_lang",L)}catch(_){}show()};
 show();
 }
 </script></body></html>
