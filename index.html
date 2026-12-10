@@ -335,7 +335,7 @@ function examDate(k){return S.exams[k]||SUBJ[k].exam||""}
 function renderToday(){
   const t=today(),d=new Date(),h=d.getHours();
   $("today").textContent=d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
-  $("hello").textContent=(h<5||h>=18?"Bonsoir":"Bonjour")+" Hraf";
+  $("hello").textContent="Révisions";
   const weak=Object.values(S.ans).filter(v=>v[0]===0).length;$("weakSub").textContent=weak?weak+" question"+(weak>1?"s":"")+" à refaire":"Les questions ratées reviennent ici";
   $("tilesToday").innerHTML=ORDER.map(tile).join("");
 }
