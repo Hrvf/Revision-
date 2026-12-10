@@ -129,7 +129,26 @@ main{padding:calc(env(safe-area-inset-top) + 14px) 0 calc(96px + env(safe-area-i
 
 /* tab bar */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:light-dark(rgba(249,249,249,.82),rgba(22,22,22,.82));backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--sep);padding-bottom:env(safe-area-inset-bottom)}
-.tabbar .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.tabbar .wrap{display:grid;grid-template-columns:repeat(5,1fr)}
+/* planning */
+.task{display:flex;align-items:center;gap:12px;padding:10px 16px;min-height:56px;position:relative}
+.task+.task::before{content:"";position:absolute;top:0;left:56px;right:0;height:1px;background:var(--sep);transform:scaleY(.5)}
+.ck{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--sep);display:grid;place-items:center;transition:background .2s,border-color .2s}
+.ck svg{width:16px;height:16px;opacity:0}
+.task.done .ck{background:var(--green);border-color:var(--green)}.task.done .ck svg{opacity:1}
+.task.done .tt{color:var(--mut);text-decoration:line-through}
+.tt{flex:1;text-decoration:none;color:inherit;display:block}
+.tt small{display:block;color:var(--mut);font-size:13px;margin-top:1px}
+.tt i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.task.exam{background:linear-gradient(90deg,color-mix(in srgb,var(--red) 12%,transparent),transparent)}
+.task.exam .ck{border-color:var(--red)}
+.dayh{display:flex;justify-content:space-between;align-items:baseline;margin:26px 4px 8px}
+.dayh h3{font-size:20px;letter-spacing:-.02em}
+.dayh span{font-size:14px;color:var(--mut)}
+.dayh.today h3{color:var(--blue)}
+.pbar{height:6px;border-radius:9px;background:var(--card2);overflow:hidden;margin:10px 0 0}.pbar i{display:block;height:100%;background:var(--green);transition:width .3s}
+.tips li{margin:8px 0;font-size:15px}
+
 .tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0 6px;font-size:10.5px;font-weight:500;color:var(--mut);min-height:52px}
 .tab svg{width:26px;height:26px}
 .tab[aria-selected=true]{color:var(--blue)}
@@ -165,6 +184,9 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.8,.2,1)}
 
   <h2 class="sec">Matières <small><button data-go="subjects" style="color:var(--blue)">Tout voir</button></small></h2>
   <div class="tiles" id="tilesToday"></div>
+  <h2 class="sec">Programme du jour <small><button data-go="plan" style="color:var(--blue)">Semaine</button></small></h2>
+  <div id="todayPlan"></div>
+
   <h2 class="sec">Lancer une session</h2>
   <div class="grp">
     <button class="row" data-quick="mix"><span class="ico" style="background:var(--blue)">⚡</span><span class="t">Quiz express<small>10 questions mélangées, priorité aux nouvelles</small></span><span class="chev">›</span></button>
@@ -204,6 +226,24 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.8,.2,1)}
 </section>
 
 <!-- CARTES -->
+<section class="view" id="v-plan">
+  <h1 class="big" style="margin-bottom:6px">Planning</h1>
+  <p style="color:var(--mut);margin:0 4px 6px;font-size:15px">4 partiels en 4 jours, 5 à 6 h par jour. Touche le rond pour cocher, le texte pour ouvrir l'exercice.</p>
+  <div class="card" style="padding:14px 16px"><div style="display:flex;justify-content:space-between;font-size:15px"><b>Avancement</b><span id="planPc" style="color:var(--mut)"></span></div><div class="pbar"><i id="planBar"></i></div></div>
+  <div id="planDays"></div>
+  <h2 class="sec">Ce qui marche le mieux</h2>
+  <div class="card"><ul class="tips" style="margin:0;padding-left:20px">
+    <li><b>Teste-toi au lieu de relire.</b> Lis la fiche une fois, puis passe direct au QCM, aux cartes ou à la rédaction.</li>
+    <li><b>Blocs de 50 min, 10 min de pause</b>, téléphone dans une autre pièce. Change de matière toutes les 2 h.</li>
+    <li><b>IPM :</b> PERT à la main, tu n'auras qu'une calculatrice et une feuille. Vise 75 % ou plus à l'examen blanc.</li>
+    <li><b>Entrepreneurship :</b> les cas valent 15 points sur 20. Rédige en anglais : concept, indice du cas, conséquence pour l'entreprise.</li>
+    <li><b>Géopo :</b> dessine la carte au moins 3 fois. Un chiffre daté par pays. Définition, mécanisme, exemple sourcé, limite.</li>
+    <li><b>Law :</b> note tes erreurs à la main avec la règle en une phrase. Incoterms : « où passe le risque ? » ; CISG : « quel article ? ».</li>
+    <li><b>Le jour J :</b> pas de point négatif, réponds à tout. Élimine d'abord les réponses absurdes, ne bloque pas plus de 1 à 3 min.</li>
+    <li><b>Dors 7 à 8 h</b>, surtout les veilles d'examen. La veille au soir, rien de nouveau.</li>
+  </ul></div>
+</section>
+
 <section class="view" id="v-cards">
   <h1 class="big" style="margin-bottom:12px">Cartes</h1>
   <div class="chips" id="cSubj"></div>
@@ -218,6 +258,7 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.8,.2,1)}
   <button class="tab" role="tab" data-go="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>Aujourd'hui</button>
   <button class="tab" role="tab" data-go="subjects"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2.5"/><rect x="13" y="3" width="8" height="8" rx="2.5"/><rect x="3" y="13" width="8" height="8" rx="2.5"/><rect x="13" y="13" width="8" height="8" rx="2.5"/></svg>Matières</button>
   <button class="tab" role="tab" data-go="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.3-2.5 3.9"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg>Quiz</button>
+  <button class="tab" role="tab" data-go="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></svg>Planning</button>
   <button class="tab" role="tab" data-go="cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="6" y="3" width="14" height="17" rx="3"/><path d="M4 7v11a3 3 0 0 0 3 3h9"/></svg>Cartes</button>
 </div></nav>
 
@@ -414,19 +455,93 @@ $("openSet").onclick=openSettings;$("setClose").onclick=()=>$("set").close();
 $("set").addEventListener("click",e=>{if(e.target===$("set"))$("set").close()});
 $("set").addEventListener("close",()=>{S.goalQ=Math.max(5,+$("goalQ").value||30);S.goalC=Math.max(5,+$("goalC").value||20);
   $("examDates").querySelectorAll("input").forEach(i=>{if(i.value)S.exams[i.dataset.k]=i.value;else delete S.exams[i.dataset.k]});save();refresh()});
-$("resetBtn").onclick=()=>{const b=$("resetBtn").querySelector(".t");if(b.dataset.c){S={ans:{},days:{},box:{},exams:S.exams,goalQ:S.goalQ,goalC:S.goalC};save();b.textContent="Remettre l'accueil à zéro";delete b.dataset.c;toast("Accueil remis à zéro");refresh()}else{b.dataset.c=1;b.textContent="Touche encore pour confirmer"}};
+$("resetBtn").onclick=()=>{const b=$("resetBtn").querySelector(".t");if(b.dataset.c){S={ans:{},days:{},box:{},exams:S.exams,goalQ:S.goalQ,goalC:S.goalC,plan:S.plan};save();b.textContent="Remettre l'accueil à zéro";delete b.dataset.c;toast("Accueil remis à zéro");refresh()}else{b.dataset.c=1;b.textContent="Touche encore pour confirmer"}};
 const MODKEYS=k=>/^(hub_v1|gog27_|ipm-trainer|ie_|lib-qcm)/.test(k);
 $("exportBtn").onclick=()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(MODKEYS(k))o[k]=localStorage.getItem(k)}
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:"application/json"}));a.download="revisions-progression-"+dayKey()+".json";a.click();toast("Fichier exporté")};
 $("importBtn").onclick=()=>$("importFile").click();
 $("importFile").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const o=JSON.parse(t);Object.keys(o).filter(MODKEYS).forEach(k=>localStorage.setItem(k,o[k]));S=Object.assign({ans:{},days:{},box:{},exams:{},goalQ:30,goalC:20},JSON.parse(localStorage.getItem(KEY)||"{}"));refresh();toast("Progression importée")}).catch(()=>toast("Fichier illisible"))};
 
+
+/* ---------- PLANNING ---------- */
+const I="modules/ipm.html#",E="modules/entrepreneurship.html#",G="modules/geopo.html#",L="modules/law.html#";
+const PLAN=[
+ {d:"2026-12-10",t:"Jeudi 10",h:"5 h 30",x:[
+  ["ipm",45,"Cours chapitres 1 à 3 (Intro, Scope, Gantt), en FR + EN",I+"cours"],
+  ["ipm",30,"Les 40 phrases à trous, mode 1 mot",I+"completer"],
+  ["ipm",45,"20 QCM",I+"qcm"],
+  ["ie",90,"Fiches S1 à S3, puis QCM de ces sessions",E+"cours"],
+  ["geopo",60,"Partie Cours, puis les 12 flashcards",G+"cours"],
+  ["law",60,"Fiches S1 et S2 (40 min), puis QCM S1 + S2",L+"cours-s1"]]},
+ {d:"2026-12-11",t:"Vendredi 11",h:"6 h",x:[
+  ["ipm",30,"Chapitre 4, puis refais le Projet Ω sur papier sans regarder",I+"cours"],
+  ["ipm",60,"Calculs : 3 réseaux complets, 5 marges totales, 3 retards",I+"calculs"],
+  ["ipm",30,"Chapitre 5 (TRAL2) : pourquoi on commence par la peinture",I+"cours"],
+  ["ie",45,"Fiches S5 et S6 en anglais, puis flashcards",E+"cours"],
+  ["ie",75,"Cas BoltFood chronométré, rédigé en anglais, puis la grille",E+"cas"],
+  ["law",90,"S3 CISG : fiche (45 min), puis QCM (45 min)",L+"cours-s3"],
+  ["geopo",30,"Redessine la carte de mémoire, puis compare",G+"map"]]},
+ {d:"2026-12-12",t:"Samedi 12",h:"6 h",x:[
+  ["ipm",45,"Chapitres 7 (risque), 6 et 8",I+"cours"],
+  ["ipm",45,"Les QCM qui restent",I+"qcm"],
+  ["ipm",60,"Examen blanc n°1, chronométré, sans le cours",I+"examen"],
+  ["law",90,"S4 Incoterms et S5 Bruxelles I bis / Rome I ; tableau des Incoterms de mémoire",L+"cours-s4"],
+  ["geopo",60,"Rédaction chronométrée des questions 1 à 3",G+"write"],
+  ["ie",60,"Cas SM (réseau social chinois)",E+"cas"]]},
+ {d:"2026-12-13",t:"Dimanche 13",h:"6 h",x:[
+  ["ipm",45,"Mes erreurs, jusqu'à vider la liste",I+"erreurs"],
+  ["ipm",60,"Examen blanc n°2",I+"examen"],
+  ["ipm",15,"Fiches de leadership",I+"fiches"],
+  ["law",90,"S6 à S9 : fiches puis QCM (noms d'affaires et chiffres)",L+"cours-s6"],
+  ["ie",90,"Cas Tamra chronométré, puis Mes erreurs à revoir",E+"cas"],
+  ["geopo",60,"Rédaction chronométrée des questions 4 à 6",G+"write"]]},
+ {d:"2026-12-14",t:"Lundi 14",h:"Partiel IPM",x:[
+  ["ipm",60,"Matin, 1 h max : 5 marges totales, Formules, tableau du Projet Ω",I+"calculs"],
+  ["ipm",0,"Affaires : carte d'identité, calculatrice, stylos, règle, feuilles, identifiants KEDGE",I+"cours"],
+  ["ipm",-1,"Partiel IPM · 14 h 30 · salle 1613 (I à Z)",""],
+  ["ie",120,"Après 1 h de repos : onglet Méthode, cas NOVA, erreurs du QCM",E+"methode"],
+  ["geopo",30,"La carte une fois",G+"map"],
+  ["law",20,"Mes erreurs seulement",L+"qcm"]]},
+ {d:"2026-12-15",t:"Mardi 15",h:"Partiel Entrepreneurship",x:[
+  ["ie",30,"Matin : flashcards, rien de nouveau",E+"cartes"],
+  ["ie",-1,"Partiel International Entrepreneurship",""],
+  ["geopo",120,"Examen blanc : carte en 15 min, les 6 réponses sans regarder, puis le quiz",G+"write"],
+  ["law",20,"Mes erreurs seulement",L+"qcm"]]},
+ {d:"2026-12-16",t:"Mercredi 16",h:"Partiel Géopolitique",x:[
+  ["geopo",30,"Matin : chiffres clés et la carte",G+"facts"],
+  ["geopo",-1,"Partiel Business Geopolitics",""],
+  ["law",90,"Examen blanc de 80 questions chronométré",L+"qcm"],
+  ["law",60,"Revois tes erreurs, puis relis les 9 encadrés « Pièges ». Ensuite, dodo.",L+"cours"]]},
+ {d:"2026-12-17",t:"Jeudi 17",h:"Partiel Law",x:[
+  ["law",15,"Matin : encadrés « Pièges » et tableau des Incoterms",L+"cours-s4"],
+  ["law",-1,"Partiel Law in International Business",""]]}
+];
+S.plan=S.plan||{};
+const fmt=m=>m>=60?Math.floor(m/60)+" h"+(m%60?" "+String(m%60).padStart(2,"0"):""):m+" min";
+function taskHtml(day,k,x){const id=day.d+"_"+k,done=!!S.plan[id],sb=SUBJ[x[0]],ex=x[1]<0;
+  const meta=ex?"Examen":x[1]?fmt(x[1])+" · "+sb.short:sb.short;
+  const inner=`<i style="background:${sb.c1}"></i>${esc(x[2])}<small>${esc(meta)}</small>`;
+  return `<div class="task${done?" done":""}${ex?" exam":""}"><button class="ck" data-ck="${id}" aria-pressed="${done}" aria-label="Cocher : ${esc(x[2])}"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg></button>${x[3]?`<a class="tt" href="${x[3]}">${inner}</a>`:`<span class="tt">${inner}</span>`}</div>`}
+function dayDone(day){return day.x.filter((_,k)=>S.plan[day.d+"_"+k]).length}
+function renderTodayPlan(){const k=dayKey(),day=PLAN.find(p=>p.d===k)||PLAN.find(p=>p.d>k),el=$("todayPlan");
+  if(!day){el.innerHTML=`<div class="card empty">Tous les partiels sont passés. Bravo !</div>`;return}
+  const n=dayDone(day),tot=day.x.length;
+  el.innerHTML=`<div class="grp">${day.d!==k?`<div class="task"><span class="tt"><b>${esc(day.t)}</b><small>Prochain jour du planning</small></span></div>`:""}${day.x.map((x,i)=>taskHtml(day,i,x)).join("")}</div><div class="pbar" style="margin:10px 4px 0"><i style="width:${n/tot*100}%"></i></div><p class="note" style="margin:6px 4px 0">${n}/${tot} fait · ${esc(day.h)}</p>`}
+function renderPlan(){const k=dayKey();let n=0,t=0;
+  $("planDays").innerHTML=PLAN.map(day=>{n+=dayDone(day);t+=day.x.length;
+    return `<div class="dayh${day.d===k?" today":""}"><h3>${esc(day.t)}${day.d===k?" · aujourd'hui":""}</h3><span>${esc(day.h)}</span></div><div class="grp">${day.x.map((x,i)=>taskHtml(day,i,x)).join("")}</div>`}).join("");
+  $("planPc").textContent=n+"/"+t;$("planBar").style.width=(n/t*100)+"%"}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ck]");if(!b)return;const id=b.dataset.ck;
+  if(S.plan[id])delete S.plan[id];else{S.plan[id]=1;if(navigator.vibrate)navigator.vibrate(8)}save();
+  b.closest(".task").classList.toggle("done",!!S.plan[id]);b.setAttribute("aria-pressed",!!S.plan[id]);
+  if($("v-plan").classList.contains("on"))renderPlan();else renderTodayPlan()});
+
 /* ---------- NAVIGATION ---------- */
 function show(v){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));
   const tab=v==="subject"?"subjects":v;document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.go===tab));
-  if(v==="today")renderToday();if(v==="subjects")renderSubjects();if(v==="quiz"&&!run)resetQuizView();if(v==="cards"&&!cur)buildDeck();
+  if(v==="today"){renderToday();renderTodayPlan()}if(v==="plan")renderPlan();if(v==="subjects")renderSubjects();if(v==="quiz"&&!run)resetQuizView();if(v==="cards"&&!cur)buildDeck();
   if(history.replaceState)history.replaceState(null,"","#"+v);scrollTo(0,0)}
-function refresh(){const v=(document.querySelector(".view.on")||{}).id;if(v==="v-today")renderToday();if(v==="v-subjects")renderSubjects();renderBoxes()}
+function refresh(){const v=(document.querySelector(".view.on")||{}).id;if(v==="v-today"){renderToday();renderTodayPlan()}if(v==="v-plan")renderPlan();if(v==="v-subjects")renderSubjects();renderBoxes()}
 document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){show(g.dataset.go);return}
   const s=e.target.closest("[data-subj]");if(s){openSubject(s.dataset.subj);return}
   const sq=e.target.closest("[data-sq]");if(sq){startQuiz(new Set([sq.dataset.sq]),10,"smart");return}
@@ -436,7 +551,7 @@ document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g
     else if(v==="cards"){cSel="all";renderCSubj();cur=null;show("cards")}else location.href="modules/ipm.html#examen"}});
 window.addEventListener("pageshow",()=>refresh());
 renderCSubj();
-const h=location.hash.slice(1);show(["today","subjects","quiz","cards"].includes(h)?h:"today");
+const h=location.hash.slice(1);show(["today","subjects","quiz","cards","plan"].includes(h)?h:"today");
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
 </script>
