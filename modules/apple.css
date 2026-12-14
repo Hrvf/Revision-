@@ -96,4 +96,4 @@ body[data-mod=geopo] .cours .app{border-radius:12px!important}
 body[data-mod=geopo] .meth div{border-radius:14px!important}
 /* marge basse pour pouvoir défiler au-dessus de la barre de Safari / de l'écran d'accueil */
 html:not(:has(body.ess)),body:not(.ess){height:auto!important;min-height:100%;overflow-y:auto!important;-webkit-overflow-scrolling:touch}
-body:not(.ess){padding-bottom:calc(140px + env(safe-area-inset-bottom))!important}
+body:not(.ess){padding-bottom:calc(260px + env(safe-area-inset-bottom))!important}
