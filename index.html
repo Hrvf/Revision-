@@ -94,6 +94,10 @@ main{padding:calc(env(safe-area-inset-top) + 14px) 0 calc(160px + env(safe-area-
 
 /* quiz */
 .qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+body.quizzing .tabbar{display:none}
+body.quizzing main{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+body.quizzing .qhead{position:sticky;top:0;z-index:15;background:var(--bg);margin:calc(-14px - env(safe-area-inset-top)) -16px 10px;padding:calc(10px + env(safe-area-inset-top)) 16px 8px}
+body.quizzing #qNext{position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));width:auto;z-index:25;margin:0!important;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 .qprog{height:4px;border-radius:9px;background:var(--card2);overflow:hidden;margin-bottom:16px}.qprog i{display:block;height:100%;background:var(--blue);transition:width .3s}
 .pill{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;color:#fff;white-space:nowrap}
 .qq{font-size:21px;font-weight:600;line-height:1.3;letter-spacing:-.015em;margin:4px 0 18px;text-wrap:pretty}
@@ -385,7 +389,7 @@ function startQuiz(sel,n,mode,title){
   run={list,at:0,ok:0,title:title||"Quiz"};show("quiz");$("quizSetup").hidden=true;$("quizRun").hidden=false;renderQ();scrollTo(0,0);
 }
 $("qGo").onclick=()=>startQuiz(qSel,qLen,qMode);
-function renderQ(){
+function renderQ(){document.body.classList.add("quizzing");
   const it=run.list[run.at],q=it.q,s=SUBJ[q.s],n=run.list.length,done=it.pick!==null,good=done&&it.ord[it.pick]===q.a;
   $("quizRun").innerHTML=`<div class="qhead"><button class="back" id="qQuit" style="margin:0">‹ Quitter</button><span style="color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums">${run.at+1} / ${n}</span></div>
   <div class="qprog"><i style="width:${(run.at+(done?1:0))/n*100}%"></i></div>
@@ -401,8 +405,8 @@ function answer(i){const it=run.list[run.at];if(it.pick!==null)return;it.pick=i;
   S.ans[it.q.id]=[ok?1:0,Date.now()];const t=today();t.q++;if(ok){t.ok++;run.ok++}save();
   if(navigator.vibrate)navigator.vibrate(ok?8:[12,40,12]);renderQ();
   const ex=document.querySelector(".expl");if(ex)ex.scrollIntoView({behavior:"smooth",block:"nearest"})}
-function next(){if(run.at<run.list.length-1){run.at++;renderQ();scrollTo({top:0,behavior:"smooth"})}else endQuiz()}
-function endQuizEarly(){if(run.list.some(x=>x.pick!==null))endQuiz();else{run=null;resetQuizView()}}
+function next(){if(run.at<run.list.length-1){run.at++;renderQ();scrollTo({top:0,behavior:"smooth"})}else{document.body.classList.remove("quizzing");endQuiz()}}
+function endQuizEarly(){document.body.classList.remove("quizzing");if(run.list.some(x=>x.pick!==null))endQuiz();else{run=null;resetQuizView()}}
 function endQuiz(){const done=run.list.filter(x=>x.pick!==null),n=done.length,ok=run.ok,pc=n?Math.round(ok/n*100):0;
   const wrong=done.filter(x=>x.ord[x.pick]!==x.q.a);const by={};done.forEach(x=>{by[x.q.s]=by[x.q.s]||[0,0];by[x.q.s][1]++;if(x.ord[x.pick]===x.q.a)by[x.q.s][0]++});
   $("quizRun").innerHTML=`<div class="card score"><div class="eyebrow">Score</div><div class="n" style="color:${pc>=70?"var(--green)":pc>=50?"var(--orange)":"var(--red)"}">${ok}/${n}</div><p style="color:var(--mut);margin:6px 0 0">${pc>=85?"Excellent, tu maîtrises.":pc>=70?"Bien joué. Revois tes erreurs ci-dessous.":pc>=50?"Pas mal. Refais tes erreurs dans un moment.":"Relis les explications, puis relance."}</p></div>
@@ -537,7 +541,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-ck]");if(!
   if($("v-plan").classList.contains("on"))renderPlan();else renderTodayPlan()});
 
 /* ---------- NAVIGATION ---------- */
-function show(v){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));
+function show(v){if(v!=="quiz")document.body.classList.remove("quizzing");document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));
   const tab=v==="subject"?"subjects":v;document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.go===tab));
   if(v==="today"){renderToday();renderTodayPlan()}if(v==="plan")renderPlan();if(v==="subjects")renderSubjects();if(v==="quiz"&&!run)resetQuizView();if(v==="cards"&&!cur)buildDeck();
   if(history.replaceState)history.replaceState(null,"","#"+v);scrollTo(0,0)}
