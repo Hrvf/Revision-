@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a84ff">
+<title>Strategy &amp; Business Diagnostic</title>
+<link rel="stylesheet" href="apple.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f2f7,#000);--card:light-dark(#fff,#1c1c1e);--card2:light-dark(#f2f2f7,#2c2c2e);--ink:light-dark(#000,#fff);--mut:light-dark(#6e6e73,#98989d);--sep:light-dark(rgba(60,60,67,.18),rgba(84,84,88,.5));--c:#0a84ff;--c2:#0040dd;--g:#30d158;--o:#ff9f0a;--r:#ff453a}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system,system-ui,sans-serif}
+header{background:linear-gradient(145deg,var(--c),var(--c2));color:#fff;padding:calc(env(safe-area-inset-top) + 64px) 20px 22px;border-radius:0 0 28px 28px}
+header h1{margin:0;font-size:30px;letter-spacing:-.02em;line-height:1.1}
+header p{margin:8px 0 0;opacity:.92;font-size:15px}
+.kp{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.kp span{background:rgba(255,255,255,.2);border-radius:99px;padding:5px 11px;font-size:13px;font-weight:600}
+.seg{position:sticky;top:calc(env(safe-area-inset-top) + 44px);z-index:8;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:10px 16px}
+.seg div{display:grid;grid-template-columns:repeat(4,1fr);background:var(--card2);border-radius:10px;padding:2px;max-width:640px;margin:0 auto}
+.seg button{border:0;background:none;font:600 14px -apple-system,system-ui;color:var(--ink);padding:8px 0;border-radius:8px;min-height:36px}
+.seg button[aria-selected=true]{background:var(--card);box-shadow:0 2px 6px rgba(0,0,0,.15)}
+main{max-width:680px;margin:0 auto;padding:6px 16px}
+section{display:none}section.on{display:block}
+h2{font-size:24px;margin:22px 4px 8px;letter-spacing:-.02em}
+h3{font-size:18px;margin:16px 0 6px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin:10px 0}
+.card p{margin:6px 0}.card ul{margin:6px 0;padding-left:20px}.card li{margin:3px 0}
+.en{color:var(--c);font-weight:600}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--c);color:#fff;margin-bottom:6px}
+.tip{background:color-mix(in srgb,var(--c) 12%,var(--card));border-left:4px solid var(--c)}
+.warn{background:color-mix(in srgb,var(--o) 14%,var(--card));border-left:4px solid var(--o)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:6px 0}
+th,td{text-align:left;padding:7px 6px;border-bottom:.5px solid var(--sep);vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:13px}
+.tw{overflow-x:auto}
+details{background:var(--card);border-radius:16px;margin:10px 0;overflow:hidden}
+summary{list-style:none;padding:14px 16px;font-weight:600;display:flex;justify-content:space-between;gap:10px;align-items:center;cursor:pointer;min-height:44px}
+summary::-webkit-details-marker{display:none}summary::after{content:"›";font-size:22px;color:var(--mut);transition:.2s}
+details[open] summary::after{transform:rotate(90deg)}
+details>div{padding:0 16px 14px}
+summary small{display:block;font-weight:400;color:var(--mut);font-size:13.5px}
+.vr{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.vr button{border:0;border-radius:14px;padding:12px 4px;background:var(--card2);color:var(--ink);font:700 22px -apple-system,system-ui;min-height:64px}
+.vr button small{display:block;font-size:11px;font-weight:500;color:var(--mut)}
+.vr button[aria-pressed=true]{background:var(--g)!important;color:#fff!important;opacity:1!important}.vr button[aria-pressed=true] small{color:#fff}
+.verdict{font-size:20px;font-weight:700;margin:6px 0 2px}
+.btn{border:0;border-radius:12px;background:var(--c);color:#fff;font:600 16px -apple-system,system-ui;padding:12px 16px;min-height:48px;width:100%;margin-top:8px}
+.btn.gray{background:var(--card2);color:var(--ink)}
+textarea{width:100%;box-sizing:border-box;min-height:90px;border-radius:12px;border:.5px solid var(--sep);background:var(--card2);color:var(--ink);font:16px -apple-system,system-ui;padding:10px}
+.steps{counter-reset:s;list-style:none;padding:0!important}.steps li{counter-increment:s;padding-left:34px;position:relative;margin:8px 0!important}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
+</style>
+</head>
+<body data-mod="sbd">
+<nav class="hubbar" aria-label="Retour"><a href="../index.html#subjects"><svg viewBox="0 0 13 21" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2 2.5 10.5 11 19"/></svg>Matières</a><b>Strategy</b></nav>
+<header>
+<h1>Strategy &amp; Business Diagnostic</h1>
+<p>Partiel vendredi 18 décembre · 3 h · une étude de cas d'environ 6 pages, puis 3 ou 4 questions. Réponses en anglais.</p>
+<div class="kp"><span>C1 Purpose 30 %</span><span>C2 VRIO 30 %</span><span>C3 Blue Ocean 40 %</span></div>
+</header>
+<div class="seg"><div role="tablist">
+<button data-t="cours">Cours</button><button data-t="methode">Méthode</button><button data-t="outils">Outils</button><button data-t="cas">10 cas</button>
+</div></div>
+<main>
+
+<!-- ============ COURS ============ -->
+<section id="sec-cours">
+<div class="card tip"><b>L'idée du cours en une phrase</b><br>Les 3 cours forment une chaîne : <b>pourquoi l'entreprise existe</b> (C1) → <b>ce qu'elle sait faire mieux que les autres</b> (C2) → <b>comment elle crée un nouveau jeu</b> (C3). Une bonne réponse finale est fidèle aux valeurs (C1), s'appuie sur les compétences clés (C2) et crée de la nouvelle valeur (C3).</div>
+
+<h2>Cours 1 · Purpose, mission, values</h2>
+<div class="card"><span class="tag">Entreprise et parties prenantes</span>
+<p>Une entreprise combine des ressources pour <b>créer de la valeur</b> pour ses clients, puis partage cette valeur : salaires (employés), paiements (fournisseurs), impôts (État), dividendes (actionnaires), réinvestissement (l'entreprise). Ratios : <b>ROE</b> = profit / capitaux propres · <b>ROA</b> = profit / actif total.</p>
+<p>Les <span class="en">stakeholders</span> ont des objectifs qui s'opposent (actionnaires : dividendes vs employés : salaires ; clients : prix bas vs sourcing éthique ; société : profit vs empreinte carbone). La stratégie doit <b>arbitrer</b>. À l'exam : nomme les parties prenantes du cas, dis lesquelles l'entreprise priorise et quel est le compromis.</p>
+<p><b>6 familles</b> : internes · partenaires · concurrents · finance · régulateurs · influenceurs sociétaux. Carte <b>pouvoir / intérêt</b> : pouvoir + intérêt fort = <i>manage closely</i> · pouvoir fort, intérêt faible = <i>keep satisfied</i> · pouvoir faible, intérêt fort = <i>keep informed</i> · les deux faibles = <i>monitor</i>.</p></div>
+
+<div class="card"><span class="tag">Profit ou raison d'être ? 4 auteurs</span>
+<table><tr><th>Auteur</th><th>Idée</th></tr>
+<tr><td><b>Friedman, 1970</b></td><td>La responsabilité de l'entreprise est d'augmenter ses profits.</td></tr>
+<tr><td><b>Handy, 2002</b></td><td>Le profit est un moyen de faire quelque chose de mieux.</td></tr>
+<tr><td><b>Elkington, 1994</b></td><td><span class="en">Triple Bottom Line</span> : People · Planet · Profit.</td></tr>
+<tr><td><b>Porter &amp; Kramer</b></td><td><span class="en">Shared value</span> : faire du profit en résolvant un problème social.</td></tr></table>
+<p>Exemples : Patagonia, Tesla, Too Good To Go. À retenir : le profit est nécessaire mais pas suffisant, c'est un moyen, pas une fin.</p></div>
+
+<div class="card"><span class="tag">Vision · Mission · Valeurs</span>
+<table><tr><th></th><th>Vision</th><th>Mission</th><th>Valeurs</th></tr>
+<tr><td>Temps</td><td>Demain</td><td>Aujourd'hui</td><td>Tout le temps</td></tr>
+<tr><td>Question</td><td>Où veut-on aller ?</td><td>Que fait-on, pour qui, comment ?</td><td>Comment se comporte-t-on ?</td></tr>
+<tr><td>Nature</td><td>Un rêve, inspire</td><td>Une action, différencie</td><td>Une boussole</td></tr></table>
+<p><b>Airbnb</b> : vision « a world where anyone can belong anywhere » · <b>Amazon</b> : « Earth's most customer-centric company » · <b>Biocoop</b> : vision = agriculture durable ; mission = contribuer à la transition écologique en développant l'économie sociale et solidaire ; valeurs = coopération, équité, solidarité, respect.</p>
+<p>Test des valeurs : <b>l'entreprise peut-elle les trahir ?</b> Un écart entre valeurs affichées et actions réelles est un point d'analyse.</p>
+<p>Chaîne : <b>Vision → Mission → Objectifs → Stratégie → Projets → Résultats</b>, chaque niveau aligné sur celui du dessus. Airbnb : problème (nouveaux hôtes sans avis) → objectif (match rate) → KPI North Star (20 % → 35 % en 6 mois) → actions (photos, avis, vérification d'identité).</p></div>
+
+<div class="card"><span class="tag">Stratégie</span>
+<p><b>Définition (Johnson et al.)</b> : <span class="en">the long-term direction of an organisation</span> pour construire un avantage concurrentiel dans un environnement qui change, en configurant ses ressources et compétences pour répondre aux attentes des parties prenantes.</p>
+<ul><li><b>3 niveaux</b> : corporate (quels marchés ?) · business (comment gagner sur chacun ?) · fonctionnel (comment livrer au quotidien ?).</li>
+<li><b>Sources d'avantage</b> : différenciation · domination par les coûts · focus/niche · innovation.</li>
+<li><b>KSF</b> (<span class="en">key success factors</span>) : différents selon le marché (Netflix = contenu + recommandation ; Uber = densité chauffeurs/clients ; IKEA = coûts + supply chain).</li>
+<li><b>Mintzberg</b> : stratégie délibérée, non réalisée, émergente ; les 5 P (Plan, Ploy, Pattern, Position, Perspective).</li>
+<li><b>Gouvernance</b> : le conseil dirige, contrôle, protège les parties prenantes et rend des comptes.</li></ul></div>
+
+<div class="card"><span class="tag">Outils d'analyse externe</span>
+<p><b>PESTEL</b> : facteur → fait du cas → implication (opportunité ou menace). Ne garde que les 3–4 facteurs qui comptent pour ce secteur.</p>
+<p><b>SWOT</b> : forces/faiblesses = interne ; opportunités/menaces = externe.</p>
+<p><b>Segmentation stratégique</b> : découper un secteur en activités qui ont des KSF différents (Amazon : marketplace = logistique ; AWS = tech et échelle ; Prime Video = contenu). Ce n'est pas la segmentation marketing (types de clients).</p>
+<p><b>Chaîne de valeur (Porter)</b> : activités principales (logistique entrante → production → logistique sortante → marketing et vente → service) + support (infrastructure, RH, R&amp;D, achats) → marge. Filière = toute l'industrie, des producteurs aux distributeurs.</p>
+<p><b>Ansoff</b> : pénétration (marché et produit existants) · développement produit (Spotify ajoute les podcasts) · développement marché (Netflix en Inde) · diversification (Amazon lance AWS).</p>
+<p><b>R-A-F</b> pour juger un scénario : <b>Relevance</b> (cohérent avec le diagnostic) · <b>Acceptability</b> (valeurs, parties prenantes) · <b>Feasibility</b> (ressources, finances).</p></div>
+
+<h2>Cours 2 · Resources, competences, VRIO</h2>
+<div class="card"><span class="tag">Pourquoi regarder l'intérieur ?</span>
+<p>Même marché, résultats très différents : « ce n'est pas le marché, c'est l'entreprise ». Tesla vs Ford, Apple vs Nokia, Amazon vs Walmart. Instagram n'a pas mieux innové que Snapchat : il avait plus de <b>ressources</b> (données, écosystème Facebook, capacité à copier les Stories, machine publicitaire de Meta).</p></div>
+<div class="card"><span class="tag">Ressource ≠ compétence</span>
+<p><b>Ressource</b> = ce que l'entreprise <b>possède ou contrôle</b>. Seule, elle ne crée pas d'avantage. <b>Compétence</b> = ce qu'elle <b>sait faire</b> avec ses ressources (les utiliser, les combiner, les développer).</p>
+<table><tr><th>Type</th><th>Exemples</th><th>Copiable ?</th></tr>
+<tr><td>Financière</td><td>Trésorerie, crédit, investisseur</td><td>S'achète</td></tr>
+<tr><td>Physique</td><td>Usines, magasins, entrepôts</td><td>S'achète</td></tr>
+<tr><td>Humaine</td><td>Talents, savoir-faire, motivation</td><td>Se construit</td></tr>
+<tr><td>Intangible</td><td>Marque, brevets, données, culture, communauté</td><td>Le plus dur</td></tr></table>
+<p>Étiquettes en plus (débrief Aroma-Zone) : technologique, informationnelle, organisationnelle, relationnelle. Apple vs Samsung : ressources tangibles comparables ; la différence est intangible (marque + écosystème).</p>
+<p><b>Niveaux de compétences</b> : individuel (savoir-faire d'un ingénieur) · fonctionnel (R&amp;D de Nvidia) · inter-fonctionnel (squads Spotify) · managérial (décisions rapides chez Netflix) · organisationnel (logistique d'Amazon). <b>Compétences dynamiques</b> = exploiter + apprendre.</p></div>
+<div class="card"><span class="tag">Compétence clé (core competence)</span>
+<p>Ce que l'entreprise fait <b>mieux que tout le monde</b> et qui est <b>difficile à copier</b>. Elle contribue à l'avantage du produit, ouvre plusieurs marchés, est construite dans le temps, peu nombreuse. Pense en compétences, pas en produits. Netflix : transformer les données de visionnage en décisions (le contenu se copie, pas ce moteur). Apple : concevoir matériel + logiciel comme un seul produit.</p></div>
+<div class="card"><span class="tag">VRIO (Barney)</span>
+<p>On teste <b>une seule ressource ou compétence à la fois</b>.</p>
+<ul><li><b>Valuable</b> : exploite une opportunité ou neutralise une menace ?</li>
+<li><b>Rare</b> : peu de concurrents l'ont ? (sinon = parité)</li>
+<li><b>Inimitable</b> : coûteux ou difficile à copier ? (histoire unique, complexité, ambiguïté causale, pas de substitut)</li>
+<li><b>Organised</b> : l'entreprise est-elle organisée pour l'exploiter ? (structure, process, équipe dédiée)</li></ul>
+<table><tr><th>Réponses</th><th>Verdict</th></tr>
+<tr><td>Pas V</td><td>Désavantage concurrentiel</td></tr>
+<tr><td>V seul</td><td>Parité</td></tr>
+<tr><td>V + R</td><td>Avantage temporaire</td></tr>
+<tr><td>V + R + I, pas O</td><td>Potentiel non exploité</td></tr>
+<tr><td>V + R + I + O</td><td><b>Avantage durable</b></td></tr></table>
+<p>Exemple Netflix (moteur de recommandation) : oui aux 4 → avantage durable. TikTok : algorithme V, R, O oui ; I oui mais sous pression (Reels, Shorts) → durable, surveiller le I.</p></div>
+<div class="card"><span class="tag">Strategic fit vs strategic intent</span>
+<p><b>Fit</b> = adapter ses ressources au marché actuel (marchés stables). <b>Intent</b> (Hamel &amp; Prahalad) = ambition long terme au-delà des moyens actuels : tension, vision, compétences à construire, effet de levier (Amazon lance AWS, SpaceX et les fusées réutilisables).</p></div>
+
+<h2>Cours 3 · Innovation &amp; Blue Ocean</h2>
+<div class="card"><span class="tag">Innovation</span>
+<p>Invention = une idée nouvelle. <b>Innovation</b> = une invention qui arrive sur le marché et crée de la valeur (différente · adoptée · valeur). Une nouvelle couleur de voiture n'est pas une innovation ; Netflix streaming, Airbnb, ChatGPT le sont. Dis toujours <b>en quoi et à quel moment</b> c'est différent.</p>
+<table><tr><th>Théorie</th><th>Idée</th></tr>
+<tr><td><b>Schumpeter</b></td><td>Destruction créatrice ; 5 formes : produit, procédé, méthode de production, marché, matière première (Kodak → photo numérique).</td></tr>
+<tr><td><b>Chesbrough, 2003</b></td><td><span class="en">Open innovation</span> : idées internes et externes (start-ups, clients). Plus rapide, R&amp;D moins chère ; risque de fuite de propriété intellectuelle.</td></tr>
+<tr><td><b>Rogers, 1962</b></td><td>Diffusion : innovateurs 2,5 % · early adopters 13,5 % · early majority 34 % · late majority 34 % · laggards 16 %.</td></tr></table>
+<p><b>4 types</b> : produit/service (BlaBlaCar) · procédé (usines Tesla, 1-click d'Amazon) · managérial (squads Spotify) · business model (freemium, commission Airbnb, abonnement Netflix).</p></div>
+<div class="card"><span class="tag">Matrice technologie × marché</span>
+<table><tr><th></th><th>Techno existante</th><th>Techno nouvelle</th></tr>
+<tr><td><b>Marché nouveau</b></td><td>Architecturale (Amazon Echo, AirPods)</td><td>Radicale (ChatGPT)</td></tr>
+<tr><td><b>Marché existant</b></td><td>Incrémentale (iPhone 15 vs 14)</td><td>Disruptive (Netflix streaming vs DVD)</td></tr></table></div>
+<div class="card"><span class="tag">Red ocean vs Blue ocean (Kim &amp; Mauborgne, 2005)</span>
+<p><b>Red ocean</b> : marché existant, battre les concurrents, choisir entre valeur OU coût bas. <b>Blue ocean</b> : créer un nouvel espace de marché, rendre la concurrence inutile, valeur ET coût bas = <span class="en">value innovation</span>.</p>
+<p>3 étapes : (1) grille <b>ERRC</b> → (2) <b>strategic canvas</b> → (3) prototype et test (MVP + business model).</p>
+<table><tr><th>Action</th><th>Question</th><th>Effet</th></tr>
+<tr><td><b>Eliminate</b></td><td>Quels facteurs tenus pour acquis supprimer ?</td><td>Coût ↓</td></tr>
+<tr><td><b>Reduce</b></td><td>Quels facteurs réduire bien en dessous du standard ?</td><td>Coût ↓</td></tr>
+<tr><td><b>Raise</b></td><td>Quels facteurs relever bien au-dessus ?</td><td>Valeur ↑</td></tr>
+<tr><td><b>Create</b></td><td>Quels facteurs jamais offerts inventer ?</td><td>Valeur ↑</td></tr></table>
+<p>Exemples : <b>Cirque du Soleil</b> élimine les animaux et les stars, crée les spectacles à thème ; <b>Nespresso</b> élimine la grande distribution, crée ses boutiques et ses machines ; <b>Netflix</b> élimine les magasins et les pénalités de retard, crée le binge-watching et les séries originales.</p>
+<p><b>Strategic canvas</b> : axe X = facteurs de concurrence du secteur, axe Y = niveau offert. Une bonne courbe blue ocean <b>diverge</b> des concurrents, se concentre sur quelques facteurs et a un slogan clair.</p></div>
+<div class="card"><span class="tag">Business model et test</span>
+<p><b>Business Model Canvas (Osterwalder), 9 blocs</b> : segments clients · proposition de valeur · canaux · relation client · flux de revenus · ressources clés · activités clés · partenaires clés · structure de coûts. Uber : riders sans voiture + chauffeurs · une course en quelques minutes · l'app · ≈ 25 % de commission.</p>
+<p><b>Business model durable</b> : + mission, impacts positifs et négatifs → Triple Bottom Line. ODD du cours : 5, 8, 9, 11, 12.</p>
+<p><b>MVP</b> = la plus petite version qui teste l'hypothèse la plus risquée (Airbnb : un appartement et 3 matelas). <b>Build → Measure → Learn</b>. <b>North Star metric</b> (Airbnb : nuits réservées). <b>AARRR</b> : Acquisition · Activation · Retention · Revenue · Referral.</p></div>
+</section>
+
+<!-- ============ MÉTHODE ============ -->
+<section id="sec-methode">
+<h2>Le partiel</h2>
+<div class="card"><p><b>Vendredi 18 décembre · 3 h · en salle.</b> Un cas d'environ 6 pages, puis 3 ou 4 questions écrites.</p>
+<p><b>Autorisé</b> : dictionnaire bilingue · <b>3 feuilles (6 pages) de résumé de cours</b>, rendues avec ta copie. <b>Interdit</b> : tout autre document, ordinateur, calculatrice.</p>
+<p>Barème du partiel : compréhension de l'environnement 30 % · diagnostic 30 % · innovation 40 %.</p></div>
+
+<h2>Les questions probables</h2>
+<div class="card tw"><table><tr><th>Q</th><th>Formulation probable</th><th>Outils</th></tr>
+<tr><td>Q1 (C1)</td><td>Identify the values, vision and mission and the actions that illustrate them.</td><td>Vision/mission/valeurs, parties prenantes</td></tr>
+<tr><td>Q2 (C1/C2)</td><td>Main external factors / strengths and weaknesses, or identify resources and competences.</td><td>PESTEL, SWOT, types de ressources, niveaux de compétences</td></tr>
+<tr><td>Q3 (C2)</td><td>Evaluate the contribution of key resources and core competences to competitive advantage.</td><td>VRIO + verdict</td></tr>
+<tr><td>Q4 (C3)</td><td>Propose an innovation (new market space).</td><td>ERRC, canvas, BMC, KPI</td></tr></table></div>
+
+<h2>Le temps (180 min)</h2>
+<div class="card"><ul class="steps">
+<li><b>0–20 min</b> : lis le cas deux fois. 1re fois : l'histoire. 2e fois : surligne chaque fait (chiffres, %, dates, noms, citations) et note dans la marge C1, C2 ou C3. Lis toutes les questions avant d'écrire.</li>
+<li><b>20–165 min</b> : écris. 3 questions → environ 48 min chacune ; 4 questions → environ 36 min. Si tu bloques, laisse de la place et reviens.</li>
+<li><b>165–180 min</b> : relis. Chaque réponse a-t-elle un outil, des faits du cas, un verdict et une recommandation ?</li></ul></div>
+
+<h2>La recette de chaque réponse : N-A-E-S</h2>
+<div class="card"><table><tr><th></th><th>Ce que tu fais</th><th>Exemple (VRIO)</th></tr>
+<tr><td><b>Name</b></td><td>Dis quel outil tu utilises</td><td>« I use VRIO to test Aroma-Zone's vertical integration. »</td></tr>
+<tr><td><b>Apply</b></td><td>Remplis l'outil avec des faits du cas</td><td>« It controls sourcing (300+ suppliers), its own lab and 23 stores. »</td></tr>
+<tr><td><b>Evaluate</b></td><td>Juge : et alors ? limites, compromis</td><td>« Hard to copy as it took 20+ years → sustainable advantage. »</td></tr>
+<tr><td><b>Suggest</b></td><td>Action concrète, priorisée</td><td>« Protect it: exclusive supply chains, keep R&amp;D in-house. »</td></tr></table></div>
+
+<h2>Les mots de consigne</h2>
+<div class="card"><ul>
+<li><b>Identify / List</b> : les éléments, chacun avec une preuve du cas (court).</li>
+<li><b>Analyse / Explain</b> : décomposer et expliquer pourquoi (cause → conséquence).</li>
+<li><b>Evaluate / Assess</b> : critères + jugement + <b>verdict clair</b> (VRIO, R-A-F).</li>
+<li><b>Recommend / Propose</b> : 2 à 4 actions priorisées, justifiées par le diagnostic, avec un risque et un KPI.</li></ul></div>
+
+<h2>Pour avoir 16+</h2>
+<div class="card tip"><p>Relie les 3 cours, priorise, montre les <b>tensions</b> et les <b>limites</b>, chiffre. Un mouvement critique par réponse :</p>
+<ul><li><b>Tension</b> : croissance rapide avec un investisseur vs valeurs naturelles et transparentes.</li>
+<li><b>Limite</b> : la gouvernance coopérative donne de la légitimité mais ralentit les décisions.</li>
+<li><b>Tendance</b> : la plateforme e-commerce est valuable mais copiable → parité.</li>
+<li><b>Lien</b> : l'innovation réutilise une ressource VRIO durable et respecte la mission → acceptable et faisable.</li></ul></div>
+
+<h2>Les pièges</h2>
+<div class="card warn"><table><tr><th>Piège</th><th>Mieux</th></tr>
+<tr><td>Confondre vision et mission</td><td>Vision = demain, le rêve · mission = aujourd'hui, quoi/qui/comment</td></tr>
+<tr><td>Liste de ressources sans types</td><td>Trier : financière / physique / humaine / intangible</td></tr>
+<tr><td>Ressource = compétence</td><td>Ressource = ce qu'on possède · compétence = ce qu'on en fait</td></tr>
+<tr><td>VRIO en « oui / non » sans raison</td><td>Une phrase avec un fait du cas par lettre, puis un verdict</td></tr>
+<tr><td>Conseil générique (« améliorer le marketing »)</td><td>Action liée à un fait du cas, avec un KPI</td></tr>
+<tr><td>Blue Ocean = « un nouveau produit »</td><td>Nouvel espace de marché : ERRC (coût ET valeur)</td></tr>
+<tr><td>Pas de chiffres, pas de verdict</td><td>Chiffres du cas, et toujours « therefore… »</td></tr></table></div>
+
+<h2>La question innovation en 6 lignes</h2>
+<div class="card"><ul class="steps">
+<li><b>Problème</b> tiré du diagnostic.</li>
+<li><b>Pourquoi les offres actuelles sont un red ocean</b> (sur quoi tout le monde se bat).</li>
+<li><b>L'idée</b>, construite sur une compétence clé et la mission.</li>
+<li><b>Grille ERRC</b> (coût ↓ + valeur ↑) et la courbe du canvas.</li>
+<li><b>Type et degré d'innovation</b> + business model.</li>
+<li><b>Test</b> : MVP, KPI North Star, risques (dont l'imitation) et impact.</li></ul></div>
+
+<h2>Phrases utiles</h2>
+<div class="card"><ul>
+<li>“This resource is valuable because… / rare as only… / hard to imitate due to… / organised through…”</li>
+<li>“This is evidenced by… (figure).”</li>
+<li>“This represents a threat because… which implies…”</li>
+<li>“Priority 1 is… because it is relevant, acceptable and feasible. The main risk is… mitigated by…”</li>
+<li>“It creates a new market space by eliminating… while creating…”</li>
+<li>Verbes : illustrate, enable, differentiate, leverage, align with, build on, reinforce, mitigate, prioritise.</li></ul></div>
+<div class="card tip"><b>Tes 6 pages de résumé</b> : mets-y N-A-E-S, le tableau des verdicts VRIO, ERRC, R-A-F, les 4 types de ressources, les définitions vision/mission/valeurs, la matrice d'innovation et ces phrases utiles.</div>
+</section>
+
+<!-- ============ OUTILS ============ -->
+<section id="sec-outils">
+<h2>Testeur VRIO</h2>
+<div class="card"><p style="color:var(--mut);font-size:15px;margin-top:0">Touche les lettres qui sont vraies pour ta ressource : le verdict à écrire s'affiche.</p>
+<div class="vr" id="vr"><button data-l="V" aria-pressed="false">V<small>Valuable</small></button><button data-l="R" aria-pressed="false">R<small>Rare</small></button><button data-l="I" aria-pressed="false">I<small>Inimitable</small></button><button data-l="O" aria-pressed="false">O<small>Organised</small></button></div>
+<div class="verdict" id="vv"></div><div id="vt" style="color:var(--mut);font-size:15px"></div></div>
+
+<h2>Grille ERRC</h2>
+<div class="card"><p style="color:var(--mut);font-size:15px;margin-top:0">Pour t'entraîner sur un cas : remplis les 4 cases, puis vérifie avec la règle.</p>
+<p><b>Eliminate</b> (coût ↓)</p><textarea id="e1" placeholder="Ex. : magasins physiques, pénalités de retard"></textarea>
+<p><b>Reduce</b> (coût ↓)</p><textarea id="e2" placeholder="Ex. : choix limité, prix à l'acte"></textarea>
+<p><b>Raise</b> (valeur ↑)</p><textarea id="e3" placeholder="Ex. : catalogue, regarder quand on veut"></textarea>
+<p><b>Create</b> (valeur ↑)</p><textarea id="e4" placeholder="Ex. : personnalisation, séries originales"></textarea>
+<button class="btn" id="eck">Vérifier ma grille</button><button class="btn gray" id="eclr">Effacer</button>
+<div id="eres" style="margin-top:10px"></div></div>
+
+<h2>Grille R-A-F pour une option</h2>
+<div class="card"><table><tr><th>Critère</th><th>Question à se poser</th></tr>
+<tr><td><b>Relevance</b></td><td>Répond-elle au problème du diagnostic ? Cohérente avec la mission ?</td></tr>
+<tr><td><b>Acceptability</b></td><td>Respecte-t-elle les valeurs ? Les parties prenantes (salariés, coopérateurs, investisseurs) l'acceptent-elles ? Rentabilité, risque ?</td></tr>
+<tr><td><b>Feasibility</b></td><td>A-t-on les ressources, l'argent, les compétences, le temps ?</td></tr></table>
+<p>Pour chaque option du cas : un tableau R-A-F, puis <b>« Priority 1 is… because… »</b>.</p></div>
+</section>
+
+<!-- ============ CAS ============ -->
+<section id="sec-cas">
+<h2>Les 10 cas d'entraînement</h2>
+<div class="card tip">Format de chaque cas : Q1 purpose et parties prenantes · Q2 ressources et VRIO · Q3 Blue Ocean · Q4 options et recommandation. Fais-en un en 60 min sur papier, puis compare avec les clés ci-dessous (une réponse possible, pas la seule).</div>
+<div id="cases"></div>
+</section>
+</main>
+<script>
+const CASES=[
+["Véloce Atelier","Vélos cargo · 14 000 vélos, 57 M€, croissance tombée de +34 % à +9 %","Purpose « la voiture devient un choix, pas une nécessité » · vision 2035 : une famille urbaine sur trois sans voiture · valeurs avec une règle chacune (garantie 8 ans, catalogue public, écart de salaire 1 à 6).","Avantage durable : brevet du cadre (jusqu'en 2031), usine et soudure, marque durabilité, plateforme modulaire (70 % de pièces communes). Parité : les 420 magasins. Non exploité : données des capteurs et communauté (52 000).","« Véloce Flex » : location mensuelle avec essai, assurance vol et entretien en magasin certifié.","Pilote dans 3 villes avec 40 magasins certifiés et un assureur ; mesurer si les clients divisent leur usage de la voiture par deux."],
+["Lumio Optique","Lunettes","Mission d'accès à la vue ; parties prenantes : magasins, opticiens, familles, agences de santé.","Avantage : production intégrée, logiciel, culture. Non organisé : la capacité, l'outil LumioFit et les opticiens restent dans les magasins.","« Lumio Mobile » : camions et pop-ups pour le test de vue à l'école, au travail et en EHPAD, abonnement famille pour les lunettes des enfants.","Pilote avec un réseau d'écoles, un employeur et deux EHPAD ; KPI : part des enfants dépistés équipés sous 30 jours."],
+["Fournil & Co","Coopérative de boulangeries","Gouvernance coopérative : légitimité mais décisions lentes.","Avantage : approvisionnement, marque, savoir-faire. Gouvernance valuable mais pas organisée pour changer.","« Fournil Village » : kiosques à pain et commerces partenaires dans les villages, précommande et casiers.","Pilote de 20 boulangeries avec une clause d'expérimentation (majorité simple pendant 2 ans) ; KPI : part des ventes village et soir."],
+["NordFit","Salles de sport low-cost","Tension entre prix bas et accompagnement des débutants (churn).","Avantage : la vitesse et la précision d'ouverture des clubs. L'ouverture 24h/24 = parité. Données et contenu débutants non organisés.","« NordFit Start » : micro-clubs de 80 m² en entreprise et en mairie, routines guidées de 20 min.","Pilote avec 5 employeurs ; refaire le parcours débutant dans l'app ; churn à 6 mois de 41 % à 30 %."],
+["Brique & Compagnie","Jouets de construction (3 questions)","Concurrence d'un acteur moins cher (ClipBlock).","Avantage durable : précision, système, marque. Communauté valuable mais pas organisée.","« Brique Atelier » : gamme ados/adultes (architecture, design) et kits pour 25 élèves liés au programme scolaire.","Sur 10 ans : piloter (années 1–2), déployer et passer au bioplastique (3–5). Ne pas lancer de gamme moins chère."],
+["Oasis Hôtels","Hôtels milieu de gamme","Parties prenantes : clients affaires et loisirs, salariés, propriétaires.","Avantage : les équipes et les emplacements. Données et espaces valuables mais pas organisés.","« Oasis Work & Stay » : lobbies en coworking et day-use en semaine, chambres au mois avec kitchenette.","Pilote dans 8 hôtels, convertir 10 % des chambres les moins rentables, changer le système de réservation ; KPI : taux d'occupation du week-end, revenu par chambre."],
+["Cap Savoirs","Apprentissage des langues en ligne","Mission éducative vs pression de croissance.","Avantage fort mais pas encore durable : tutorat humain et technologie vocale. Données non organisées.","« Cap Pro » : micro-leçons de 15 min au travail avec tuteurs en direct, feedback vocal, tableau de bord RH.","Équipe B2B de 6 à 25 personnes, pilote avec 30 entreprises ; KPI : taux de complétion des comptes entreprises."],
+["Solaris Maison","Solaire résidentiel (3 questions)","Règles internes : pas de démarchage agressif (télévendeurs notés 3,1 contre 4,7).","Avantage durable : confiance et culture. Parité : financement et démarches. Manque : les immeubles.","« Solaris Collectif » : service clé en main qui transforme les toits de copropriété en centrales partagées (vote, structure juridique, financement sur 15 ans).","2026–2028 : pilote dans 10 immeubles et 2 régions ; recruter un spécialiste copropriété ; éviter un centre d'appels."],
+["Pawsitive","Soins pour animaux","Confiance des propriétaires ; pénurie de vétérinaires.","Avantage : confiance, données, recherche, freiné par le manque de vétérinaires. Ressource cachée : les infirmiers.","« Pawsitive Care Plan » : abonnement prévention avec télé-triage, visites et vaccins faits par des infirmiers sous supervision.","Pilote dans 10 cliniques, vérifier juridiquement les actes autorisés ; KPI : part des abonnés avec un bilan annuel."],
+["Banque Alizé","Banque coopérative","Valeurs coopératives et ancrage local face aux néobanques.","Avantage : confiance et jugement local, inimitables par une néobanque. Données et décisions rapides non organisées.","« Alizé Indé » : compte pour freelances avec crédit de lissage des revenus, décision en 72 h par un analyste local en vidéo.","Pilote avec le syndicat des freelances et 2 conseils régionaux ; KPI : taux d'acceptation et taux de défaut."]];
+document.getElementById("cases").innerHTML=CASES.map((c,i)=>`<details><summary><span>Cas ${i+1} · ${c[0]}<small>${c[1]}</small></span></summary><div>
+<p><b>Q1 · Purpose et parties prenantes</b><br>${c[2]}</p><p><b>Q2 · VRIO</b><br>${c[3]}</p><p><b>Q3 · Blue Ocean</b><br>${c[4]}</p><p><b>Q4 · Recommandation</b><br>${c[5]}</p></div></details>`).join("");
+
+const tabs=[...document.querySelectorAll(".seg button")];
+function go(t){if(!document.getElementById("sec-"+t))t="cours";tabs.forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));document.querySelectorAll("main>section").forEach(s=>s.classList.toggle("on",s.id==="sec-"+t))}
+tabs.forEach(b=>b.onclick=()=>{history.replaceState(null,"","#"+b.dataset.t);go(b.dataset.t);scrollTo({top:document.querySelector("header").offsetHeight-40,behavior:"smooth"})});
+go(location.hash.slice(1)||"cours");addEventListener("hashchange",()=>go(location.hash.slice(1)));
+
+const V=[["Désavantage concurrentiel","La ressource n'apporte pas de valeur : l'entreprise est en retard."],["Parité concurrentielle","Valuable mais tout le monde l'a : c'est un ticket d'entrée, pas un avantage."],["Avantage temporaire","Valuable et rare, mais copiable : il disparaîtra avec le temps."],["Potentiel non exploité","Valuable, rare, inimitable, mais l'entreprise n'est pas organisée pour l'exploiter : recommande une équipe, un process ou une structure."],["Avantage durable","Les 4 sont oui : c'est une source d'avantage concurrentiel durable, à protéger."]];
+const vb=[...document.querySelectorAll("#vr button")];
+function vrio(){const s=vb.map(b=>b.getAttribute("aria-pressed")==="true");let k;
+ if(!s[0])k=0;else if(!s[1])k=1;else if(!s[2])k=2;else if(!s[3])k=3;else k=4;
+ document.getElementById("vv").textContent=V[k][0];document.getElementById("vv").style.color=k===4?"var(--g)":k>=2?"var(--o)":"var(--r)";document.getElementById("vt").textContent=V[k][1]}
+vb.forEach(b=>b.onclick=()=>{b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true");vrio()});vrio();
+
+const E=["e1","e2","e3","e4"].map(id=>document.getElementById(id));
+try{const s=JSON.parse(localStorage.getItem("sbd_errc")||"[]");E.forEach((t,i)=>t.value=s[i]||"")}catch(e){}
+E.forEach(t=>t.oninput=()=>{try{localStorage.setItem("sbd_errc",JSON.stringify(E.map(x=>x.value)))}catch(e){}});
+document.getElementById("eck").onclick=()=>{const f=E.map(t=>t.value.trim().length>0),msg=[];
+ if(!f[0]&&!f[1])msg.push("Il manque <b>Eliminate/Reduce</b> : sans eux, tu n'as pas de baisse de coût, donc pas de blue ocean.");
+ if(!f[2]&&!f[3])msg.push("Il manque <b>Raise/Create</b> : sans eux, tu n'as pas de hausse de valeur.");
+ if(!f[3]&&(f[0]||f[1]||f[2]))msg.push("Pense à un <b>Create</b> : c'est lui qui ouvre un nouvel espace de marché.");
+ if(f.every(Boolean))msg.push("Les 4 cases sont remplies. Vérifie que chaque ligne s'appuie sur un fait du cas et sur un facteur de concurrence du secteur, puis dessine la courbe du canvas : elle doit s'écarter des concurrents.");
+ document.getElementById("eres").innerHTML=`<div class="card ${f.every(Boolean)?"tip":"warn"}" style="margin:0">${msg.join("<br>")}</div>`};
+document.getElementById("eclr").onclick=()=>{E.forEach(t=>t.value="");try{localStorage.removeItem("sbd_errc")}catch(e){}document.getElementById("eres").innerHTML=""};
+</script>
+</body>
+</html>

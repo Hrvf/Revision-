@@ -132,7 +132,7 @@ body.quizzing #qNext{position:fixed;left:16px;right:16px;bottom:calc(48px + env(
 .boxes b{display:block;font-size:18px;color:var(--ink)}
 
 /* tab bar */
-main::after{content:"Version 11";display:block;height:40vh;text-align:center;color:var(--mut);font-size:13px;padding-top:24px}
+main::after{content:"Version 12";display:block;height:40vh;text-align:center;color:var(--mut);font-size:13px;padding-top:24px}
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:light-dark(rgba(249,249,249,.82),rgba(22,22,22,.82));backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--sep);padding-bottom:env(safe-area-inset-bottom)}
 .tabbar .wrap{display:grid;grid-template-columns:repeat(5,1fr)}
 /* planning */
@@ -306,9 +306,11 @@ const SUBJ={
  ie:{name:"International Entrepreneurship",short:"Entrepreneurship",sub:"PESTEL, STP, modes d'entrée",em:"🚀",c1:"#ff9f0a",c2:"#e0600b",exam:"2026-12-15T09:00",
    mods:[["📖","Cours","Fiches des sessions, FR + EN","modules/entrepreneurship.html#cours"],["✅","QCM par session","Format examen de 10 questions","modules/entrepreneurship.html#qcm"],["📝","Cas pratiques","BoltFood, SM, NOVA, Tamra avec grille","modules/entrepreneurship.html#cas"],["❏","Flashcards","26 concepts du cours","modules/entrepreneurship.html#cartes"],["💡","Méthode","Quel outil pour quelle question","modules/entrepreneurship.html#methode"]]},
  law:{name:"Law in International Business",short:"Law",sub:"170 questions, 9 séances",em:"⚖️",c1:"#ff453a",c2:"#c41a2d",exam:"2026-12-17T14:00",
-   mods:[["📖","Cours","Fiches des 9 séances, FR + EN","modules/law.html#cours"],["⚖️","QCM et examen blanc","Entraînement, examen 80 Q, erreurs","modules/law.html#qcm"]]}
+   mods:[["📖","Cours","Fiches des 9 séances, FR + EN","modules/law.html#cours"],["⚖️","QCM et examen blanc","Entraînement, examen 80 Q, erreurs","modules/law.html#qcm"]]},
+ sbd:{name:"Strategy and Business Diagnostic",short:"Strategy",sub:"Purpose, VRIO, Blue Ocean",em:"♟️",c1:"#0a84ff",c2:"#0040dd",exam:"2026-12-18T09:00",
+   mods:[["📖","Cours","Les 3 cours en français avec les termes anglais","modules/strategy.html#cours"],["🧭","Méthode du partiel","N-A-E-S, temps, pièges, phrases utiles","modules/strategy.html#methode"],["🛠️","Outils interactifs","Testeur VRIO, grille ERRC, R-A-F","modules/strategy.html#outils"],["📝","10 cas corrigés","Véloce, Lumio, Oasis… avec les clés de réponse","modules/strategy.html#cas"]]}
 };
-const ORDER=["ipm","ie","geopo","law"]; // ordre des partiels
+const ORDER=["ipm","ie","geopo","law","sbd"]; // ordre des partiels
 const grad=k=>`linear-gradient(145deg,${SUBJ[k].c1},${SUBJ[k].c2})`;
 
 const BANK=window.BANK;BANK.quiz.forEach(q=>q.id=hash(q.s+q.q));BANK.cards.forEach(c=>c.id=hash(c.s+c.f));
@@ -329,6 +331,7 @@ function modLine(k){
   if(k==="law"){const m=ls("lib-qcm",{}),v=Object.values(m);return v.length?`Module : ${v.filter(x=>x===1).length}/170 justes, ${v.filter(x=>x===0).length} erreurs`:"Module pas encore commencé"}
   if(k==="ipm"){const s=ls("ipm-trainer-v1",{}).st||{},m=s.mcq,c=s.calc,e=s.exam,p=a=>a&&a[1]?Math.round(a[0]/a[1]*100)+" %":"–";return `Module : QCM ${p(m)} · calculs ${p(c)} · examen ${ls("ipm-trainer-v1-last",null)||localStorage.getItem("ipm-trainer-v1-last")||"–"}`}
   if(k==="ie"){const h=ls("ie_hist",[]);return h.length?`Module : dernier QCM ${h[0].g}/${h[0].n}, ${ls("ie_errs",[]).length} erreurs à revoir`:"Module pas encore commencé"}
+  if(k==="sbd")return SUBJ[k].sub+" · partiel vendredi 18 décembre, 3 h";
   if(k==="geopo"){const q=ls("gog27_qs",{}),d=ls("gog27_drafts",{});return `Module : quiz ${Object.values(q).filter(Boolean).length}/14 · ${Object.values(d).filter(x=>x&&x.trim().split(/\s+/).length>=40).length}/6 réponses écrites`}
 }
 function streak(){let n=0,d=new Date();if(!(S.days[dayKey(d)]&&S.days[dayKey(d)].q+S.days[dayKey(d)].c))d.setDate(d.getDate()-1);
@@ -469,7 +472,7 @@ $("importFile").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().the
 
 
 /* ---------- PLANNING ---------- */
-const I="modules/ipm.html#",E="modules/entrepreneurship.html#",G="modules/geopo.html#",L="modules/law.html#";
+const I="modules/ipm.html#",E="modules/entrepreneurship.html#",G="modules/geopo.html#",L="modules/law.html#",SB="modules/strategy.html#";
 const PLAN=[
  {d:"2026-12-10",t:"Jeudi 10",h:"5 h 30",x:[
   ["ipm",45,"Cours chapitres 1 à 3 (Intro, Scope, Gantt), en FR + EN",I+"cours"],
@@ -519,7 +522,12 @@ const PLAN=[
   ["law",60,"Revois tes erreurs, puis relis les 9 encadrés « Pièges ». Ensuite, dodo.",L+"cours"]]},
  {d:"2026-12-17",t:"Jeudi 17",h:"Partiel Law · 14 h",x:[
   ["law",60,"Matin : Mes erreurs, encadrés « Pièges » et tableau des Incoterms, rien de nouveau",L+"cours-s4"],
-  ["law",-1,"Partiel Law in International Business · 14 h–17 h · salle 1153",""]]}
+  ["law",-1,"Partiel Law in International Business · 14 h–17 h · salle 1153",""],
+  ["sbd",60,"Soir, détente : lis le cours Strategy (C1, C2, C3) une fois",SB+"cours"],
+  ["sbd",30,"Commence tes 3 feuilles de résumé (6 pages) : N-A-E-S, verdicts VRIO, ERRC, R-A-F",SB+"methode"]]},
+ {d:"2026-12-18",t:"Vendredi 18",h:"Partiel Strategy",x:[
+  ["sbd",20,"Matin : quiz Strategy et cartes, rien de nouveau",""],
+  ["sbd",-1,"Partiel Strategy and Business Diagnostic · 3 h · ton résumé de 6 pages + dictionnaire",""]]}
 ];
 S.plan=S.plan||{};
 const fmt=m=>m>=60?Math.floor(m/60)+" h"+(m%60?" "+String(m%60).padStart(2,"0"):""):m+" min";
